@@ -33,6 +33,41 @@
             border-right: 4px solid #198754; 
         }
         select { font-size: 0.85rem !important; }
+            /* Footer Styling */
+        .app-footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            margin-top: auto;
+        }
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .github-btn:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            border-color: #94a3b8;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        .footer-link {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-link:hover {
+            text-decoration: underline;
+            color: #0369a1;
+        }
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -196,19 +231,16 @@
 </div>
 
 <!-- الشريط السفلي (Footer) -->
-<footer class="bg-dark text-light py-4 border-top border-secondary mt-auto">
-    <div class="container text-center">
-        <div class="mb-3">
-            <span class="text-muted">تطوير وتصميم: </span>
-            <a href="https://me.haythamzeidan.workers.dev/" target="_blank" class="text-success text-decoration-none fw-bold fs-5">
-                هيثم زيدان
-            </a>
+<footer class="app-footer py-3 text-center">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+        <div class="small">
+            جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم <a href="https://me.haythamzeidan.workers.dev/" class="footer-link">هيثم زيدان</a>
         </div>
         <div>
-            <a href="https://github.com/wazefapress" target="_blank" class="btn btn-outline-light btn-sm mx-1 shadow-sm">
-                <i class="bi bi-github"></i> مشاريع GitHub
+            <a href="https://github.com/wazefapress/Electronics-basics" target="_blank" rel="noopener noreferrer" class="github-btn">
+                <i class="bi bi-github fs-6"></i>
+                <span>عرض على GitHub</span>
             </a>
-            
         </div>
     </div>
 </footer>
