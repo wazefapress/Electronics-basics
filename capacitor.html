@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- ================= SEO Tags ================= -->
-    <title>أساسيات الإلكترونيات | المكثف الكهربائي</title>
-    <meta name="description" content="تطبيق ويب تفاعلي لمراقبة كيفية شحن المكثف الكهربائي وعلاقة السعة والجهد بالشحنة والطاقة المخزنة.">
+    <title>أساسيات الإلكترونيات | المكثف الكهربائي (توالي وتوازي)</title>
+    <meta name="description" content="تطبيق ويب تفاعلي لمراقبة كيفية شحن المكثف الكهربائي وتوصيل المكثفات على التوالي والتوازي وعلاقة السعة والجهد بالشحنة والطاقة المخزنة.">
     <meta name="author" content="هيثم زيدان">
     <!-- ============================================== -->
 
@@ -103,9 +103,8 @@
             أساسيات الإلكترونيات | المكثف
         </span>
         <!-- زر المشاركة -->
-        <button id="shareButton" class="btn btn-outline-primary d-flex align-items-center gap-2 rounded-pill px-3 py-1 fs-6">
+        <button id="shareButton" class="btn btn-outline-primary d-flex align-items-center gap-2 rounded-pill px-3 py-1 fs-6" title="مشاركة">
             <i class="bi bi-share-fill"></i>
-          
         </button>
     </div>
 </nav>
@@ -122,8 +121,8 @@
 <div class="main-content container py-4">
     <div class="row mb-3">
         <div class="col-12 text-center">
-            <h1 class="display-6 fw-bold text-white">قوانين المكثف: الشحنة والطاقة</h1>
-            <p class="lead text-slate-300 fs-6">اضبط الجهد المطبق وسعة المكثف لمراقبة كثافة الشحنات والطاقة الكهربائية المخزنة (المجال الكهربائي).</p>
+            <h1 class="display-6 fw-bold text-white">قوانين المكثف: الشحنة، الطاقة، والتوصيل</h1>
+            <p class="lead text-slate-300 fs-6">اختر طريقة توصيل المكثفات (فردي، توالي، توازي) واضبط الجهد والسعة لمراقبة تغير الشحنة والطاقة والخزان المائي.</p>
         </div>
     </div>
 
@@ -136,14 +135,14 @@
                         <i class="bi bi-battery-charging"></i>
                     </div>
                     <div>
-                        <h4 class="text-primary fw-bold mb-2">كيف يعمل المكثف؟</h4>
-                        <p class="mb-1" style="color: #cbd5e1; line-height: 1.8;">
-المكثف يخزن الطاقة الكهربائية في شكل <strong>مجال كهربائي</strong> بين لوحين موصلين. تزداد الشحنة (Q) بزيادة الجهد أو زيادة مساحة الألواح (السعة).
+                        <h4 class="text-primary fw-bold mb-2">كيف يؤثر توصيل المكثفات على السعة والشحنة؟</h4>
+                        <p class="mb-2" style="color: #cbd5e1; line-height: 1.8;">
+                            يخزن المكثف الطاقة الكهربائية في شكل <strong>مجال كهربائي</strong> بين لوحين موصلين، وتختلف السعة الكلية عكس المقاومات تماماً:
                         </p>
                         <ul class="mb-0 small text-slate-300" style="line-height: 1.8;">
-                            <li><strong class="text-info">السعة (C):</strong> تعتمد على الحجم الفيزيائي (مساحة الألواح). كلما زادت، اتسع "الخزان".</li>
-                            <li><strong class="text-primary">الجهد (V):</strong> يمثل قوة الضغط التي تحشر الإلكترونات داخل اللوح.</li>
-                            <li><strong class="text-warning">الطاقة (E):</strong> تتضاعف بشكل أُسي مع زيادة الجهد (تحذير: جهد زائد = انهيار العازل 💥).</li>
+                            <li><strong class="text-warning">التوصيل على التوالي (Series):</strong> يقلل السعة الكلية (<span dir="ltr">1/C_total = 1/C1 + 1/C2</span>) لأن المسافة الفعالة بين الألواح تزداد، فينكمش عرض الخزان وتقل الشحنة الكلية.</li>
+                            <li><strong class="text-success">التوصيل على التوازي (Parallel):</strong> يضاعف السعة الكلية (<span dir="ltr">C_total = C1 + C2</span>) لأن مساحة الألواح تتحد معاً، فيتسع الخزان وتتضاعف الشحنة والطاقة المخزنة.</li>
+                            <li><strong class="text-danger">تنبيه السلامة:</strong> زيادة الجهد بشكل مفرط تؤدي إلى انهيار المادة العازلة وتلف المكثف 💥.</li>
                         </ul>
                     </div>
                 </div>
@@ -161,53 +160,71 @@
         <div class="col-lg-4">
             <div class="control-panel d-flex flex-column">
                 
-                <!-- القاعدة العلمية -->
-                <div class="formula-card p-3 mb-4 text-center shadow-sm">
-                    <h6 class="text-info mb-2">معادلات المكثف</h6>
-                    <div class="fs-5 fw-bold text-white mb-2" dir="ltr">
-                        <span class="text-success">Q</span> = <span class="text-purple" style="color:#8b5cf6">C</span> × <span class="text-primary">V</span>
-                    </div>
-                    <div class="fs-5 fw-bold text-white mb-1" dir="ltr">
-                        <span class="text-warning">E</span> = ½ <span class="text-purple" style="color:#8b5cf6">C</span> × <span class="text-primary">V</span>²
+                <!-- اختيار نوع التوصيل -->
+                <div class="mb-3">
+                    <label class="form-label text-info fw-bold small mb-2">🔌 طريقة توصيل المكثفات:</label>
+                    <div class="btn-group w-100" role="group" aria-label="طريقة التوصيل">
+                        <input type="radio" class="btn-check" name="capMode" id="modeSingle" autocomplete="off" checked>
+                        <label class="btn btn-outline-info btn-sm fw-bold py-2" for="modeSingle">مكثف واحد</label>
+
+                        <input type="radio" class="btn-check" name="capMode" id="modeSeries" autocomplete="off">
+                        <label class="btn btn-outline-info btn-sm fw-bold py-2" for="modeSeries">توالي (Series)</label>
+
+                        <input type="radio" class="btn-check" name="capMode" id="modeParallel" autocomplete="off">
+                        <label class="btn btn-outline-info btn-sm fw-bold py-2" for="modeParallel">توازي (Parallel)</label>
                     </div>
                 </div>
 
-                <div class="mb-4">
+                <!-- القاعدة العلمية -->
+                <div class="formula-card p-3 mb-3 text-center shadow-sm">
+                    <h6 class="text-info mb-1 small" id="modeFormulaTitle">معادلات المكثف الفردي</h6>
+                    <div class="small text-warning fw-bold mb-2" id="capEqFormula" dir="ltr">C_total = C</div>
+                    <div class="fs-6 fw-bold text-white mb-1" dir="ltr">
+                        <span class="text-success">Q</span> = <span style="color:#8b5cf6">C_total</span> × <span class="text-primary">V</span>
+                    </div>
+                    <div class="fs-6 fw-bold text-white" dir="ltr">
+                        <span class="text-warning">E</span> = ½ <span style="color:#8b5cf6">C_total</span> × <span class="text-primary">V</span>²
+                    </div>
+                </div>
+
+                <div class="mb-3">
                     <h6 class="text-primary fw-bold d-flex justify-content-between">
                         <span>🔋 الجهد المطبق (V)</span>
                         <span id="voltValue" class="badge bg-primary fs-6">12 V</span>
                     </h6>
-                    <p class="small text-muted mb-1">ضغط البطارية (قوة الدفع)</p>
                     <input type="range" id="voltageSlider" min="1" max="24" value="12" step="1" class="form-range w-100">
                 </div>
 
-                <div class="mb-4">
+                <div class="mb-3">
                     <h6 class="fw-bold d-flex justify-content-between" style="color: #8b5cf6;">
-                        <span>⬛ السعة الكهربائية (C)</span>
-                        <span id="capValue" class="badge fs-6" style="background-color: #8b5cf6;">5 F</span>
+                        <span>⬛ سعة المكثف الواحد (C)</span>
+                        <span id="capValue" class="badge fs-6" style="background-color: #8b5cf6;">6 F</span>
                     </h6>
-                    <p class="small text-muted mb-1">حجم ألواح المكثف (مساحة الخزان)</p>
-                    <input type="range" id="capSlider" min="1" max="10" value="5" step="1" class="form-range w-100">
+                    <div class="d-flex justify-content-between small text-info mt-1">
+                        <span>السعة المكافئة الكلية (C_total):</span>
+                        <strong id="totalCapValue" dir="ltr">6 F</strong>
+                    </div>
+                    <input type="range" id="capSlider" min="2" max="10" value="6" step="2" class="form-range w-100 mt-1">
                 </div>
 
-                <hr class="border-secondary mb-4">
+                <hr class="border-secondary my-3">
 
                 <!-- النتيجة -->
                 <div class="card bg-dark border-secondary text-center mb-3">
                     <div class="card-body py-2 d-flex justify-content-around">
                         <div>
-                            <h6 class="text-success fw-bold mb-1">الشحنة (Q)</h6>
-                            <h4 id="chargeValue" class="fw-bold text-white mb-0">60 <span class="fs-6 text-muted">كولوم</span></h4>
+                            <h6 class="text-success fw-bold mb-1 small">الشحنة الكلية (Q)</h6>
+                            <h5 id="chargeValue" class="fw-bold text-white mb-0">72 <span class="fs-6 text-muted">C</span></h5>
                         </div>
                         <div class="border-end border-secondary"></div>
                         <div>
-                            <h6 class="text-warning fw-bold mb-1">الطاقة (E)</h6>
-                            <h4 id="energyValue" class="fw-bold text-white mb-0">360 <span class="fs-6 text-muted">جول</span></h4>
+                            <h6 class="text-warning fw-bold mb-1 small">الطاقة الكلية (E)</h6>
+                            <h5 id="energyValue" class="fw-bold text-white mb-0">432 <span class="fs-6 text-muted">J</span></h5>
                         </div>
                     </div>
                 </div>
                 
-                <div class="text-center">
+                <div class="text-center mt-auto">
                     <div id="statusBadge" class="badge bg-success fs-6 w-100 py-2">حالة المكثف: شحن مستقر ⚡</div>
                     <p id="capDesc" class="small text-muted mt-2 mb-0">المجال الكهربائي مستقر والطاقة المخزنة في الحدود الآمنة.</p>
                 </div>
@@ -243,7 +260,7 @@
 document.getElementById('shareButton').addEventListener('click', async () => {
     const shareData = {
         title: document.title,
-        text: 'شاهد تطبيق محاكاة قوانين المكثف الكهربائي التفاعلي!',
+        text: 'شاهد تطبيق محاكاة قوانين المكثف الكهربائي وتوصيل التوالي والتوازي!',
         url: window.location.href
     };
 
@@ -254,7 +271,6 @@ document.getElementById('shareButton').addEventListener('click', async () => {
             console.log('تم إلغاء المشاركة أو حدث خطأ:', err);
         }
     } else {
-        // Fallback: نسخ الرابط إذا لم تكن الميزة مدعومة
         try {
             await navigator.clipboard.writeText(window.location.href);
             alert('تم نسخ رابط الصفحة إلى الحافظة بنجاح!');
@@ -265,7 +281,7 @@ document.getElementById('shareButton').addEventListener('click', async () => {
 });
 
 // ==========================================
-// 1. منطق Phaser 3 (المكثف والخزان)
+// 1. منطق Phaser 3 (المكثفات والخزان)
 // ==========================================
 class CapacitorScene extends Phaser.Scene {
     constructor() {
@@ -273,106 +289,221 @@ class CapacitorScene extends Phaser.Scene {
     }
 
     create() {
+        this.mode = 'single'; // 'single' | 'series' | 'parallel'
         this.voltage = 12;
-        this.capacitance = 5;
-        this.charge = this.capacitance * this.voltage;
-        this.energy = 0.5 * this.capacitance * Math.pow(this.voltage, 2);
+        this.baseCap = 6;
+        this.totalCap = 6;
+        this.charge = 72;
+        this.energy = 432;
 
         this.graphics = this.add.graphics();
         this.chargesGroup = this.add.group();
+        this.fieldsGroup = this.add.group();
 
-        // نصوص توضيحية
-        this.add.text(400, 20, 'الدائرة الكهربائية (المجال الكهربائي والشحنات)', { fontFamily: 'Tahoma', fontSize: '16px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
-        this.add.text(400, 310, 'التشبيه المائي (سعة الخزان = السعة، ارتفاع الماء = الجهد)', { fontFamily: 'Tahoma', fontSize: '16px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
+        // نصوص توضيحية ثابتة
+        this.add.text(400, 20, 'الدائرة الكهربائية (المجال الكهربائي وتوزيع الشحنات)', { fontFamily: 'Tahoma', fontSize: '16px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
+        this.add.text(400, 315, 'التشبيه المائي (عرض الخزان = السعة المكافئة C_total، ارتفاع الماء = الجهد V)', { fontFamily: 'Tahoma', fontSize: '15px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
 
-        this.batteryLabel = this.add.text(150, 90, 'البطارية (V)', { fontFamily: 'Tahoma', fontSize: '14px', color: '#60a5fa', align: 'center', rtl: true }).setOrigin(0.5);
-        this.capLabel = this.add.text(650, 40, 'المكثف (C)', { fontFamily: 'Tahoma', fontSize: '14px', color: '#a78bfa', align: 'center', rtl: true }).setOrigin(0.5);
+        this.batteryLabel = this.add.text(130, 85, 'البطارية (V)', { fontFamily: 'Tahoma', fontSize: '14px', color: '#60a5fa', align: 'center', rtl: true }).setOrigin(0.5);
+        this.capLabel = this.add.text(560, 42, 'المكثف (C)', { fontFamily: 'Tahoma', fontSize: '14px', color: '#a78bfa', align: 'center', rtl: true }).setOrigin(0.5);
         
-        this.tankVolLabel = this.add.text(250, 450, 'ارتفاع الماء (يمثل الجهد V)', { fontFamily: 'Tahoma', fontSize: '13px', color: '#60a5fa', rtl: true });
-        this.tankCapLabel = this.add.text(400, 570, 'عرض الخزان (يمثل السعة C)', { fontFamily: 'Tahoma', fontSize: '13px', color: '#a78bfa', rtl: true }).setOrigin(0.5);
+        this.tankVolLabel = this.add.text(140, 450, 'ارتفاع الماء\n(الجهد V)', { fontFamily: 'Tahoma', fontSize: '13px', color: '#60a5fa', align: 'center', rtl: true }).setOrigin(0.5);
+        this.tankCapLabel = this.add.text(400, 575, 'عرض الخزان يمثل السعة الكلية المكافئة (C_total)', { fontFamily: 'Tahoma', fontSize: '13px', color: '#a78bfa', rtl: true }).setOrigin(0.5);
         
         // شارة الحالة داخل Phaser
-        this.fieldStateText = this.add.text(650, 260, 'المجال: مستقر', { fontFamily: 'Tahoma', fontSize: '13px', color: '#22c55e', rtl: true }).setOrigin(0.5);
-
-        // توهج المجال الكهربائي
-        this.electricField = this.add.rectangle(650, 150, 40, 100, 0x38bdf8, 0);
+        this.fieldStateText = this.add.text(560, 265, 'المجال: مستقر', { fontFamily: 'Tahoma', fontSize: '13px', color: '#22c55e', rtl: true }).setOrigin(0.5);
 
         this.drawVisuals();
 
         window.addEventListener('updateCapacitor', (e) => {
+            this.mode = e.detail.mode;
             this.voltage = e.detail.v;
-            this.capacitance = e.detail.c;
+            this.baseCap = e.detail.baseC;
+            this.totalCap = e.detail.totalC;
             this.charge = e.detail.q;
             this.energy = e.detail.e;
             this.drawVisuals();
         });
     }
 
-    drawVisuals() {
-        this.graphics.clear();
-        this.chargesGroup.clear(true, true); // تنظيف الشحنات القديمة
+    // دالة مساعدة لرسم مكثف واحد مع مجال وشحنات
+    drawSingleCapacitorUnit(centerX, centerY, plateHeight, chargeAmount, fieldColor, fieldAlpha, isBreakdown, subLabel) {
+        const gap = 46; // المسافة بين اللوحين
+        const leftX = centerX - gap / 2;
+        const rightX = centerX + gap / 2;
+        const plateY = centerY - plateHeight / 2;
 
-        // 1. رسم أسلاك الدائرة
-        this.graphics.lineStyle(6, 0x475569, 1);
-        // سلك علوي (موجب)
-        this.graphics.beginPath();
-        this.graphics.moveTo(150, 120);
-        this.graphics.lineTo(150, 70);
-        this.graphics.lineTo(620, 70);
-        this.graphics.lineTo(620, 150);
-        this.graphics.strokePath();
-        
-        // سلك سفلي (سالب)
-        this.graphics.beginPath();
-        this.graphics.moveTo(150, 180);
-        this.graphics.lineTo(150, 230);
-        this.graphics.lineTo(680, 230);
-        this.graphics.lineTo(680, 150);
-        this.graphics.strokePath();
+        // المجال الكهربائي بين اللوحين
+        let fieldRect = this.add.rectangle(centerX, centerY, gap - 6, plateHeight, fieldColor, fieldAlpha);
+        this.fieldsGroup.add(fieldRect);
 
-        // 2. رسم البطارية (طولها يعتمد على الجهد)
-        let batHeight = 30 + (this.voltage * 2);
-        this.graphics.fillStyle(0x1e3a8a, 1);
-        this.graphics.fillRect(130, 150 - (batHeight/2), 40, batHeight);
-        this.graphics.fillStyle(0x3b82f6, 1); // القطب الموجب
-        this.graphics.fillRect(130, 150 - (batHeight/2) - 10, 40, 10);
-        
-        // الخط الفاصل
-        this.graphics.lineStyle(2, 0x334155, 1);
-        this.graphics.lineBetween(50, 280, 750, 280);
-
-        // 3. رسم المكثف (طول الألواح يعتمد على السعة C)
-        let plateHeight = 40 + (this.capacitance * 12);
-        let plateY = 150 - (plateHeight / 2);
-        
         // اللوح الموجب (يسار)
         this.graphics.fillStyle(0xef4444, 1);
-        this.graphics.fillRect(615, plateY, 10, plateHeight);
-        
+        this.graphics.fillRect(leftX - 5, plateY, 8, plateHeight);
+
         // اللوح السالب (يمين)
         this.graphics.fillStyle(0x3b82f6, 1);
-        this.graphics.fillRect(675, plateY, 10, plateHeight);
+        this.graphics.fillRect(rightX - 3, plateY, 8, plateHeight);
 
-        // 4. رسم المجال الكهربائي (العازل)
-        this.electricField.setPosition(650, 150);
-        this.electricField.setSize(50, plateHeight);
-        
-        // 5. رسم الشحنات (+ و -) بناءً على قيمة الشحنة Q
-        let numCharges = Math.min(Math.floor(this.charge / 3), 40); // حد أقصى بصري
-        let stepY = plateHeight / (numCharges || 1);
-        
+        // الشحنات (+ و -)
+        let numCharges = Math.min(Math.max(Math.floor(chargeAmount / 4), 1), 16);
+        let stepY = plateHeight / numCharges;
         for (let i = 0; i < numCharges; i++) {
             let cy = plateY + (stepY * i) + (stepY / 2);
-            // شحنة موجبة
-            let plus = this.add.text(605, cy, '+', { fontSize: '14px', color: '#fca5a5' }).setOrigin(0.5);
-            // شحنة سالبة
-            let minus = this.add.text(690, cy, '-', { fontSize: '18px', color: '#93c5fd' }).setOrigin(0.5);
+            let plus = this.add.text(leftX - 13, cy, '+', { fontSize: '13px', color: '#fca5a5', fontStyle: 'bold' }).setOrigin(0.5);
+            let minus = this.add.text(rightX + 13, cy, '-', { fontSize: '16px', color: '#93c5fd', fontStyle: 'bold' }).setOrigin(0.5);
             this.chargesGroup.addMultiple([plus, minus]);
         }
 
-        // 6. التشبيه المائي (الخزان)
-        // عرض الخزان يعتمد على السعة C
-        let tankWidth = 60 + (this.capacitance * 20);
+        // تسمية المكثف الفرعية
+        if (subLabel) {
+            let lbl = this.add.text(centerX, plateY - 14, subLabel, { fontFamily: 'Tahoma', fontSize: '12px', color: '#cbd5e1' }).setOrigin(0.5);
+            this.chargesGroup.add(lbl);
+        }
+
+        // شرارة انهيار العازل
+        if (isBreakdown) {
+            this.graphics.lineStyle(2.5, 0xffffff, 1);
+            this.graphics.beginPath();
+            this.graphics.moveTo(leftX, centerY);
+            this.graphics.lineTo(centerX - 6, centerY - 14);
+            this.graphics.lineTo(centerX + 6, centerY + 14);
+            this.graphics.lineTo(rightX, centerY);
+            this.graphics.strokePath();
+        }
+    }
+
+    drawVisuals() {
+        this.graphics.clear();
+        this.chargesGroup.clear(true, true);
+        this.fieldsGroup.clear(true, true);
+
+        // تحديد لون وشدة المجال بناءً على الطاقة
+        let fieldColor = 0x38bdf8;
+        let fieldAlpha = 0.15;
+        let isBreakdown = false;
+
+        if (this.energy < 200) {
+            fieldColor = 0x38bdf8; fieldAlpha = 0.15;
+            this.fieldStateText.setText('المجال: ضعيف ☁️').setColor('#38bdf8');
+        } else if (this.energy < 800) {
+            fieldColor = 0x22c55e; fieldAlpha = 0.3;
+            this.fieldStateText.setText('المجال: معتدل ومستقر ⚡').setColor('#22c55e');
+        } else if (this.energy < 2000) {
+            fieldColor = 0xeab308; fieldAlpha = 0.5;
+            this.fieldStateText.setText('المجال: قوي جداً 🔥').setColor('#eab308');
+        } else {
+            fieldColor = 0xef4444; fieldAlpha = 0.7;
+            isBreakdown = true;
+            this.fieldStateText.setText('المجال: خطر انهيار العازل 💥!').setColor('#ef4444');
+        }
+
+        // 1. رسم البطارية (يسار)
+        let batHeight = 30 + (this.voltage * 2);
+        this.graphics.fillStyle(0x1e3a8a, 1);
+        this.graphics.fillRect(110, 155 - (batHeight / 2), 40, batHeight);
+        this.graphics.fillStyle(0x3b82f6, 1);
+        this.graphics.fillRect(110, 155 - (batHeight / 2) - 10, 40, 10);
+
+        // 2. رسم الأسلاك والمكثفات حسب الوضع المختار
+        this.graphics.lineStyle(5, 0x475569, 1);
+        let plateHeight = 36 + (this.baseCap * 7);
+
+        if (this.mode === 'single') {
+            // أسلاك الدائرة الفردية
+            this.graphics.beginPath();
+            this.graphics.moveTo(130, 120);
+            this.graphics.lineTo(130, 75);
+            this.graphics.lineTo(537, 75);
+            this.graphics.lineTo(537, 155);
+            this.graphics.strokePath();
+
+            this.graphics.beginPath();
+            this.graphics.moveTo(130, 190);
+            this.graphics.lineTo(130, 235);
+            this.graphics.lineTo(583, 235);
+            this.graphics.lineTo(583, 155);
+            this.graphics.strokePath();
+
+            this.drawSingleCapacitorUnit(560, 155, plateHeight, this.charge, fieldColor, fieldAlpha, isBreakdown, `C = ${this.baseCap}F`);
+            this.capLabel.setText(`مكثف مفرد (C_total = ${this.totalCap}F)`);
+        } 
+        else if (this.mode === 'series') {
+            // توصيل على التوالي: مكثفان متتاليان في نفس المسار
+            // السلك من القطب الموجب إلى C1
+            this.graphics.beginPath();
+            this.graphics.moveTo(130, 120);
+            this.graphics.lineTo(130, 75);
+            this.graphics.lineTo(427, 75);
+            this.graphics.lineTo(427, 155);
+            this.graphics.strokePath();
+
+            // السلك الواصل بين C1 و C2
+            this.graphics.beginPath();
+            this.graphics.moveTo(473, 155);
+            this.graphics.lineTo(617, 155);
+            this.graphics.strokePath();
+
+            // السلك من C2 إلى القطب السالب
+            this.graphics.beginPath();
+            this.graphics.moveTo(663, 155);
+            this.graphics.lineTo(663, 235);
+            this.graphics.lineTo(130, 235);
+            this.graphics.lineTo(130, 190);
+            this.graphics.strokePath();
+
+            // في التوالي، الشحنة على كل مكثف تساوي الشحنة الكلية (Q1 = Q2 = Q_total)
+            this.drawSingleCapacitorUnit(450, 155, plateHeight * 0.85, this.charge, fieldColor, fieldAlpha, isBreakdown, `C1=${this.baseCap}F`);
+            this.drawSingleCapacitorUnit(640, 155, plateHeight * 0.85, this.charge, fieldColor, fieldAlpha, isBreakdown, `C2=${this.baseCap}F`);
+            this.capLabel.setText(`توالي: السعة الكلية تقل للنصف (C_total = ${this.totalCap}F)`);
+        } 
+        else if (this.mode === 'parallel') {
+            // توصيل على التوازي: تفرع إلى مسارين متوازيين
+            // السلك الرئيسي العلوي والسفلي إلى نقاط التفرع
+            this.graphics.beginPath();
+            this.graphics.moveTo(130, 120);
+            this.graphics.lineTo(130, 75);
+            this.graphics.lineTo(350, 75); // نقطة التفرع الموجبة
+            this.graphics.strokePath();
+
+            this.graphics.beginPath();
+            this.graphics.moveTo(130, 190);
+            this.graphics.lineTo(130, 235);
+            this.graphics.lineTo(730, 235); // نقطة التفرع السالبة
+            this.graphics.strokePath();
+
+            // خط التوزيع العمودي الأيسر (الموجب) والأيمن (السالب)
+            this.graphics.lineBetween(350, 75, 350, 200);
+            this.graphics.lineBetween(730, 110, 730, 235);
+
+            // المسار الأول (C1 في الأعلى y=110)
+            this.graphics.lineBetween(350, 110, 517, 110);
+            this.graphics.lineBetween(563, 110, 730, 110);
+
+            // المسار الثاني (C2 في الأسفل y=200)
+            this.graphics.lineBetween(350, 200, 517, 200);
+            this.graphics.lineBetween(563, 200, 730, 200);
+
+            // نقاط التوصيل (Nodes)
+            this.graphics.fillStyle(0x38bdf8, 1);
+            this.graphics.fillCircle(350, 110, 5);
+            this.graphics.fillCircle(730, 200, 5);
+
+            // في التوازي، الشحنة الكلية تنقسم على المكثفين (Q_each = Q_total / 2)
+            let halfCharge = this.charge / 2;
+            let pHeightParallel = Math.min(plateHeight * 0.65, 65);
+            this.drawSingleCapacitorUnit(540, 110, pHeightParallel, halfCharge, fieldColor, fieldAlpha, isBreakdown, `C1=${this.baseCap}F`);
+            this.drawSingleCapacitorUnit(540, 200, pHeightParallel, halfCharge, fieldColor, fieldAlpha, isBreakdown, `C2=${this.baseCap}F`);
+            this.capLabel.setText(`توازي: السعة الكلية تتضاعف (C_total = ${this.totalCap}F)`);
+        }
+
+        // الخط الفاصل الأفقي
+        this.graphics.lineStyle(2, 0x334155, 1);
+        this.graphics.lineBetween(50, 290, 750, 290);
+
+        // 3. التشبيه المائي (الخزان) - عرضه يعكس السعة المكافئة الكلية (totalCap)
+        // ملاحظة: totalCap تتراوح بين 1F (في التوالي لـ 2F) إلى 20F (في التوازي لـ 10F)
+        let tankWidth = 50 + (this.totalCap * 18);
         let tankX = 400 - (tankWidth / 2);
         let maxTankHeight = 150;
         
@@ -380,8 +511,8 @@ class CapacitorScene extends Phaser.Scene {
         let waterHeight = (this.voltage / 24) * maxTankHeight;
         let waterY = 550 - waterHeight;
 
-        // رسم الماء (الشحنة Q هي المساحة المظللة)
-        this.graphics.fillStyle(0x0ea5e9, 0.7);
+        // رسم الماء (الشحنة الكلية Q هي المساحة المظللة)
+        this.graphics.fillStyle(0x0ea5e9, 0.75);
         this.graphics.fillRect(tankX, waterY, tankWidth, waterHeight);
         
         // رسم حدود الخزان
@@ -393,46 +524,16 @@ class CapacitorScene extends Phaser.Scene {
         this.graphics.lineTo(tankX + tankWidth, 550 - maxTankHeight);
         this.graphics.strokePath();
 
-        // ==========================================
-        // مطابقة الحالات (الطاقة والمجال الكهربائي)
-        // ==========================================
-        if (this.energy < 200) {
-            // حالة 1: طاقة منخفضة
-            this.electricField.setFillStyle(0x38bdf8, 0.1);
-            this.fieldStateText.setText('المجال: ضعيف ☁️').setColor('#38bdf8');
-        } else if (this.energy < 800) {
-            // حالة 2: طاقة متوسطة
-            this.electricField.setFillStyle(0x22c55e, 0.3);
-            this.fieldStateText.setText('المجال: معتدل ومستقر ⚡').setColor('#22c55e');
-        } else if (this.energy < 2000) {
-            // حالة 3: طاقة عالية
-            this.electricField.setFillStyle(0xeab308, 0.5);
-            this.fieldStateText.setText('المجال: قوي جداً 🔥').setColor('#eab308');
-        } else {
-            // حالة 4: خطر انهيار العازل (Dielectric Breakdown)
-            this.electricField.setFillStyle(0xef4444, 0.7);
-            this.fieldStateText.setText('المجال: خطر انهيار العازل 💥!').setColor('#ef4444');
-            
-            // رسم شرارة افتراضية بسيطة
-            this.graphics.lineStyle(3, 0xffffff, 1);
-            this.graphics.beginPath();
-            this.graphics.moveTo(625, 150);
-            this.graphics.lineTo(640, 130);
-            this.graphics.lineTo(660, 160);
-            this.graphics.lineTo(675, 150);
-            this.graphics.strokePath();
-        }
-
         // تحديث النصوص
         this.batteryLabel.setText(`البطارية\n${this.voltage}V`);
-        this.capLabel.setText(`المكثف\n${this.capacitance}F`);
     }
 
     update(time, delta) {
-        // تأثير نبض خفيف للمجال الكهربائي في الحالات العالية
         if (this.energy >= 800) {
-            let pulse = Math.abs(Math.sin(time / 150)) * 0.3;
-            this.electricField.setAlpha(0.5 + pulse);
+            let pulse = Math.abs(Math.sin(time / 150)) * 0.25;
+            this.fieldsGroup.getChildren().forEach(rect => {
+                rect.setAlpha(0.45 + pulse);
+            });
         }
     }
 }
@@ -452,52 +553,89 @@ const game = new Phaser.Game(config);
 // ==========================================
 // 2. تحديث واجهة التحكم والحسابات الرياضية
 // ==========================================
+let currentMode = 'single';
+
 const voltSlider = document.getElementById('voltageSlider');
 const capSlider = document.getElementById('capSlider');
 const voltValue = document.getElementById('voltValue');
 const capValue = document.getElementById('capValue');
+const totalCapValue = document.getElementById('totalCapValue');
 const chargeValue = document.getElementById('chargeValue');
 const energyValue = document.getElementById('energyValue');
 const statusBadge = document.getElementById('statusBadge');
 const capDesc = document.getElementById('capDesc');
+const modeFormulaTitle = document.getElementById('modeFormulaTitle');
+const capEqFormula = document.getElementById('capEqFormula');
 
 function calculateCapacitor() {
     let v = parseFloat(voltSlider.value);
-    let c = parseFloat(capSlider.value);
+    let baseC = parseFloat(capSlider.value);
+    let totalC = baseC;
+
+    if (currentMode === 'single') {
+        totalC = baseC;
+        modeFormulaTitle.innerText = 'معادلات المكثف الفردي';
+        capEqFormula.innerText = `C_total = C = ${totalC} F`;
+    } else if (currentMode === 'series') {
+        // مكثفان متماثلان على التوالي: C_total = C / 2
+        totalC = baseC / 2;
+        modeFormulaTitle.innerText = 'معادلات التوصيل على التوالي (2 مكثف)';
+        capEqFormula.innerText = `C_total = C / 2 = ${totalC} F`;
+    } else if (currentMode === 'parallel') {
+        // مكثفان متماثلان على التوازي: C_total = 2 * C
+        totalC = baseC * 2;
+        modeFormulaTitle.innerText = 'معادلات التوصيل على التوازي (2 مكثف)';
+        capEqFormula.innerText = `C_total = C1 + C2 = ${totalC} F`;
+    }
     
-    // القوانين
-    let q = c * v; // Q = C * V
-    let e = 0.5 * c * Math.pow(v, 2); // E = 0.5 * C * V^2
+    // القوانين الكلية
+    let q = totalC * v; // Q = C_total * V
+    let e = 0.5 * totalC * Math.pow(v, 2); // E = 0.5 * C_total * V^2
 
     voltValue.innerText = v + ' V';
-    capValue.innerText = c + ' F';
-    chargeValue.innerHTML = q + ' <span class="fs-6 text-muted">كولوم</span>';
-    energyValue.innerHTML = Math.round(e) + ' <span class="fs-6 text-muted">جول</span>';
+    capValue.innerText = baseC + ' F';
+    totalCapValue.innerText = totalC + ' F';
+    chargeValue.innerHTML = q + ' <span class="fs-6 text-muted">C</span>';
+    energyValue.innerHTML = Math.round(e) + ' <span class="fs-6 text-muted">J</span>';
 
     // تحديث بطاقة الوصف والبادج الخارجي حسب الطاقة E
     if (e < 200) {
         statusBadge.className = "badge bg-info text-dark fs-6 w-100 py-2";
-        statusBadge.innerText = "حالة المكثف: شحن ضعيف ☁️";
+        statusBadge.innerText = "حالة النظام: شحن ضعيف ☁️";
         capDesc.innerText = "تخزين طاقة منخفض. المجال الكهربائي بين الألواح ضعيف جداً.";
     } else if (e < 800) {
         statusBadge.className = "badge bg-success fs-6 w-100 py-2";
-        statusBadge.innerText = "حالة المكثف: شحن مستقر ⚡";
-        capDesc.innerText = "تناسب جيد بين مساحة الألواح والجهد. تخزين طاقة معتدل وآمن.";
+        statusBadge.innerText = "حالة النظام: شحن مستقر ⚡";
+        capDesc.innerText = "تناسب جيد بين السعة المكافئة والجهد. تخزين طاقة معتدل وآمن.";
     } else if (e < 2000) {
         statusBadge.className = "badge bg-warning text-dark fs-6 w-100 py-2";
-        statusBadge.innerText = "حالة المكثف: شحن عالي 🔥";
-        capDesc.innerText = "تكدس كبير للإلكترونات. المجال الكهربائي قوي جداً ويقترب من الحد الأقصى.";
+        statusBadge.innerText = "حالة النظام: شحن عالي 🔥";
+        capDesc.innerText = "تكدس كبير للشحنات. المجال الكهربائي قوي جداً ويقترب من الحد الأقصى.";
     } else {
         statusBadge.className = "badge bg-danger fs-6 w-100 py-2";
-        statusBadge.innerText = "حالة المكثف: خطر الانهيار 💥";
-        capDesc.innerText = "تحذير: الجهد المطبق مرتفع جداً! المجال الكهربائي قد يخترق المادة العازلة وتحدث شرارة (تلف المكثف).";
+        statusBadge.innerText = "حالة النظام: خطر الانهيار 💥";
+        capDesc.innerText = "تحذير: الطاقة والجهد مرتفعان جداً! قد يخترق المجال الكهربائي المادة العازلة ويتلف المكثفات.";
     }
 
     // إرسال البيانات لمحرك Phaser
     window.dispatchEvent(new CustomEvent('updateCapacitor', { 
-        detail: { v: v, c: c, q: q, e: e } 
+        detail: { mode: currentMode, v: v, baseC: baseC, totalC: totalC, q: q, e: e } 
     }));
 }
+
+// الاستماع لأزرار تبديل وضع التوصيل
+document.getElementById('modeSingle').addEventListener('change', () => {
+    currentMode = 'single';
+    calculateCapacitor();
+});
+document.getElementById('modeSeries').addEventListener('change', () => {
+    currentMode = 'series';
+    calculateCapacitor();
+});
+document.getElementById('modeParallel').addEventListener('change', () => {
+    currentMode = 'parallel';
+    calculateCapacitor();
+});
 
 voltSlider.addEventListener('input', calculateCapacitor);
 capSlider.addEventListener('input', calculateCapacitor);

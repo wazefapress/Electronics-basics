@@ -5,19 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO محركات البحث الأساسية -->
-    <title>أساسيات الإلكترونيات - المقاومة الكهربائية</title>
-    <meta name="description" content="تطبيق تفاعلي تعليمي لمحاكاة عمل المقاومة الكهربائية ودورها في التحكم بتدفق التيار الكهربائي باستخدام Bootstrap و Phaser.">
-    <meta name="keywords" content="المقاومة الكهربائية, أساسيات الإلكترونيات, محاومة, قانون أوم, فيزياء, Phaser, Bootstrap">
+    <title>أساسيات الإلكترونيات - المقاومة الكهربائية (توالي وتوازي)</title>
+    <meta name="description" content="تطبيق تفاعلي تعليمي لمحاكاة عمل المقاومة الكهربائية وتوصيل المقاومات على التوالي والتوازي باستخدام Bootstrap و Phaser.">
+    <meta name="keywords" content="المقاومة الكهربائية, توصيل التوالي, توصيل التوازي, أساسيات الإلكترونيات, قانون أوم, Phaser, Bootstrap">
     <meta name="author" content="هيثم زيدان">
 
-    <!-- SEO لوسائل التواصل الاجتماعي (Open Graph / Facebook & Twitter) -->
+    <!-- SEO لوسائل التواصل الاجتماعي -->
     <meta property="og:title" content="أساسيات الإلكترونيات - المقاومة الكهربائية">
-    <meta property="og:description" content="اكتشف كيف تحد المقاومة الكهربائية من تدفق التيار وتحمي مكونات الدائرة من خلال محاكاة تفاعلية.">
+    <meta property="og:description" content="اكتشف كيف تحد المقاومة الكهربائية من تدفق التيار وقارن بين توصيل التوالي والتوازي.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Electrical+Resistor+Simulation">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="أساسيات الإلكترونيات - المقاومة الكهربائية">
-    <meta name="twitter:description" content="تطبيق تفاعلي لفهم عمل المقاومة الكهربائية والتحكم بالتيار.">
 
     <!-- Bootstrap 5 CSS (RTL) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
@@ -54,6 +52,16 @@
         .card-custom:hover {
             transform: translateY(-3px);
         }
+        .formula-box {
+            background-color: #f1f5f9;
+            border-right: 4px solid #0d6efd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: center;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -64,13 +72,13 @@
             <span class="navbar-brand mb-0 h1 fs-5 fs-md-4 text-truncate">
                 <i class="fa-solid fa-gauge-high text-warning ms-2"></i> أساسيات الإلكترونيات - المقاومة الكهربائية
             </span>
-            <button id="shareBtn" class="btn btn-outline-light btn-sm flex-shrink-0">
-<i class="fa-solid fa-share-nodes ms-1"></i>
+            <button id="shareBtn" class="btn btn-outline-light btn-sm flex-shrink-0" title="مشاركة التطبيق">
+                <i class="fa-solid fa-share-nodes ms-1"></i>
             </button>
         </div>
     </header>
 
-    <!-- شريط التنقل الفرعي / زر العودة إلى الصفحة الرئيسية -->
+    <!-- شريط التنقل الفرعي -->
     <div class="bg-white border-bottom py-2 shadow-sm">
         <div class="container d-flex justify-content-start align-items-center">
             <a href="index.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center fw-bold">
@@ -83,22 +91,33 @@
     <main class="container my-4">
         <div class="row g-4">
             
-            <!-- بطاقة تعريف المقاومة وطريقة عملها -->
+            <!-- بطاقة تعريف المقاومة وطرق التوصيل -->
             <div class="col-lg-5">
                 <div class="card card-custom h-100 p-3 bg-white">
                     <div class="card-body">
                         <h3 class="card-title text-primary mb-3 h4">
                             <i class="fa-solid fa-bolt text-warning ms-2"></i> بطاقة تعريف المقاومة
                         </h3>
-                        <p class="text-muted small">تعرف على دور المقاومة في تقييد وتنظيم تدفق التيار الكهربائي في الدوائر.</p>
+                        <p class="card-text lh-lg small">
+                            المقاومة الكهربائية (Resistor) هي مكون يعيق مرور التيار الكهربائي بدرجة محددة، وتقاس وحدتها بالأوم (Ω).
+                        </p>
                         <hr>
-                        <h5 class="fw-bold text-dark mt-3 fs-6">طريقة العمل:</h5>
-                        <p class="card-text lh-lg small">
-المقاومة الكهربائية (Resistor) هي مكون إلكتروني يعيق مرور التيار الكهربائي بدرجة محددة، وتقاس وحدتها بالأوم Ω.
+                        
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-link text-primary ms-1"></i> 1. التوصيل على التوالي (Series):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            تُوصل المقاومات الواحدة تلو الأخرى في مسار واحد، فيمر نفس التيار في الجميع وتزداد المقاومة الكلية (يضعف التيار وتقل إضاءة المصباح).
                         </p>
-                        <p class="card-text lh-lg small">
-                            <strong>تنظيم التيار:</strong> عند إغلاق المفتاح، تتدفق الإلكترونات سالبة الشحنة <strong>(-)</strong> عبر الأسلاك وتمر عبر المقاومة التي تقوم بتهذيب وتخفيض شدة التيار لحماية المكونات الحساسة كالمصابيح والأجهزة.
+                        <div class="formula-box small mb-3">R_total = R1 + R2</div>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-code-branch text-success ms-1"></i> 2. التوصيل على التوازي (Parallel):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            تتفرع الأسلاك ليمر التيار في مسارات متعددة في نفس الوقت، فتقل المقاومة الكلية (يزداد التيار الكلي وتقوى إضاءة المصباح).
                         </p>
+                        <div class="formula-box small">1 / R_total = (1 / R1) + (1 / R2)</div>
                     </div>
                 </div>
             </div>
@@ -107,14 +126,34 @@
             <div class="col-lg-7">
                 <div class="card card-custom h-100 p-3 bg-white text-center">
                     <div class="card-body d-flex flex-column justify-content-between">
-                        <h4 class="card-title text-secondary mb-3 h5">لوحة المحاكاة التفاعلية (انقر على المفتاح للتحكم)</h4>
+                        <div>
+                            <h4 class="card-title text-secondary mb-3 h5">لوحة المحاكاة التفاعلية (اختر نوع التوصيل وانقر على المفتاح)</h4>
+                            
+                            <!-- أزرار اختيار وضع التوصيل -->
+                            <div class="btn-group mb-3 w-100" role="group" aria-label="أنواع توصيل المقاومات">
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeSingle" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeSingle">
+                                    <i class="fa-solid fa-minus ms-1"></i> مقاومة واحدة (100Ω)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeSeries" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeSeries">
+                                    <i class="fa-solid fa-ellipsis ms-1"></i> توصيل على التوالي (200Ω)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeParallel" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeParallel">
+                                    <i class="fa-solid fa-bars ms-1"></i> توصيل على التوازي (50Ω)
+                                </label>
+                            </div>
+                        </div>
                         
                         <!-- حاوية عرض المحاكاة المتجاوبة -->
                         <div id="game-container" class="mb-3"></div>
 
                         <!-- حالة الدائرة والنظام النصية -->
                         <div>
-                            <span id="statusText" class="badge bg-danger fs-6 px-3 py-2">الحالة: الدائرة مفتوحة (لا يوجد تدفق)</span>
+                            <span id="statusText" class="badge bg-danger fs-6 px-3 py-2 text-wrap">الحالة: الدائرة مفتوحة (لا يوجد تدفق)</span>
                         </div>
                     </div>
                 </div>
@@ -138,6 +177,8 @@
     <!-- JavaScript الخاص بالتطبيق والمحاكاة -->
     <script>
         let isClosed = false; // الحالة الافتراضية للدائرة (مفتوحة)
+        let currentMode = 'single'; // الوضع الافتراضي: 'single' | 'series' | 'parallel'
+        let activeScene = null;
 
         class ResistorScene extends Phaser.Scene {
             constructor() {
@@ -145,6 +186,7 @@
             }
 
             create() {
+                activeScene = this;
                 const w = this.scale.width;
                 const h = this.scale.height;
                 this.w = w;
@@ -153,37 +195,30 @@
                 // خلفية اللوحة
                 this.add.rectangle(w / 2, h / 2, w, h, 0x111111);
 
-                // رسم أسلاك الدائرة الكهربائية
-                const graphics = this.add.graphics();
-                graphics.lineStyle(5, 0x555555);
-                graphics.strokeRect(90, 50, w - 180, h - 100);
+                // حاويات للأسلاك والمقاومات لتسهيل تحديثها عند تغيير الوضع
+                this.wireGraphics = this.add.graphics();
+                this.componentsGroup = this.add.group();
 
-                // مصباح دلالة في أعلى الدائرة
-                this.bulbBg = this.add.circle(w / 2, 50, 18, 0x444444);
-                this.add.text(w / 2 - 7, 38, '💡', { fontSize: '16px' });
-
-                // رسم مكون المقاومة الكهربائية (Resistor) في الجانب الأيمن العلوي
-                this.resistorBody = this.add.rectangle(w - 150, 50, 60, 24, 0xd2b48c).setStrokeStyle(2, 0x8b4513);
-                // خطوط الألوان على المقاومة
-                this.add.rectangle(w - 165, 50, 4, 24, 0xff0000); // أحمر
-                this.add.rectangle(w - 155, 50, 4, 24, 0x8b4513); // بني
-                this.add.rectangle(w - 145, 50, 4, 24, 0xffd700); // ذهبي
-                this.add.text(w - 170, 75, 'المقاومة (Resistor)', { fill: '#aaa', fontSize: '11px' });
+                // مصباح دلالة في أعلى اليسار للدائرة
+                this.bulbGlow = this.add.circle(210, 60, 26, 0xffd700, 0);
+                this.bulbBg = this.add.circle(210, 60, 18, 0x444444);
+                this.add.text(202, 48, '💡', { fontSize: '18px' });
+                this.add.text(185, 85, 'المصباح', { fill: '#aaa', fontSize: '11px' });
 
                 // رسم جسم البطارية في الأسفل كمصدر طاقة
-                this.add.rectangle(w / 2, h - 50, 130, 35, 0x333333).setStrokeStyle(2, 0x777777);
-                this.add.text(w / 2 - 30, h - 58, 'البطارية', { fill: '#fff', fontSize: '13px', fontFamily: 'Segoe UI' });
-                this.add.text(w / 2 - 55, h - 58, '(-)', { fill: '#ff4444', fontSize: '14px', fontWeight: 'bold' });
-                this.add.text(w / 2 + 40, h - 58, '(+)', { fill: '#44bbff', fontSize: '14px', fontWeight: 'bold' });
+                this.add.rectangle(w / 2, h - 50, 140, 36, 0x333333).setStrokeStyle(2, 0x777777);
+                this.add.text(w / 2 - 32, h - 58, 'البطارية 9V', { fill: '#fff', fontSize: '12px', fontFamily: 'Segoe UI' });
+                this.add.text(w / 2 - 60, h - 58, '(-)', { fill: '#ff4444', fontSize: '14px', fontWeight: 'bold' });
+                this.add.text(w / 2 + 42, h - 58, '(+)', { fill: '#44bbff', fontSize: '14px', fontWeight: 'bold' });
 
                 // --- المفتاح الكهربائي التفاعلي على اليسار ---
-                this.switchContainer = this.add.container(90, h / 2);
-                const hitZone = this.add.rectangle(0, 0, 50, 70, 0x000000, 0).setInteractive({ useHandCursor: true });
+                this.switchContainer = this.add.container(90, h / 2 + 10);
+                const hitZone = this.add.rectangle(0, 0, 55, 75, 0x000000, 0).setInteractive({ useHandCursor: true });
                 this.switchBaseBox = this.add.rectangle(0, 0, 24, 50, 0x333333).setStrokeStyle(2, 0x888888);
                 this.switchBlade = this.add.rectangle(0, -12, 6, 26, 0xff4444).setOrigin(0.5, 1);
 
                 this.switchContainer.add([hitZone, this.switchBaseBox, this.switchBlade]);
-                this.add.text(45, h / 2 - 60, 'مفتاح 🖲️', { fontSize: '12px', fill: '#00ffcc' });
+                this.add.text(42, h / 2 - 55, 'مفتاح 🖲️', { fontSize: '12px', fill: '#00ffcc' });
 
                 // حدث النقر على المفتاح للتبديل
                 const toggleCircuit = () => {
@@ -192,19 +227,88 @@
                 };
 
                 hitZone.on('pointerdown', toggleCircuit);
-                this.switchBlade.setInteractive();
+                this.switchBlade.setInteractive({ useHandCursor: true });
                 this.switchBlade.on('pointerdown', toggleCircuit);
 
-                // --- إنشاء الإلكترونات المتحركة مع قطبيتها (-) الواضحة في الأسلاك ---
+                // --- إنشاء الإلكترونات المتحركة ---
                 this.electrons = [];
-                for (let i = 0; i < 10; i++) {
+                const totalElectrons = 14;
+                for (let i = 0; i < totalElectrons; i++) {
                     let particleContainer = this.add.container(0, 0);
-                    let circle = this.add.circle(0, 0, 8, 0x00d2ff).setStrokeStyle(1, 0xffffff);
-                    let label = this.add.text(-4, -7, '-', { fill: '#ffffff', fontSize: '14px', fontWeight: 'bold' });
+                    let circle = this.add.circle(0, 0, 7, 0x00d2ff).setStrokeStyle(1, 0xffffff);
+                    let label = this.add.text(-3.5, -6.5, '-', { fill: '#ffffff', fontSize: '13px', fontWeight: 'bold' });
                     particleContainer.add([circle, label]);
                     particleContainer.visible = false;
                     
-                    this.electrons.push({ obj: particleContainer, progress: i * (1 / 10) });
+                    this.electrons.push({ 
+                        obj: particleContainer, 
+                        progress: i / totalElectrons,
+                        branch: i % 2 // يستخدم لتقسيم الإلكترونات في وضع التوازي (0 للفرع العلوي، 1 للسفلي)
+                    });
+                }
+
+                this.buildCircuitLayout();
+                this.updateSwitchVisual();
+            }
+
+            // دالة مساعدة لرسم مكون مقاومة بألوانها
+            drawResistorComponent(x, y, labelText) {
+                const body = this.add.rectangle(x, y, 64, 22, 0xd2b48c).setStrokeStyle(2, 0x8b4513);
+                const b1 = this.add.rectangle(x - 16, y, 4, 22, 0x8b4513); // بني (1)
+                const b2 = this.add.rectangle(x - 6, y, 4, 22, 0x000000);  // أسود (0)
+                const b3 = this.add.rectangle(x + 4, y, 4, 22, 0x8b4513);  // بني (x10)
+                const b4 = this.add.rectangle(x + 16, y, 4, 22, 0xffd700); // ذهبي
+                const txt = this.add.text(x - 32, y + 15, labelText, { fill: '#ccc', fontSize: '11px', fontFamily: 'Segoe UI' });
+
+                this.componentsGroup.addMultiple([body, b1, b2, b3, b4, txt]);
+                return body;
+            }
+
+            // إعادة رسم الأسلاك والمقاومات حسب الوضع المختار
+            buildCircuitLayout() {
+                this.wireGraphics.clear();
+                this.componentsGroup.clear(true, true);
+                this.resistorBodies = [];
+
+                const w = this.w;
+                const h = this.h;
+                this.wireGraphics.lineStyle(5, 0x555555);
+
+                if (currentMode === 'single') {
+                    // مستطيل الدائرة الأساسي
+                    this.wireGraphics.strokeRect(90, 60, w - 180, h - 110);
+                    this.resistorBodies.push(this.drawResistorComponent(520, 60, 'R = 100Ω'));
+                } 
+                else if (currentMode === 'series') {
+                    // مستطيل الدائرة الأساسي مع مقاومتين متتاليتين
+                    this.wireGraphics.strokeRect(90, 60, w - 180, h - 110);
+                    this.resistorBodies.push(this.drawResistorComponent(430, 60, 'R1 = 100Ω'));
+                    this.resistorBodies.push(this.drawResistorComponent(590, 60, 'R2 = 100Ω'));
+                } 
+                else if (currentMode === 'parallel') {
+                    // الدائرة الرئيسية مع تفرع في الأعلى
+                    // السلك السفلي والأيسر والأيمن
+                    this.wireGraphics.beginPath();
+                    this.wireGraphics.moveTo(90, 60);
+                    this.wireGraphics.lineTo(360, 60); // نقطة التفرع اليسرى
+                    this.wireGraphics.moveTo(640, 60); // نقطة التجمع اليمنى
+                    this.wireGraphics.lineTo(w - 90, 60);
+                    this.wireGraphics.lineTo(w - 90, h - 50);
+                    this.wireGraphics.lineTo(90, h - 50);
+                    this.wireGraphics.lineTo(90, 60);
+                    this.wireGraphics.strokePath();
+
+                    // الفرع العلوي (y = 30)
+                    this.wireGraphics.strokeRect(360, 30, 280, 60);
+
+                    // نقطتا التوصيل (Nodes)
+                    const n1 = this.add.circle(360, 60, 6, 0x00ffcc);
+                    const n2 = this.add.circle(640, 60, 6, 0x00ffcc);
+                    this.componentsGroup.addMultiple([n1, n2]);
+
+                    // المقاومتان على التوازي
+                    this.resistorBodies.push(this.drawResistorComponent(500, 30, 'R1 = 100Ω'));
+                    this.resistorBodies.push(this.drawResistorComponent(500, 90, 'R2 = 100Ω'));
                 }
 
                 this.updateSwitchVisual();
@@ -216,49 +320,62 @@
                 if (isClosed) {
                     this.switchBlade.setRotation(0);
                     this.switchBlade.setFillStyle(0x00ff66); 
-                    this.bulbBg.setFillStyle(0xffd700); // إضاءة المصباح
-                    this.resistorBody.setStrokeStyle(2, 0x00ffcc);
+                    this.resistorBodies.forEach(r => r.setStrokeStyle(2, 0x00ffcc));
                     
-                    if (statusBadge) {
-                        statusBadge.className = "badge bg-success fs-6 px-3 py-2";
-                        statusBadge.innerText = "الحالة: الدائرة مغلقة (المقاومة تنظم التيار ويضيء المصباح ⚡)";
+                    if (currentMode === 'single') {
+                        this.bulbBg.setFillStyle(0xffd700);
+                        this.bulbGlow.setAlpha(0.25);
+                        statusBadge.className = "badge bg-success fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "مقاومة واحدة (100Ω): تيار متوسط وإضاءة طبيعية 💡";
+                    } else if (currentMode === 'series') {
+                        this.bulbBg.setFillStyle(0xb8860b); // إضاءة أضعف
+                        this.bulbGlow.setAlpha(0.08);
+                        statusBadge.className = "badge bg-warning text-dark fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "توصيل توالي (200Ω): المقاومة تضاعفت فقلّ التيار وضعفت الإضاءة 🔅";
+                    } else if (currentMode === 'parallel') {
+                        this.bulbBg.setFillStyle(0xffff00); // إضاءة قوية جداً
+                        this.bulbGlow.setAlpha(0.45);
+                        statusBadge.className = "badge bg-info text-dark fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "توصيل توازي (50Ω): انقسم التيار بين المسارين وازدادت الإضاءة الكلية ⚡";
                     }
                 } else {
                     this.switchBlade.setRotation(Math.PI / 3); 
                     this.switchBlade.setFillStyle(0xff4444); 
-                    this.bulbBg.setFillStyle(0x444444); // إطفاء المصباح
-                    this.resistorBody.setStrokeStyle(2, 0x8b4513);
+                    this.bulbBg.setFillStyle(0x444444);
+                    this.bulbGlow.setAlpha(0);
+                    this.resistorBodies.forEach(r => r.setStrokeStyle(2, 0x8b4513));
                     
-                    if (statusBadge) {
-                        statusBadge.className = "badge bg-danger fs-6 px-3 py-2";
-                        statusBadge.innerText = "الحالة: الدائرة مفتوحة (لا يوجد تدفق)";
-                    }
+                    statusBadge.className = "badge bg-danger fs-6 px-3 py-2 text-wrap";
+                    statusBadge.innerText = "الحالة: الدائرة مفتوحة (لا يوجد تدفق)";
                 }
             }
 
             update(time, delta) {
                 if (isClosed) {
-                    // تحريك الإلكترونات بانتظام عبر المقاومة والأسلاك
+                    // تحديد سرعة الإلكترونات بناءً على المقاومة المكافئة
+                    let speed = 0.003; // الوضع الفردي (100 أوم)
+                    if (currentMode === 'series') speed = 0.0016;   // أبطأ بسبب زيادة المقاومة (200 أوم)
+                    if (currentMode === 'parallel') speed = 0.0048; // أسرع بسبب نقص المقاومة الكلية (50 أوم)
+
                     this.electrons.forEach((item) => {
                         item.obj.visible = true;
-                        item.progress += 0.003; 
+                        item.progress += speed; 
                         if (item.progress > 1) item.progress = 0;
 
-                        let pos = this.getPathPos(item.progress);
+                        let pos = this.getPathPos(item.progress, item.branch);
                         item.obj.x = pos.x;
                         item.obj.y = pos.y;
                     });
                 } else {
-                    // إخفاء الإلكترونات عند فتح الدائرة
                     this.electrons.forEach(item => item.obj.visible = false);
                 }
             }
 
-            // دالة حساب مسار تدفق الإلكترونات حول المستطيل
-            getPathPos(p) {
+            // دالة حساب مسار تدفق الإلكترونات حول الدائرة (تدعم التفرع في التوازي)
+            getPathPos(p, branch) {
                 const w = this.w;
                 const h = this.h;
-                const minX = 90, maxX = w - 90, minY = 50, maxY = h - 50;
+                const minX = 90, maxX = w - 90, minY = 60, maxY = h - 50;
 
                 const topLen = maxX - minX;
                 const rightLen = maxY - minY;
@@ -269,7 +386,14 @@
                 let dist = p * totalLen;
 
                 if (dist <= topLen) {
-                    return { x: minX + dist, y: minY };
+                    let currentX = minX + dist;
+                    let currentY = minY;
+
+                    // إذا كان الوضع توازي، ينقسم المسار بين x=360 و x=640
+                    if (currentMode === 'parallel' && currentX >= 360 && currentX <= 640) {
+                        currentY = (branch === 0) ? 30 : 90;
+                    }
+                    return { x: currentX, y: currentY };
                 }
                 dist -= topLen;
                 if (dist <= rightLen) {
@@ -298,13 +422,27 @@
 
         const game = new Phaser.Game(config);
 
+        // الاستماع لأزرار تبديل وضع التوصيل
+        document.getElementById('modeSingle').addEventListener('change', () => {
+            currentMode = 'single';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+        document.getElementById('modeSeries').addEventListener('change', () => {
+            currentMode = 'series';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+        document.getElementById('modeParallel').addEventListener('change', () => {
+            currentMode = 'parallel';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+
         // زر المشاركة
         document.getElementById('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
                         title: 'أساسيات الإلكترونيات - المقاومة الكهربائية',
-                        text: 'تطبيق تفاعلي رائع لمحاكاة المقاومة الكهربائية وتنظيم التيار!',
+                        text: 'تطبيق تفاعلي لمحاكاة توصيل المقاومات على التوالي والتوازي!',
                         url: window.location.href,
                     });
                 } catch (err) {
