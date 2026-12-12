@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project documentation
+    url: https://github.com/wazefapress/Electronics-basics#readme
+    about: Read the project overview, features, and setup information.
+  - name: Contribution guidelines
+    url: https://github.com/wazefapress/Electronics-basics/blob/main/CONTRIBUTING.md
+    about: Read how to contribute code, documentation, or component data.
+  - name: Security policy
+    url: https://github.com/wazefapress/Electronics-basics/blob/main/SECURITY.md
+    about: Learn how to report a security concern privately.

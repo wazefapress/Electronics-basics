@@ -1,0 +1,91 @@
+name: Bug report
+description: Report a reproducible problem in Electronics Basics PWA.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Electronics Basics PWA.
+        Do not include passwords, API keys, personal information, or security vulnerability details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Describe the bug
+      description: A clear description of what is not working.
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps needed to reproduce the problem.
+      placeholder: |
+        1. Open...
+        2. Select...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: What happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Component search or filtering
+        - Component details or datasheet
+        - Interactive pinout
+        - Cold / hot testing content
+        - Component comparison or favorites
+        - Quiz or learning activity
+        - Arabic RTL layout
+        - English interface
+        - Dark / light theme
+        - PWA / installation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Chrome 120
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+      placeholder: e.g. Android phone, Windows 11 laptop
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or console messages
+      description: Remove secrets and personal information before attaching.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing Issues for a similar report.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

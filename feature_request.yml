@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest an improvement or new capability for Electronics Basics PWA.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a focused proposal that could improve the project for electronics learners, technicians, or developers.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem?
+      description: Explain the need or limitation this proposal addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you'd like
+      description: Explain how the feature should work.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe other approaches you considered.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Project area
+      options:
+        - Component database
+        - Pinout visualization
+        - Testing and troubleshooting
+        - Search and filtering
+        - Comparison and favorites
+        - Quizzes and learning
+        - User interface and accessibility
+        - PWA and offline experience
+        - Documentation
+        - Developer experience
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add sketches, examples, datasheet links, or screenshots if useful.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing Issues and Discussions for a similar proposal.
+          required: true
