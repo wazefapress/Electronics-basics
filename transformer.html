@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO محركات البحث الأساسية -->
+    <title>أساسيات الإلكترونيات - المحول الكهربائي (Transformer)</title>
+    <meta name="description" content="تطبيق تفاعلي تعليمي لمحاكاة عمل المحول الكهربائي (رافع، خافض، عازل) والحث المتبادل باستخدام Bootstrap و Phaser.">
+    <meta name="keywords" content="المحول الكهربائي, محول رافع للجهد, محول خافض للجهد, الحث المتبادل, التيار المتردد, أساسيات الإلكترونيات, Phaser, Bootstrap">
+    <meta name="author" content="هيثم زيدان">
+
+    <!-- SEO لوسائل التواصل الاجتماعي -->
+    <meta property="og:title" content="أساسيات الإلكترونيات - المحول الكهربائي (Transformer)">
+    <meta property="og:description" content="اكتشف كيف يغير المحول الكهربائي الجهد والتيار عبر الحث المتبادل ونسبة عدد اللفات.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Electrical+Transformer+Simulation">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Bootstrap 5 CSS (RTL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        #game-container {
+            width: 100%;
+            height: 360px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: #1a1a1a;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card-custom:hover {
+            transform: translateY(-3px);
+        }
+        .formula-box {
+            background-color: #f1f5f9;
+            border-right: 4px solid #0d6efd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: center;
+            font-weight: bold;
+        }
+        .stat-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fs-5 fs-md-4 text-truncate">
+                <i class="fa-solid fa-bolt-lightning text-warning ms-2"></i> أساسيات الإلكترونيات - المحول الكهربائي
+            </span>
+            <button id="shareBtn" class="btn btn-outline-light btn-sm flex-shrink-0" title="مشاركة التطبيق">
+                <i class="fa-solid fa-share-nodes ms-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الفرعي -->
+    <div class="bg-white border-bottom py-2 shadow-sm">
+        <div class="container d-flex justify-content-start align-items-center">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center fw-bold">
+                <i class="fa-solid fa-arrow-right ms-2"></i> العودة إلى الصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container my-4">
+        <div class="row g-4">
+            
+            <!-- بطاقة تعريف المحول وأنواعه -->
+            <div class="col-lg-5">
+                <div class="card card-custom h-100 p-3 bg-white">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary mb-3 h4">
+                            <i class="fa-solid fa-right-left text-warning ms-2"></i> بطاقة تعريف المحول (Transformer)
+                        </h3>
+                        <p class="card-text lh-lg small">
+                            المحول الكهربائي عنصر ينقل الطاقة الكهربائية بين دائرتين عبر <strong>الحث المتبادل</strong> دون اتصال مباشر، ويعمل فقط مع <strong>التيار المتردد (AC)</strong> لتوليد فيض مغناطيسي متغير داخل القلب الحديدي.
+                        </p>
+                        <hr>
+                        
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-arrow-trend-up text-success ms-1"></i> 1. المحول الرافع (Step-Up):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            عدد لفات الملف الثانوي أكبر من الابتدائي (N_s > N_p)، فيزداد جهد الخرج ويقل التيار بنفس النسبة.
+                        </p>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-arrow-trend-down text-danger ms-1"></i> 2. المحول الخافض (Step-Down):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            عدد لفات الملف الثانوي أقل من الابتدائي (N_s < N_p)، فينخفض جهد الخرج ويزداد التيار.
+                        </p>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-equals text-primary ms-1"></i> 3. المحول العازل (1:1 Isolation):
+                        </h5>
+                        <p class="small text-muted mb-3">
+                            يتساوى عدد اللفات (N_p = N_s)، يبقى الجهد ثابتاً ويُستخدم لعزل الدوائر كهربائياً للحماية.
+                        </p>
+
+                        <div class="formula-box small mb-2">Vs / Vp = Ns / Np = Ip / Is</div>
+                        <div class="formula-box small">Pin ≈ Pout &nbsp;|&nbsp; Vp · Ip = Vs · Is</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محاكاة المحول والأزرار التفاعلية (Phaser) -->
+            <div class="col-lg-7">
+                <div class="card card-custom h-100 p-3 bg-white text-center">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="card-title text-secondary mb-3 h5">لوحة المحاكاة التفاعلية (اختر نوع المحول وشغّل المصدر)</h4>
+                            
+                            <!-- أزرار اختيار نوع المحول -->
+                            <div class="btn-group mb-3 w-100" role="group" aria-label="أنواع المحولات الكهربائية">
+                                <input type="radio" class="btn-check" name="transformerMode" id="modeIsolation" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeIsolation">
+                                    <i class="fa-solid fa-equals ms-1"></i> عازل (1:1)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="transformerMode" id="modeStepUp" autocomplete="off">
+                                <label class="btn btn-outline-success fw-bold btn-sm py-2" for="modeStepUp">
+                                    <i class="fa-solid fa-arrow-up ms-1"></i> رافع (1:2)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="transformerMode" id="modeStepDown" autocomplete="off">
+                                <label class="btn btn-outline-danger fw-bold btn-sm py-2" for="modeStepDown">
+                                    <i class="fa-solid fa-arrow-down ms-1"></i> خافض (2:1)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- حاوية عرض المحاكاة المتجاوبة -->
+                        <div id="game-container" class="mb-3"></div>
+
+                        <!-- قراءات سريعة للجهد ونسبة التحويل -->
+                        <div class="row g-2 mb-3 text-center">
+                            <div class="col-4">
+                                <div class="stat-box">
+                                    <div class="text-muted small">جهد الدخل (Vp)</div>
+                                    <div class="fw-bold text-primary" id="vpReadout">0 V AC</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-box">
+                                    <div class="text-muted small">نسبة اللفات (Np:Ns)</div>
+                                    <div class="fw-bold text-dark" id="ratioReadout">100 : 100</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-box">
+                                    <div class="text-muted small">جهد الخرج (Vs)</div>
+                                    <div class="fw-bold text-success" id="vsReadout">0 V AC</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- حالة الدائرة والنظام النصية -->
+                        <div>
+                            <span id="statusText" class="badge bg-danger fs-6 px-3 py-2 text-wrap">الحالة: مصدر التيار المتردد مفصول (لا يوجد فيض مغناطيسي)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- الشريط السفلي (Footer) -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto shadow-inner">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="mb-0 small">
+                جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم: <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
+            </p>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+                <i class="fa-brands fa-github ms-1"></i> تابعني على GitHub
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript الخاص بالتطبيق والمحاكاة -->
+    <script>
+        let isPowered = false; // حالة مصدر التيار المتردد
+        let currentMode = 'isolation'; // 'isolation' | 'stepUp' | 'stepDown'
+        let activeScene = null;
+
+        const modesConfig = {
+            isolation: { np: 100, ns: 100, vp: 12, vs: 12, primaryCoils: 4, secondaryCoils: 4, label: '100 : 100', bulbAlpha: 0.45, bulbColor: 0xffd700 },
+            stepUp:    { np: 100, ns: 200, vp: 12, vs: 24, primaryCoils: 3, secondaryCoils: 6, label: '100 : 200', bulbAlpha: 0.85, bulbColor: 0xffff66 },
+            stepDown:  { np: 200, ns: 100, vp: 12, vs: 6,  primaryCoils: 6, secondaryCoils: 3, label: '200 : 100', bulbAlpha: 0.20, bulbColor: 0xd97706 }
+        };
+
+        class TransformerScene extends Phaser.Scene {
+            constructor() {
+                super('TransformerScene');
+            }
+
+            create() {
+                activeScene = this;
+                const w = this.scale.width;
+                const h = this.scale.height;
+                this.w = w;
+                this.h = h;
+                this.acPhase = 0;
+
+                // خلفية اللوحة
+                this.add.rectangle(w / 2, h / 2, w, h, 0x111111);
+
+                // رسم القلب الحديدي (مربع مفرغ في المنتصف)
+                const coreW = 240, coreH = 220;
+                const coreX = w / 2, coreY = h / 2;
+                this.add.rectangle(coreX, coreY, coreW, coreH, 0x475569).setStrokeStyle(3, 0x94a3b8);
+                this.add.rectangle(coreX, coreY, coreW - 76, coreH - 76, 0x111111).setStrokeStyle(2, 0x64748b);
+                this.add.text(coreX, coreY - coreH / 2 + 16, 'قلب حديدي مغناطيسي', { fill: '#cbd5e1', fontSize: '12px', fontFamily: 'Segoe UI' }).setOrigin(0.5);
+
+                // طبقة الفيض المغناطيسي المتردد داخل القلب
+                this.fluxGraphics = this.add.graphics();
+
+                // حاويات الأسلاك والملفات
+                this.wireGraphics = this.add.graphics();
+                this.coilsGroup = this.add.group();
+
+                // --- الدائرة الابتدائية (يسار) ---
+                // مصدر AC
+                this.add.circle(110, coreY, 26, 0x1e293b).setStrokeStyle(3, 0x38bdf8);
+                this.add.text(110, coreY - 2, '~', { fill: '#38bdf8', fontSize: '30px', fontWeight: 'bold' }).setOrigin(0.5);
+                this.add.text(110, coreY + 40, 'مصدر AC (12V)', { fill: '#cbd5e1', fontSize: '11px', fontFamily: 'Segoe UI' }).setOrigin(0.5);
+
+                // مفتاح التشغيل التفاعلي على اليسار السفلي
+                this.switchContainer = this.add.container(185, coreY + 90);
+                const hitZone = this.add.rectangle(0, 0, 70, 45, 0x000000, 0).setInteractive({ useHandCursor: true });
+                this.switchBg = this.add.rectangle(0, 0, 46, 22, 0x333333).setStrokeStyle(2, 0x888888);
+                this.switchBlade = this.add.rectangle(-16, 0, 32, 6, 0xff4444).setOrigin(0, 0.5);
+                this.switchContainer.add([hitZone, this.switchBg, this.switchBlade]);
+                this.add.text(185, coreY + 115, 'مفتاح التشغيل 🖲️', { fontSize: '11px', fill: '#00ffcc', fontFamily: 'Segoe UI' }).setOrigin(0.5);
+
+                const togglePower = () => {
+                    isPowered = !isPowered;
+                    this.updateStatusUI();
+                };
+                hitZone.on('pointerdown', togglePower);
+                this.switchBlade.setInteractive({ useHandCursor: true }).on('pointerdown', togglePower);
+
+                // --- الدائرة الثانوية (يمين) ---
+                // مصباح الحمل
+                this.bulbGlow = this.add.circle(690, coreY, 34, 0xffd700, 0);
+                this.bulbBg = this.add.circle(690, coreY, 20, 0x334155).setStrokeStyle(2, 0x94a3b8);
+                this.add.text(690, coreY, '💡', { fontSize: '20px' }).setOrigin(0.5);
+                this.add.text(690, coreY + 40, 'حمل (مصباح)', { fill: '#cbd5e1', fontSize: '11px', fontFamily: 'Segoe UI' }).setOrigin(0.5);
+
+                // إنشاء جسيمات الإلكترونات للتيار المتردد (ذهاب وإياب)
+                this.primaryElectrons = this.createElectrons(8, 0x38bdf8);
+                this.secondaryElectrons = this.createElectrons(8, 0x4ade80);
+
+                // تسميات الملفات
+                this.primaryLabel = this.add.text(coreX - 102, coreY - 125, '', { fill: '#fbbf24', fontSize: '12px', fontFamily: 'Segoe UI' }).setOrigin(0.5);
+                this.secondaryLabel = this.add.text(coreX + 102, coreY - 125, '', { fill: '#fbbf24', fontSize: '12px', fontFamily: 'Segoe UI' }).setOrigin(0.5);
+
+                this.buildTransformerLayout();
+                this.updateStatusUI();
+            }
+
+            createElectrons(count, color) {
+                const list = [];
+                for (let i = 0; i < count; i++) {
+                    const c = this.add.circle(0, 0, 5, color).setStrokeStyle(1, 0xffffff);
+                    c.visible = false;
+                    list.push({ obj: c, baseProgress: i / count });
+                }
+                return list;
+            }
+
+            drawCoilOnSide(x, centerY, coilsCount, side) {
+                const g = this.add.graphics();
+                g.lineStyle(4, 0xd97706);
+                const coilHeight = Math.min(20, 120 / coilsCount);
+                const totalH = coilsCount * coilHeight;
+                const startY = centerY - totalH / 2;
+
+                for (let i = 0; i < coilsCount; i++) {
+                    const y = startY + i * coilHeight;
+                    g.beginPath();
+                    if (side === 'left') {
+                        g.moveTo(x - 24, y);
+                        g.lineTo(x + 24, y + coilHeight * 0.5);
+                    } else {
+                        g.moveTo(x + 24, y);
+                        g.lineTo(x - 24, y + coilHeight * 0.5);
+                    }
+                    g.strokePath();
+                }
+                this.coilsGroup.add(g);
+            }
+
+            buildTransformerLayout() {
+                this.wireGraphics.clear();
+                this.coilsGroup.clear(true, true);
+
+                const cfg = modesConfig[currentMode];
+                const coreY = this.h / 2;
+                const leftCoreX = this.w / 2 - 102;
+                const rightCoreX = this.w / 2 + 102;
+
+                // أسلاك الدائرة الابتدائية
+                this.wireGraphics.lineStyle(4, 0x64748b);
+                this.wireGraphics.strokeRect(110, coreY - 90, leftCoreX - 110 - 20, 180);
+
+                // أسلاك الدائرة الثانوية
+                this.wireGraphics.strokeRect(rightCoreX + 20, coreY - 90, 690 - (rightCoreX + 20), 180);
+
+                // رسم لفات الملف الابتدائي والثانوي
+                this.drawCoilOnSide(leftCoreX, coreY, cfg.primaryCoils, 'left');
+                this.drawCoilOnSide(rightCoreX, coreY, cfg.secondaryCoils, 'right');
+
+                this.primaryLabel.setText(`الابتدائي (Np = {cfg.np})`);
+                this.secondaryLabel.setText(`الثانوي (Ns = {cfg.ns})`);
+
+                this.updateStatusUI();
+            }
+
+            updateStatusUI() {
+                const cfg = modesConfig[currentMode];
+                const statusBadge = document.getElementById('statusText');
+                const vpEl = document.getElementById('vpReadout');
+                const ratioEl = document.getElementById('ratioReadout');
+                const vsEl = document.getElementById('vsReadout');
+
+                ratioEl.innerText = cfg.label;
+
+                if (isPowered) {
+                    this.switchBlade.setRotation(0);
+                    this.switchBlade.setFillStyle(0x00ff66);
+                    vpEl.innerText = `{cfg.vp} V AC`;
+                    vsEl.innerText = `{cfg.vs} V AC`;
+
+                    let modeName = currentMode === 'stepUp' ? 'رافع للجهد' : (currentMode === 'stepDown' ? 'خافض للجهد' : 'عازل');
+                    statusBadge.className = "badge bg-success fs-6 px-3 py-2 text-wrap";
+                    statusBadge.innerText = `الحالة: المحول يعمل ({modeName}) — جاري نقل الطاقة بالحث المتبادل ⚡`;
+                } else {
+                    this.switchBlade.setRotation(-Math.PI / 5);
+                    this.switchBlade.setFillStyle(0xff4444);
+                    vpEl.innerText = '0 V AC';
+                    vsEl.innerText = '0 V AC';
+
+                    statusBadge.className = "badge bg-danger fs-6 px-3 py-2 text-wrap";
+                    statusBadge.innerText = "الحالة: مصدر التيار المتردد مفصول (لا يوجد فيض مغناطيسي)";
+                }
+            }
+
+            update(time, delta) {
+                const cfg = modesConfig[currentMode];
+                this.fluxGraphics.clear();
+
+                if (isPowered) {
+                    this.acPhase += delta * 0.005;
+                    const osc = Math.sin(this.acPhase); // يتأرجح بين -1 و 1
+                    const intensity = Math.abs(osc);
+
+                    // رسم خطوط الفيض المغناطيسي المتردد داخل القلب الحديدي
+                    const coreW = 202, coreH = 182;
+                    const x = this.w / 2 - coreW / 2;
+                    const y = this.h / 2 - coreH / 2;
+                    const fluxColor = osc >= 0 ? 0x38bdf8 : 0xf43f5e;
+                    this.fluxGraphics.lineStyle(3, fluxColor, intensity * 0.85);
+                    this.fluxGraphics.strokeRect(x, y, coreW, coreH);
+
+                    // تحديث إضاءة المصباح حسب نوع المحول
+                    this.bulbGlow.setFillStyle(cfg.bulbColor, cfg.bulbAlpha * (0.6 + 0.4 * intensity));
+                    this.bulbBg.setFillStyle(cfg.bulbColor);
+
+                    // تحريك الإلكترونات ذهاباً وإياباً (تيار متردد)
+                    const shift = osc * 0.06;
+                    this.updateElectronsLoop(this.primaryElectrons, 110, this.w / 2 - 122, this.h / 2 - 90, this.h / 2 + 90, shift);
+                    this.updateElectronsLoop(this.secondaryElectrons, this.w / 2 + 122, 690, this.h / 2 - 90, this.h / 2 + 90, -shift);
+                } else {
+                    this.bulbGlow.setAlpha(0);
+                    this.bulbBg.setFillStyle(0x334155);
+                    this.primaryElectrons.forEach(e => e.obj.visible = false);
+                    this.secondaryElectrons.forEach(e => e.obj.visible = false);
+                }
+            }
+
+            updateElectronsLoop(electrons, minX, maxX, minY, maxY, shift) {
+                const w = maxX - minX;
+                const h = maxY - minY;
+                const perim = 2 * (w + h);
+
+                electrons.forEach(item => {
+                    item.obj.visible = true;
+                    let p = (item.baseProgress + shift) % 1;
+                    if (p < 0) p += 1;
+                    let d = p * perim;
+
+                    if (d <= w) {
+                        item.obj.setPosition(minX + d, minY);
+                    } else if (d <= w + h) {
+                        item.obj.setPosition(maxX, minY + (d - w));
+                    } else if (d <= 2 * w + h) {
+                        item.obj.setPosition(maxX - (d - w - h), maxY);
+                    } else {
+                        item.obj.setPosition(minX, maxY - (d - 2 * w - h));
+                    }
+                });
+            }
+        }
+
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 400,
+            parent: 'game-container',
+            scale: {
+                mode: Phaser.Scale.FIT,
+                autoCenter: Phaser.Scale.CENTER_BOTH
+            },
+            scene: TransformerScene
+        };
+
+        const game = new Phaser.Game(config);
+
+        // أزرار تبديل نوع المحول
+        document.getElementById('modeIsolation').addEventListener('change', () => {
+            currentMode = 'isolation';
+            if (activeScene) activeScene.buildTransformerLayout();
+        });
+        document.getElementById('modeStepUp').addEventListener('change', () => {
+            currentMode = 'stepUp';
+            if (activeScene) activeScene.buildTransformerLayout();
+        });
+        document.getElementById('modeStepDown').addEventListener('change', () => {
+            currentMode = 'stepDown';
+            if (activeScene) activeScene.buildTransformerLayout();
+        });
+
+        // زر المشاركة
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'أساسيات الإلكترونيات - المحول الكهربائي',
+                        text: 'تطبيق تفاعلي لمحاكاة عمل المحول الكهربائي (رافع، خافض، عازل) والحث المتبادل!',
+                        url: window.location.href,
+                    });
+                } catch (err) {
+                    console.log('تم إلغاء المشاركة');
+                }
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('تم نسخ رابط التطبيق إلى الحافظة!');
+            }
+        });
+    </script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
