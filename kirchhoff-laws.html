@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ================= SEO Tags ================= -->
+    <title>أساسيات الإلكترونيات | محاكاة قوانين كيرشوف وتشبيه خزان المياه</title>
+    <meta name="description" content="تطبيق ويب تفاعلي لمحاكاة قوانين كيرشوف (قانون التيار KCL وقانون الجهد KVL) مع تشبيه بصري لتفرع أنابيب المياه.">
+    <meta name="keywords" content="قوانين كيرشوف, KCL, KVL, أساسيات الإلكترونيات, فيزياء, محاكاة تفاعلية, Phaser 3, Bootstrap 5">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="أساسيات الإلكترونيات | محاكاة قوانين كيرشوف">
+    <meta property="og:description" content="تعلم قوانين كيرشوف للتيار والجهد بطريقة تفاعلية عبر محاكاة الدائرة الكهربائية وتفرع أنابيب المياه.">
+    <meta property="og:type" content="website">
+    <!-- ============================================== -->
+
+    <!-- استدعاء Bootstrap 5 و Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- استدعاء Phaser 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .custom-navbar, .custom-footer {
+            background-color: #1e293b;
+            border-color: #334155 !important;
+        }
+
+        .info-card {
+            background-color: #1e293b;
+            border: 1px solid #0dcaf0;
+            border-radius: 12px;
+        }
+
+        #phaser-game-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            background-color: #1e293b;
+            border: 1px solid #334155;
+        }
+        
+        .control-panel { 
+            background-color: #1e293b; 
+            border-radius: 12px; 
+            padding: 20px; 
+            border: 1px solid #334155;
+            height: 100%;
+        }
+        
+        .formula-card { 
+            background-color: #020617; 
+            border: 1px solid #3b82f6; 
+            border-radius: 8px;
+        }
+        
+        canvas { display: block; width: 100% !important; height: auto !important; }
+        
+        /* أشرطة التمرير */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #475569;
+            border-radius: 3px;
+        }
+        #r1Slider::-webkit-slider-thumb { background: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+        #r2Slider::-webkit-slider-thumb { background: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+        
+        .main-content { flex: 1; }
+    </style>
+</head>
+<body>
+
+<!-- الشريط العلوي (Navbar) -->
+<nav class="navbar custom-navbar border-bottom py-3 shadow-sm">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1 text-info fw-bold d-flex align-items-center gap-2">
+            <i class="bi bi-diagram-3-fill fs-4"></i>
+            أساسيات الإلكترونيات | قوانين كيرشوف
+        </span>
+        <button class="btn btn-outline-info btn-sm rounded-pill px-3 fw-bold" onclick="sharePage()">
+            <i class="bi bi-share-fill ms-1"></i> مشاركة
+        </button>
+    </div>
+</nav>
+
+<!-- زر العودة إلى الصفحة الرئيسية -->
+<div class="container pt-3">
+    <a href="index.html" class="btn btn-outline-secondary text-slate-300 btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-2">
+        <i class="bi bi-arrow-right"></i>
+        <span>العودة إلى الصفحة الرئيسية</span>
+    </a>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div class="main-content container py-4">
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <h1 class="display-6 fw-bold text-white">المحاكاة التفاعلية لقوانين كيرشوف (KCL & KVL)</h1>
+            <p class="lead text-slate-300 fs-6">تحكم في الجهد والمقاومات وشاهد كيف ينقسم التيار عند العقدة وكيف يتوزع الجهد في الحلقات.</p>
+        </div>
+    </div>
+
+    <!-- بطاقة التعريف -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="info-card p-4 shadow-sm">
+                <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-3">
+                    <div class="text-warning display-4">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-info fw-bold mb-2">بطاقة تعريف: قوانين كيرشوف (Kirchhoff's Laws)</h4>
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <p class="mb-0" style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
+                                    <strong class="text-success">1. قانون كيرشوف للتيار (KCL):</strong> مجموع التيارات الداخلة إلى أي عقدة (نقطة تفرع) يساوي مجموع التيارات الخارجة منها. تماماً مثل أنبوب ماء ينقسم إلى أنبوبين!
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-0" style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
+                                    <strong class="text-primary">2. قانون كيرشوف للجهد (KVL):</strong> المجموع الجبري للجهود في أي مسار مغلق (حلقة) يساوي صفراً. أي أن الجهد الذي تعطيه البطارية يُستهلك بالكامل في الفروع.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- منطقة المحاكاة (Phaser) -->
+        <div class="col-lg-8">
+            <div id="phaser-game-container"></div>
+        </div>
+
+        <!-- لوحة التحكم (Bootstrap) -->
+        <div class="col-lg-4">
+            <div class="control-panel d-flex flex-column">
+                
+                <!-- القاعدة العلمية التفاعلية -->
+                <div class="formula-card p-3 mb-4 text-center shadow-sm">
+                    <h6 class="text-info mb-2">معادلة العقدة (KCL)</h6>
+                    <div class="fs-5 fw-bold text-white mb-2" dir="ltr">
+                        <span class="text-success" id="eqTotal">I<sub>T</sub></span> = 
+                        <span class="text-danger" id="eqI1">I<sub>1</sub></span> + 
+                        <span class="text-warning" id="eqI2">I<sub>2</sub></span>
+                    </div>
+                    <div class="small text-secondary" dir="ltr" id="kclNumbers">
+                        5.00 A = 3.00 A + 2.00 A
+                    </div>
+                    <hr class="border-secondary my-2">
+                    <h6 class="text-info mb-1">معادلة الحلقة (KVL)</h6>
+                    <div class="small text-light" dir="ltr" id="kvlNumbers">
+                        V<sub>s</sub> (12V) - V<sub>R1</sub> (12V) = 0
+                    </div>
+                </div>
+
+                <!-- التحكم في الجهد -->
+                <div class="mb-3">
+                    <h6 class="text-primary fw-bold d-flex justify-content-between">
+                        <span>🔋 جهد البطارية (V<sub>s</sub>)</span>
+                        <span id="voltValue" class="badge bg-primary fs-6">12V</span>
+                    </h6>
+                    <input type="range" id="voltageSlider" min="1" max="24" value="12" step="1" class="form-range w-100">
+                </div>
+
+                <!-- التحكم في المقاومة الأولى -->
+                <div class="mb-3">
+                    <h6 class="text-danger fw-bold d-flex justify-content-between">
+                        <span>🚧 مقاومة الفرع 1 (R<sub>1</sub>)</span>
+                        <span id="r1Value" class="badge bg-danger fs-6">4Ω</span>
+                    </h6>
+                    <input type="range" id="r1Slider" min="1" max="12" value="4" step="1" class="form-range w-100">
+                </div>
+
+                <!-- التحكم في المقاومة الثانية -->
+                <div class="mb-4">
+                    <h6 class="text-warning fw-bold d-flex justify-content-between">
+                        <span>🚧 مقاومة الفرع 2 (R<sub>2</sub>)</span>
+                        <span id="r2Value" class="badge bg-warning text-dark fs-6">6Ω</span>
+                    </h6>
+                    <input type="range" id="r2Slider" min="1" max="12" value="6" step="1" class="form-range w-100">
+                </div>
+
+                <hr class="border-secondary mb-3">
+
+                <!-- نتائج التيارات -->
+                <div class="row g-2 text-center">
+                    <div class="col-12">
+                        <div class="card bg-dark border-success py-2">
+                            <div class="small text-success fw-bold">⚡ التيار الكلي (I<sub>total</sub>)</div>
+                            <div id="iTotalValue" class="fs-4 fw-bold text-white">5.00 A</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card bg-dark border-danger py-2">
+                            <div class="small text-danger fw-bold">تيار الفرع 1 (I<sub>1</sub>)</div>
+                            <div id="i1Value" class="fs-5 fw-bold text-white">3.00 A</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card bg-dark border-warning py-2">
+                            <div class="small text-warning fw-bold">تيار الفرع 2 (I<sub>2</sub>)</div>
+                            <div id="i2Value" class="fs-5 fw-bold text-white">2.00 A</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الشريط السفلي (Footer) -->
+<footer class="custom-footer border-top py-4 mt-auto">
+    <div class="container text-center text-md-start">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-3 mb-md-0 text-slate-300">
+                &copy; 2026 جميع الحقوق محفوظة | تطوير وتصميم: 
+                <a href="https://me.haythamzeidan.workers.dev/" class="text-info text-decoration-none fw-bold mx-1 hover-effect">
+                    هيثم زيدان
+                </a>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="https://github.com/wazefapress" target="_blank" class="btn btn-outline-light rounded-circle p-2 mx-1" aria-label="GitHub Profile">
+                    <i class="bi bi-github fs-5 d-flex"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ==========================================
+// ميزة المشاركة (Share API)
+// ==========================================
+function sharePage() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'أساسيات الإلكترونيات | محاكاة قوانين كيرشوف',
+            text: 'جرب هذه المحاكاة التفاعلية لفهم قوانين كيرشوف للتيار والجهد!',
+            url: window.location.href
+        }).catch((error) => console.error('حدث خطأ:', error));
+    } else {
+        prompt("انسخ الرابط التالي لمشاركته:", window.location.href);
+    }
+}
+
+// ==========================================
+// 1. منطق Phaser 3 (محاكاة التفرع + الخزان)
+// ==========================================
+class KirchhoffScene extends Phaser.Scene {
+    constructor() {
+        super('KirchhoffScene');
+    }
+
+    create() {
+        this.v = 12;
+        this.r1 = 4;
+        this.r2 = 6;
+        this.i1 = this.v / this.r1;
+        this.i2 = this.v / this.r2;
+        this.iTotal = this.i1 + this.i2;
+
+        this.graphics = this.add.graphics();
+
+        // مسار الفرع الأول (العلوي / الأيسر في التفرع)
+        this.pathMainIn = new Phaser.Curves.Path(120, 150).lineTo(120, 70).lineTo(300, 70);
+        this.pathBranch1 = new Phaser.Curves.Path(300, 70).lineTo(500, 70).lineTo(500, 230);
+        this.pathBranch2 = new Phaser.Curves.Path(300, 70).lineTo(300, 150).lineTo(650, 150).lineTo(650, 230).lineTo(500, 230);
+        this.pathMainOut = new Phaser.Curves.Path(500, 230).lineTo(120, 230).lineTo(120, 150);
+
+        // مسارات تشبيه المياه (أنبوب رئيسي ينقسم إلى أنبوبين)
+        this.waterMain = new Phaser.Curves.Path(140, 460).lineTo(310, 460);
+        this.waterB1 = new Phaser.Curves.Path(310, 460).lineTo(310, 410).lineTo(680, 410);
+        this.waterB2 = new Phaser.Curves.Path(310, 460).lineTo(310, 510).lineTo(680, 510);
+
+        // إنشاء جزيئات الإلكترونات
+        this.eMainIn = this.createParticles(8, 5, 0x22c55e);
+        this.eBranch1 = this.createParticles(10, 4, 0xef4444);
+        this.eBranch2 = this.createParticles(12, 4, 0xf59e0b);
+        this.eMainOut = this.createParticles(12, 5, 0x22c55e);
+
+        // إنشاء قطرات الماء
+        this.wMain = this.createParticles(10, 6, 0x3b82f6);
+        this.wB1 = this.createParticles(14, 4, 0x60a5fa);
+        this.wB2 = this.createParticles(14, 4, 0x93c5fd);
+
+        // العناوين
+        this.add.text(400, 22, 'الدائرة الكهربائية (قوانين كيرشوف - تفرع توازي)', { fontFamily: 'Tahoma', fontSize: '15px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
+        this.add.text(400, 310, 'تشبيه تفرع أنابيب المياه (قانون العقدة KCL)', { fontFamily: 'Tahoma', fontSize: '15px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
+
+        // تسميات العناصر
+        this.batLabel = this.add.text(65, 150, 'بطارية\n12V', { fontFamily: 'Tahoma', fontSize: '13px', color: '#60a5fa', align: 'center', rtl: true }).setOrigin(0.5);
+        this.r1Label = this.add.text(400, 45, 'R1 = 4Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#f87171', align: 'center' }).setOrigin(0.5);
+        this.r2Label = this.add.text(475, 125, 'R2 = 6Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#fbbf24', align: 'center' }).setOrigin(0.5);
+        
+        this.nodeInLabel = this.add.text(300, 50, 'عقدة التفرع (A)', { fontFamily: 'Tahoma', fontSize: '12px', color: '#22c55e', rtl: true }).setOrigin(0.5);
+        this.nodeOutLabel = this.add.text(500, 255, 'عقدة التجمع (B)', { fontFamily: 'Tahoma', fontSize: '12px', color: '#22c55e', rtl: true }).setOrigin(0.5);
+
+        this.waterNodeLabel = this.add.text(310, 365, 'نقطة انقسام\nالتدفق', { fontFamily: 'Tahoma', fontSize: '12px', color: '#60a5fa', align: 'center', rtl: true }).setOrigin(0.5);
+
+        this.drawVisuals();
+
+        window.addEventListener('updateKirchhoff', (e) => {
+            this.v = e.detail.v;
+            this.r1 = e.detail.r1;
+            this.r2 = e.detail.r2;
+            this.i1 = e.detail.i1;
+            this.i2 = e.detail.i2;
+            this.iTotal = e.detail.iTotal;
+            this.updateText();
+            this.drawVisuals();
+        });
+    }
+
+    createParticles(count, radius, color) {
+        let arr = [];
+        for (let i = 0; i < count; i++) {
+            let p = this.add.circle(0, 0, radius, color);
+            p.t = i / count;
+            arr.push(p);
+        }
+        return arr;
+    }
+
+    drawVisuals() {
+        this.graphics.clear();
+
+        // رسم الأسلاك الرئيسية
+        this.graphics.lineStyle(10, 0x334155, 1);
+        this.pathMainIn.draw(this.graphics);
+        this.pathBranch1.draw(this.graphics);
+        this.pathBranch2.draw(this.graphics);
+        this.pathMainOut.draw(this.graphics);
+
+        // رسم العقدتين (A و B)
+        this.graphics.fillStyle(0x22c55e, 1);
+        this.graphics.fillCircle(300, 70, 8);
+        this.graphics.fillCircle(500, 230, 8);
+
+        // رسم البطارية
+        let batH = 40 + (this.v * 1.5);
+        this.graphics.fillStyle(0x1e3a8a, 1);
+        this.graphics.fillRect(102, 150 - batH/2, 36, batH);
+        this.graphics.fillStyle(0x3b82f6, 1);
+        this.graphics.fillRect(102, 150 - batH/2 - 8, 36, 8);
+
+        // رسم المقاومة R1
+        this.graphics.fillStyle(0x7f1d1d, 1);
+        this.graphics.fillRect(365, 55, 70, 30);
+        this.graphics.lineStyle(2, 0xf87171, 1);
+        this.graphics.strokeRect(365, 55, 70, 30);
+
+        // رسم المقاومة R2
+        this.graphics.fillStyle(0x78350f, 1);
+        this.graphics.fillRect(440, 135, 70, 30);
+        this.graphics.lineStyle(2, 0xfbbf24, 1);
+        this.graphics.strokeRect(440, 135, 70, 30);
+
+        // خط فاصل بين الدائرة وتشبيه المياه
+        this.graphics.lineStyle(2, 0x334155, 1);
+        this.graphics.lineBetween(40, 285, 760, 285);
+
+        // خزان المياه الرئيسي
+        this.graphics.lineStyle(4, 0x94a3b8, 1);
+        this.graphics.strokeRect(60, 350, 80, 160);
+        let waterHeight = (this.v / 24) * 156;
+        this.graphics.fillStyle(0x2563eb, 0.85);
+        this.graphics.fillRect(62, 510 - waterHeight, 76, waterHeight);
+
+        // أنابيب المياه
+        this.graphics.lineStyle(26, 0x334155, 1);
+        this.waterMain.draw(this.graphics);
+        this.graphics.lineStyle(18, 0x334155, 1);
+        this.waterB1.draw(this.graphics);
+        this.waterB2.draw(this.graphics);
+
+        // صمام الإعاقة 1 (في الأنبوب العلوي)
+        let block1 = (this.r1 / 12) * 7;
+        this.graphics.fillStyle(0xef4444, 1);
+        this.graphics.fillRect(460, 401, 25, block1 + 2);
+        this.graphics.fillRect(460, 419 - (block1 + 2), 25, block1 + 2);
+
+        // صمام الإعاقة 2 (في الأنبوب السفلي)
+        let block2 = (this.r2 / 12) * 7;
+        this.graphics.fillStyle(0xf59e0b, 1);
+        this.graphics.fillRect(460, 501, 25, block2 + 2);
+        this.graphics.fillRect(460, 519 - (block2 + 2), 25, block2 + 2);
+    }
+
+    updateText() {
+        this.batLabel.setText(`بطارية\n${this.v}V`);
+        this.r1Label.setText(`R1 = ${this.r1}Ω`);
+        this.r2Label.setText(`R2 = ${this.r2}Ω`);
+    }
+
+    moveParticles(arr, path, speed) {
+        arr.forEach(p => {
+            p.t += speed;
+            if (p.t >= 1) p.t = 0;
+            let pos = path.getPoint(p.t);
+            if (pos) { p.x = pos.x; p.y = pos.y; }
+        });
+    }
+
+    update(time, delta) {
+        const s = 0.0001 * delta;
+        // سرعة حركة الإلكترونات حسب قيمة كل تيار
+        this.moveParticles(this.eMainIn, this.pathMainIn, this.iTotal * s * 1.2);
+        this.moveParticles(this.eBranch1, this.pathBranch1, this.i1 * s);
+        this.moveParticles(this.eBranch2, this.pathBranch2, this.i2 * s * 0.7);
+        this.moveParticles(this.eMainOut, this.pathMainOut, this.iTotal * s * 0.7);
+
+        // سرعة حركة قطرات الماء
+        this.moveParticles(this.wMain, this.waterMain, this.iTotal * s * 1.2);
+        this.moveParticles(this.wB1, this.waterB1, this.i1 * s * 0.8);
+        this.moveParticles(this.wB2, this.waterB2, this.i2 * s * 0.8);
+    }
+}
+
+const config = {
+    type: Phaser.AUTO,
+    parent: 'phaser-game-container',
+    width: 800,
+    height: 580, 
+    backgroundColor: '#0f172a',
+    scene: KirchhoffScene,
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }
+};
+
+const game = new Phaser.Game(config);
+
+// ==========================================
+// 2. تحديث الواجهة وحسابات قوانين كيرشوف
+// ==========================================
+const voltageSlider = document.getElementById('voltageSlider');
+const r1Slider = document.getElementById('r1Slider');
+const r2Slider = document.getElementById('r2Slider');
+
+function calculateKirchhoff() {
+    let v = parseFloat(voltageSlider.value);
+    let r1 = parseFloat(r1Slider.value);
+    let r2 = parseFloat(r2Slider.value);
+
+    // في التوازي، الجهد ثابت على كلا الفرعين (KVL)
+    let i1 = v / r1;
+    let i2 = v / r2;
+    // قانون كيرشوف للتيار (KCL)
+    let iTotal = i1 + i2;
+
+    // تحديث القيم في الواجهة
+    document.getElementById('voltValue').innerText = v + 'V';
+    document.getElementById('r1Value').innerText = r1 + 'Ω';
+    document.getElementById('r2Value').innerText = r2 + 'Ω';
+
+    document.getElementById('iTotalValue').innerText = iTotal.toFixed(2) + ' A';
+    document.getElementById('i1Value').innerText = i1.toFixed(2) + ' A';
+    document.getElementById('i2Value').innerText = i2.toFixed(2) + ' A';
+
+    document.getElementById('kclNumbers').innerText = 
+        `${iTotal.toFixed(2)} A = ${i1.toFixed(2)} A + ${i2.toFixed(2)} A`;
+    
+    document.getElementById('kvlNumbers').innerText = 
+        `Vs (${v}V) - VR1 (${v}V) = 0  |  Vs (${v}V) - VR2 (${v}V) = 0`;
+
+    window.dispatchEvent(new CustomEvent('updateKirchhoff', { 
+        detail: { v, r1, r2, i1, i2, iTotal } 
+    }));
+}
+
+voltageSlider.addEventListener('input', calculateKirchhoff);
+r1Slider.addEventListener('input', calculateKirchhoff);
+r2Slider.addEventListener('input', calculateKirchhoff);
+calculateKirchhoff();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
