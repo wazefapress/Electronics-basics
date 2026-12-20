@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO محركات البحث الأساسية -->
+    <title>أساسيات الإلكترونيات - الملف الكهربائي (المحث)</title>
+    <meta name="description" content="تطبيق تفاعلي تعليمي لمحاكاة عمل الملف الكهربائي (المحث) وتخزين الطاقة في المجال المغناطيسي وتوصيل الملفات على التوالي والتوازي باستخدام Bootstrap و Phaser.">
+    <meta name="keywords" content="الملف الكهربائي, المحث, الحث الذاتي, المجال المغناطيسي, توصيل التوالي, توصيل التوازي, أساسيات الإلكترونيات, Phaser, Bootstrap">
+    <meta name="author" content="هيثم زيدان">
+
+    <!-- SEO لوسائل التواصل الاجتماعي -->
+    <meta property="og:title" content="أساسيات الإلكترونيات - الملف الكهربائي (المحث)">
+    <meta property="og:description" content="اكتشف كيف يقاوم الملف الكهربائي التغير المفاجئ في التيار ويخزن الطاقة على شكل مجال مغناطيسي.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Electrical+Inductor+Simulation">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Bootstrap 5 CSS (RTL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        #game-container {
+            width: 100%;
+            height: 360px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: #1a1a1a;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card-custom:hover {
+            transform: translateY(-3px);
+        }
+        .formula-box {
+            background-color: #f1f5f9;
+            border-right: 4px solid #0d6efd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fs-5 fs-md-4 text-truncate">
+                <i class="fa-solid fa-magnet text-warning ms-2"></i> أساسيات الإلكترونيات - الملف الكهربائي (المحث)
+            </span>
+            <button id="shareBtn" class="btn btn-outline-light btn-sm flex-shrink-0" title="مشاركة التطبيق">
+                <i class="fa-solid fa-share-nodes ms-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الفرعي -->
+    <div class="bg-white border-bottom py-2 shadow-sm">
+        <div class="container d-flex justify-content-start align-items-center">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center fw-bold">
+                <i class="fa-solid fa-arrow-right ms-2"></i> العودة إلى الصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container my-4">
+        <div class="row g-4">
+            
+            <!-- بطاقة تعريف الملف وطرق التوصيل -->
+            <div class="col-lg-5">
+                <div class="card card-custom h-100 p-3 bg-white">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary mb-3 h4">
+                            <i class="fa-solid fa-bolt text-warning ms-2"></i> بطاقة تعريف الملف (Inductor)
+                        </h3>
+                        <p class="card-text lh-lg small">
+                            الملف الكهربائي أو المحث (Inductor) هو سلك معزول ملفوف على شكل لولب، يقاوم التغير المفاجئ في التيار الكهربائي ويخزن الطاقة على شكل <strong>مجال مغناطيسي</strong>، وتُقاس محاثته بوحدة الهنري (H).
+                        </p>
+                        <hr>
+                        
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-link text-primary ms-1"></i> 1. التوصيل على التوالي (Series):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            تزداد المحاثة الكلية عند توصيل الملفات على التوالي، فيستغرق التيار وقتاً أطول للوصول إلى قيمته العظمى (تباطؤ أكبر عند بدء التشغيل).
+                        </p>
+                        <div class="formula-box small mb-3">L_total = L1 + L2</div>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-code-branch text-success ms-1"></i> 2. التوصيل على التوازي (Parallel):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            تقل المحاثة الكلية عند توصيل الملفات على التوازي، فيرتفع التيار بسرعة أكبر ويصل المصباح إلى إضاءته الكاملة بشكل أسرع.
+                        </p>
+                        <div class="formula-box small mb-3">1 / L_total = (1 / L1) + (1 / L2)</div>
+
+                        <div class="formula-box small">E = ½ L I² &nbsp;|&nbsp; V = L (dI/dt)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محاكاة الملف والأزرار التفاعلية (Phaser) -->
+            <div class="col-lg-7">
+                <div class="card card-custom h-100 p-3 bg-white text-center">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="card-title text-secondary mb-3 h5">لوحة المحاكاة التفاعلية (اختر نوع التوصيل وانقر على المفتاح)</h4>
+                            
+                            <!-- أزرار اختيار وضع التوصيل -->
+                            <div class="btn-group mb-3 w-100" role="group" aria-label="أنواع توصيل الملفات">
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeSingle" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeSingle">
+                                    <i class="fa-solid fa-minus ms-1"></i> ملف واحد (10mH)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeSeries" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeSeries">
+                                    <i class="fa-solid fa-ellipsis ms-1"></i> توالي (20mH)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeParallel" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeParallel">
+                                    <i class="fa-solid fa-bars ms-1"></i> توازي (5mH)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- حاوية عرض المحاكاة المتجاوبة -->
+                        <div id="game-container" class="mb-3"></div>
+
+                        <!-- شريط نسبة شحن المجال المغناطيسي -->
+                        <div class="mb-2 text-start px-1">
+                            <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                <span><i class="fa-solid fa-magnet text-info ms-1"></i>شدة المجال المغناطيسي / التيار</span>
+                                <span id="chargePercent">0%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div id="chargeBar" class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- حالة الدائرة والنظام النصية -->
+                        <div>
+                            <span id="statusText" class="badge bg-danger fs-6 px-3 py-2 text-wrap">الحالة: الدائرة مفتوحة (لا يوجد مجال مغناطيسي)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- الشريط السفلي (Footer) -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto shadow-inner">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="mb-0 small">
+                جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم: <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
+            </p>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+                <i class="fa-brands fa-github ms-1"></i> تابعني على GitHub
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript الخاص بالتطبيق والمحاكاة -->
+    <script>
+        let isClosed = false; // الحالة الافتراضية للدائرة (مفتوحة)
+        let currentMode = 'single'; // الوضع الافتراضي: 'single' | 'series' | 'parallel'
+        let magneticCharge = 0; // من 0 إلى 1 (يمثل تزايد التيار والمجال المغناطيسي)
+        let activeScene = null;
+
+        class InductorScene extends Phaser.Scene {
+            constructor() {
+                super('InductorScene');
+            }
+
+            create() {
+                activeScene = this;
+                const w = this.scale.width;
+                const h = this.scale.height;
+                this.w = w;
+                this.h = h;
+
+                // خلفية اللوحة
+                this.add.rectangle(w / 2, h / 2, w, h, 0x111111);
+
+                // حاويات للأسلاك والملفات والمجال المغناطيسي
+                this.wireGraphics = this.add.graphics();
+                this.fieldGraphics = this.add.graphics();
+                this.componentsGroup = this.add.group();
+
+                // مصباح دلالة في أعلى اليسار للدائرة
+                this.bulbGlow = this.add.circle(210, 60, 28, 0xffd700, 0);
+                this.bulbBg = this.add.circle(210, 60, 18, 0x444444);
+                this.add.text(202, 48, '💡', { fontSize: '18px' });
+                this.add.text(185, 85, 'المصباح', { fill: '#aaa', fontSize: '11px' });
+
+                // رسم جسم البطارية في الأسفل كمصدر طاقة
+                this.add.rectangle(w / 2, h - 50, 140, 36, 0x333333).setStrokeStyle(2, 0x777777);
+                this.add.text(w / 2 - 32, h - 58, 'البطارية 9V', { fill: '#fff', fontSize: '12px', fontFamily: 'Segoe UI' });
+                this.add.text(w / 2 - 60, h - 58, '(-)', { fill: '#ff4444', fontSize: '14px', fontWeight: 'bold' });
+                this.add.text(w / 2 + 42, h - 58, '(+)', { fill: '#44bbff', fontSize: '14px', fontWeight: 'bold' });
+
+                // --- المفتاح الكهربائي التفاعلي على اليسار ---
+                this.switchContainer = this.add.container(90, h / 2 + 10);
+                const hitZone = this.add.rectangle(0, 0, 55, 75, 0x000000, 0).setInteractive({ useHandCursor: true });
+                this.switchBaseBox = this.add.rectangle(0, 0, 24, 50, 0x333333).setStrokeStyle(2, 0x888888);
+                this.switchBlade = this.add.rectangle(0, -12, 6, 26, 0xff4444).setOrigin(0.5, 1);
+
+                this.switchContainer.add([hitZone, this.switchBaseBox, this.switchBlade]);
+                this.add.text(42, h / 2 - 55, 'مفتاح 🖲️', { fontSize: '12px', fill: '#00ffcc' });
+
+                // حدث النقر على المفتاح للتبديل
+                const toggleCircuit = () => {
+                    isClosed = !isClosed;
+                    this.updateSwitchVisual();
+                };
+
+                hitZone.on('pointerdown', toggleCircuit);
+                this.switchBlade.setInteractive({ useHandCursor: true });
+                this.switchBlade.on('pointerdown', toggleCircuit);
+
+                // --- إنشاء الإلكترونات المتحركة ---
+                this.electrons = [];
+                const totalElectrons = 14;
+                for (let i = 0; i < totalElectrons; i++) {
+                    let particleContainer = this.add.container(0, 0);
+                    let circle = this.add.circle(0, 0, 7, 0x00d2ff).setStrokeStyle(1, 0xffffff);
+                    let label = this.add.text(-3.5, -6.5, '-', { fill: '#ffffff', fontSize: '13px', fontWeight: 'bold' });
+                    particleContainer.add([circle, label]);
+                    particleContainer.visible = false;
+                    
+                    this.electrons.push({ 
+                        obj: particleContainer, 
+                        progress: i / totalElectrons,
+                        branch: i % 2
+                    });
+                }
+
+                this.inductorCenters = [];
+                this.buildCircuitLayout();
+                this.updateSwitchVisual();
+            }
+
+            // دالة مساعدة لرسم مكون ملف (حلقات لولبية نحاسية)
+            drawInductorComponent(x, y, labelText) {
+                const bg = this.add.rectangle(x, y, 86, 24, 0x111111);
+                const g = this.add.graphics();
+                g.lineStyle(4, 0xd97706);
+
+                const coils = 4;
+                const coilW = 18;
+                const startX = x - (coils * coilW) / 2;
+
+                for (let i = 0; i < coils; i++) {
+                    g.beginPath();
+                    g.arc(startX + i * coilW + coilW / 2, y, coilW / 2, Math.PI, 0, false);
+                    g.strokePath();
+                }
+
+                const txt = this.add.text(x - 32, y + 14, labelText, { fill: '#ccc', fontSize: '11px', fontFamily: 'Segoe UI' });
+
+                this.componentsGroup.addMultiple([bg, g, txt]);
+                this.inductorCenters.push({ x, y });
+            }
+
+            // إعادة رسم الأسلاك والملفات حسب الوضع المختار
+            buildCircuitLayout() {
+                this.wireGraphics.clear();
+                this.fieldGraphics.clear();
+                this.componentsGroup.clear(true, true);
+                this.inductorCenters = [];
+                magneticCharge = 0; // إعادة التهيئة لملاحظة سلوك البدء من جديد
+
+                const w = this.w;
+                const h = this.h;
+                this.wireGraphics.lineStyle(5, 0x555555);
+
+                if (currentMode === 'single') {
+                    this.wireGraphics.strokeRect(90, 60, w - 180, h - 110);
+                    this.drawInductorComponent(520, 60, 'L = 10mH');
+                } 
+                else if (currentMode === 'series') {
+                    this.wireGraphics.strokeRect(90, 60, w - 180, h - 110);
+                    this.drawInductorComponent(430, 60, 'L1 = 10mH');
+                    this.drawInductorComponent(590, 60, 'L2 = 10mH');
+                } 
+                else if (currentMode === 'parallel') {
+                    this.wireGraphics.beginPath();
+                    this.wireGraphics.moveTo(90, 60);
+                    this.wireGraphics.lineTo(360, 60);
+                    this.wireGraphics.moveTo(640, 60);
+                    this.wireGraphics.lineTo(w - 90, 60);
+                    this.wireGraphics.lineTo(w - 90, h - 50);
+                    this.wireGraphics.lineTo(90, h - 50);
+                    this.wireGraphics.lineTo(90, 60);
+                    this.wireGraphics.strokePath();
+
+                    this.wireGraphics.strokeRect(360, 30, 280, 60);
+
+                    const n1 = this.add.circle(360, 60, 6, 0x00ffcc);
+                    const n2 = this.add.circle(640, 60, 6, 0x00ffcc);
+                    this.componentsGroup.addMultiple([n1, n2]);
+
+                    this.drawInductorComponent(500, 30, 'L1 = 10mH');
+                    this.drawInductorComponent(500, 90, 'L2 = 10mH');
+                }
+
+                this.updateSwitchVisual();
+            }
+
+            updateSwitchVisual() {
+                const statusBadge = document.getElementById('statusText');
+
+                if (isClosed) {
+                    this.switchBlade.setRotation(0);
+                    this.switchBlade.setFillStyle(0x00ff66);
+                    if (magneticCharge < 0.95) {
+                        statusBadge.className = "badge bg-warning text-dark fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "جاري بناء المجال المغناطيسي: الملف يقاوم التغير المفاجئ في التيار... ⏳";
+                    } else {
+                        statusBadge.className = "badge bg-success fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "استقرار التيار: المجال المغناطيسي مكتمل وإضاءة المصباح كاملة ⚡";
+                    }
+                } else {
+                    this.switchBlade.setRotation(Math.PI / 3);
+                    this.switchBlade.setFillStyle(0xff4444);
+                    if (magneticCharge > 0.05) {
+                        statusBadge.className = "badge bg-info text-dark fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "تفريغ المجال المغناطيسي تدريجياً... 🧲";
+                    } else {
+                        statusBadge.className = "badge bg-danger fs-6 px-3 py-2 text-wrap";
+                        statusBadge.innerText = "الحالة: الدائرة مفتوحة (لا يوجد مجال مغناطيسي)";
+                    }
+                }
+            }
+
+            update(time, delta) {
+                // سرعة بناء المجال تعتمد عكسياً على قيمة المحاثة الكلية (L)
+                let rate = 0.0045; // ملف واحد (10mH)
+                if (currentMode === 'series') rate = 0.0020;   // توالي (20mH) - بناء أبطأ
+                if (currentMode === 'parallel') rate = 0.0085; // توازي (5mH) - بناء أسرع
+
+                if (isClosed) {
+                    magneticCharge = Math.min(1, magneticCharge + rate);
+                } else {
+                    magneticCharge = Math.max(0, magneticCharge - rate * 1.4);
+                }
+
+                // تحديث شريط التقدم
+                const pct = Math.round(magneticCharge * 100);
+                document.getElementById('chargePercent').innerText = pct + '%';
+                document.getElementById('chargeBar').style.width = pct + '%';
+
+                // تحديث إضاءة المصباح تدريجياً
+                this.bulbGlow.setAlpha(0.42 * magneticCharge);
+                if (magneticCharge > 0.1) {
+                    this.bulbBg.setFillStyle(magneticCharge > 0.85 ? 0xffff00 : 0xd4af37);
+                } else {
+                    this.bulbBg.setFillStyle(0x444444);
+                }
+
+                // رسم هالات المجال المغناطيسي حول كل ملف
+                this.fieldGraphics.clear();
+                if (magneticCharge > 0.02) {
+                    this.inductorCenters.forEach(c => {
+                        for (let r = 1; r <= 3; r++) {
+                            const alpha = magneticCharge * (0.42 / r);
+                            const rx = 50 + r * 14 * magneticCharge;
+                            const ry = 18 + r * 10 * magneticCharge;
+                            this.fieldGraphics.lineStyle(2, 0x00d2ff, alpha);
+                            this.fieldGraphics.strokeEllipse(c.x, c.y, rx * 2, ry * 2);
+                        }
+                    });
+                }
+
+                // تحديث حالة النص
+                this.updateSwitchVisual();
+
+                // حركة الإلكترونات تتناسب مع قيمة التيار الحالية (magneticCharge)
+                if (magneticCharge > 0.02) {
+                    const maxSpeed = 0.0045;
+                    const currentSpeed = maxSpeed * magneticCharge;
+
+                    this.electrons.forEach((item) => {
+                        item.obj.visible = true;
+                        item.progress += currentSpeed;
+                        if (item.progress > 1) item.progress = 0;
+
+                        let pos = this.getPathPos(item.progress, item.branch);
+                        item.obj.x = pos.x;
+                        item.obj.y = pos.y;
+                    });
+                } else {
+                    this.electrons.forEach(item => item.obj.visible = false);
+                }
+            }
+
+            // دالة حساب مسار تدفق الإلكترونات حول الدائرة (تدعم التفرع في التوازي)
+            getPathPos(p, branch) {
+                const w = this.w;
+                const h = this.h;
+                const minX = 90, maxX = w - 90, minY = 60, maxY = h - 50;
+
+                const topLen = maxX - minX;
+                const rightLen = maxY - minY;
+                const bottomLen = maxX - minX;
+                const leftLen = maxY - minY;
+                const totalLen = topLen + rightLen + bottomLen + leftLen;
+
+                let dist = p * totalLen;
+
+                if (dist <= topLen) {
+                    let currentX = minX + dist;
+                    let currentY = minY;
+
+                    if (currentMode === 'parallel' && currentX >= 360 && currentX <= 640) {
+                        currentY = (branch === 0) ? 30 : 90;
+                    }
+                    return { x: currentX, y: currentY };
+                }
+                dist -= topLen;
+                if (dist <= rightLen) {
+                    return { x: maxX, y: minY + dist };
+                }
+                dist -= rightLen;
+                if (dist <= bottomLen) {
+                    return { x: maxX - dist, y: maxY };
+                }
+                dist -= bottomLen;
+                return { x: minX, y: maxY - dist };
+            }
+        }
+
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 400,
+            parent: 'game-container',
+            scale: {
+                mode: Phaser.Scale.FIT,
+                autoCenter: Phaser.Scale.CENTER_BOTH
+            },
+            scene: InductorScene
+        };
+
+        const game = new Phaser.Game(config);
+
+        // الاستماع لأزرار تبديل وضع التوصيل
+        document.getElementById('modeSingle').addEventListener('change', () => {
+            currentMode = 'single';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+        document.getElementById('modeSeries').addEventListener('change', () => {
+            currentMode = 'series';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+        document.getElementById('modeParallel').addEventListener('change', () => {
+            currentMode = 'parallel';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+
+        // زر المشاركة
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'أساسيات الإلكترونيات - الملف الكهربائي (المحث)',
+                        text: 'تطبيق تفاعلي لمحاكاة عمل الملف الكهربائي والمجال المغناطيسي وتوصيل التوالي والتوازي!',
+                        url: window.location.href,
+                    });
+                } catch (err) {
+                    console.log('تم إلغاء المشاركة');
+                }
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('تم نسخ رابط التطبيق إلى الحافظة!');
+            }
+        });
+    </script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO محركات البحث الأساسية -->
+    <title>أساسيات الإلكترونيات - الموصلات والعوازل الكهربائية</title>
+    <meta name="description" content="تطبيق تفاعلي تعليمي لمحاكاة عمل الموصلات الكهربائية وأشباه الموصلات والعوازل باستخدام Bootstrap و Phaser.">
+    <meta name="keywords" content="الموصلات الكهربائية, العوازل, أشباه الموصلات, النحاس, السيليكون, أساسيات الإلكترونيات, Phaser, Bootstrap">
+    <meta name="author" content="هيثم زيدان">
+
+    <!-- SEO لوسائل التواصل الاجتماعي -->
+    <meta property="og:title" content="أساسيات الإلكترونيات - الموصلات والعوازل الكهربائية">
+    <meta property="og:description" content="اكتشف كيف تسمح الموصلات بتدفق التيار الكهربائي وقارن بين النحاس والسيليكون والبلاستيك.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Electrical+Conductor+Simulation">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Bootstrap 5 CSS (RTL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        #game-container {
+            width: 100%;
+            height: 360px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: #1a1a1a;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card-custom:hover {
+            transform: translateY(-3px);
+        }
+        .formula-box {
+            background-color: #f1f5f9;
+            border-right: 4px solid #0d6efd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fs-5 fs-md-4 text-truncate">
+                <i class="fa-solid fa-plug-circle-bolt text-warning ms-2"></i> أساسيات الإلكترونيات - الموصلات الكهربائية
+            </span>
+            <button id="shareBtn" class="btn btn-outline-light btn-sm flex-shrink-0" title="مشاركة التطبيق">
+                <i class="fa-solid fa-share-nodes ms-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الفرعي -->
+    <div class="bg-white border-bottom py-2 shadow-sm">
+        <div class="container d-flex justify-content-start align-items-center">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center fw-bold">
+                <i class="fa-solid fa-arrow-right ms-2"></i> العودة إلى الصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container my-4">
+        <div class="row g-4">
+            
+            <!-- بطاقة تعريف الموصلات وأنواع المواد -->
+            <div class="col-lg-5">
+                <div class="card card-custom h-100 p-3 bg-white">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary mb-3 h4">
+                            <i class="fa-solid fa-bolt text-warning ms-2"></i> بطاقة تعريف الموصل الكهربائي
+                        </h3>
+                        <p class="card-text lh-lg small">
+                            الموصل الكهربائي (Conductor) هو مادة تسمح بمرور التيار الكهربائي (حركة الإلكترونات الحرة) عبرها بسهولة عالية، وتُقاس الموصلية الكهربائية بوحدة السيمنز لكل متر (S/m).
+                        </p>
+                        <hr>
+                        
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-circle-check text-success ms-1"></i> 1. الموصلات (Conductors):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            تمتلك وفرة من الإلكترونات الحرة مثل النحاس والذهب والألمنيوم، مما يجعل مقاومتها منخفضة جداً وتسمح بمرور تيار قوي.
+                        </p>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-sliders text-warning ms-1"></i> 2. أشباه الموصلات (Semiconductors):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            مثل السيليكون والجرمانيوم، تقع موصليتها بين الموصلات والعوازل، وتُستخدم في صناعة الترانزستورات والرقائق الإلكترونية.
+                        </p>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-ban text-danger ms-1"></i> 3. العوازل (Insulators):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            مثل البلاستيك والمطاط والزجاج، إلكتروناتها مقيدة بقوة ولا تسمح بتدفق التيار الكهربائي.
+                        </p>
+                        <div class="formula-box small mt-2">σ = 1 / ρ &nbsp;|&nbsp; I = V / R</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محاكاة الموصلات والأزرار التفاعلية (Phaser) -->
+            <div class="col-lg-7">
+                <div class="card card-custom h-100 p-3 bg-white text-center">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="card-title text-secondary mb-3 h5">لوحة المحاكاة التفاعلية (اختر المادة وانقر على المفتاح)</h4>
+                            
+                            <!-- أزرار اختيار المادة -->
+                            <div class="btn-group mb-3 w-100" role="group" aria-label="أنواع المواد الكهربائية">
+                                <input type="radio" class="btn-check" name="materialMode" id="modeCopper" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeCopper">
+                                    <i class="fa-solid fa-bolt ms-1"></i> موصل (نحاس)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="materialMode" id="modeSilicon" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeSilicon">
+                                    <i class="fa-solid fa-microchip ms-1"></i> شبه موصل (سيليكون)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="materialMode" id="modePlastic" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modePlastic">
+                                    <i class="fa-solid fa-ban ms-1"></i> عازل (بلاستيك)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- حاوية عرض المحاكاة المتجاوبة -->
+                        <div id="game-container" class="mb-3"></div>
+
+                        <!-- حالة الدائرة والنظام النصية -->
+                        <div>
+                            <span id="statusText" class="badge bg-danger fs-6 px-3 py-2 text-wrap">الحالة: الدائرة مفتوحة (لا يوجد تدفق)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- الشريط السفلي (Footer) -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto shadow-inner">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="mb-0 small">
+                جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم: <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
+            </p>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+                <i class="fa-brands fa-github ms-1"></i> تابعني على GitHub
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript الخاص بالتطبيق والمحاكاة -->
+    <script>
+        let isClosed = false; // الحالة الافتراضية للدائرة (مفتوحة)
+        let currentMaterial = 'copper'; // المادة الافتراضية: 'copper' | 'silicon' | 'plastic'
+        let activeScene = null;
+
+        const materialConfigs = {
+            copper: {
+                name: 'نحاس (Copper)',
+                color: 0xd97706,
+                stroke: 0xf59e0b,
+                activeStroke: 0x00ffcc,
+                speed: 0.0052,
+                bulbColor: 0xffff00,
+                glowAlpha: 0.45,
+                badgeClass: 'badge bg-success fs-6 px-3 py-2 text-wrap',
+                statusMsg: 'موصل (نحاس): تتدفق الإلكترونات بحرية عالية وإضاءة المصباح قوية ⚡'
+            },
+            silicon: {
+                name: 'سيليكون (Silicon)',
+                color: 0x475569,
+                stroke: 0x94a3b8,
+                activeStroke: 0xfacc15,
+                speed: 0.0022,
+                bulbColor: 0xd4af37,
+                glowAlpha: 0.16,
+                badgeClass: 'badge bg-warning text-dark fs-6 px-3 py-2 text-wrap',
+                statusMsg: 'شبه موصل (سيليكون): تدفق محدود للإلكترونات وإضاءة متوسطة 🔅'
+            },
+            plastic: {
+                name: 'بلاستيك (Plastic)',
+                color: 0x27272a,
+                stroke: 0xef4444,
+                activeStroke: 0xef4444,
+                speed: 0,
+                bulbColor: 0x444444,
+                glowAlpha: 0,
+                badgeClass: 'badge bg-secondary fs-6 px-3 py-2 text-wrap',
+                statusMsg: 'عازل (بلاستيك): يمنع حركة الإلكترونات تماماً ولا يضيء المصباح 🚫'
+            }
+        };
+
+        class ConductorScene extends Phaser.Scene {
+            constructor() {
+                super('ConductorScene');
+            }
+
+            create() {
+                activeScene = this;
+                const w = this.scale.width;
+                const h = this.scale.height;
+                this.w = w;
+                this.h = h;
+
+                // خلفية اللوحة
+                this.add.rectangle(w / 2, h / 2, w, h, 0x111111);
+
+                // رسم أسلاك الدائرة الأساسية
+                this.wireGraphics = this.add.graphics();
+                this.wireGraphics.lineStyle(5, 0x555555);
+                this.wireGraphics.strokeRect(90, 60, w - 180, h - 110);
+
+                // مصباح دلالة في أعلى اليسار للدائرة
+                this.bulbGlow = this.add.circle(210, 60, 26, 0xffd700, 0);
+                this.bulbBg = this.add.circle(210, 60, 18, 0x444444);
+                this.add.text(202, 48, '💡', { fontSize: '18px' });
+                this.add.text(185, 85, 'المصباح', { fill: '#aaa', fontSize: '11px' });
+
+                // رسم جسم البطارية في الأسفل كمصدر طاقة
+                this.add.rectangle(w / 2, h - 50, 140, 36, 0x333333).setStrokeStyle(2, 0x777777);
+                this.add.text(w / 2 - 32, h - 58, 'البطارية 9V', { fill: '#fff', fontSize: '12px', fontFamily: 'Segoe UI' });
+                this.add.text(w / 2 - 60, h - 58, '(-)', { fill: '#ff4444', fontSize: '14px', fontWeight: 'bold' });
+                this.add.text(w / 2 + 42, h - 58, '(+)', { fill: '#44bbff', fontSize: '14px', fontWeight: 'bold' });
+
+                // --- منطقة اختبار المادة (الموصل / شبه الموصل / العازل) في الأعلى ---
+                this.materialContainer = this.add.container(500, 60);
+                this.materialBody = this.add.rectangle(0, 0, 160, 30, 0xd97706).setStrokeStyle(2, 0xf59e0b);
+                this.materialClipLeft = this.add.circle(-80, 0, 7, 0x999999).setStrokeStyle(2, 0xffffff);
+                this.materialClipRight = this.add.circle(80, 0, 7, 0x999999).setStrokeStyle(2, 0xffffff);
+                this.materialLabel = this.add.text(0, 0, 'نحاس (Copper)', {
+                    fill: '#ffffff',
+                    fontSize: '12px',
+                    fontFamily: 'Segoe UI',
+                    fontWeight: 'bold'
+                }).setOrigin(0.5);
+                this.add.text(445, 22, 'مادة الاختبار في الدائرة', { fill: '#00ffcc', fontSize: '11px', fontFamily: 'Segoe UI' });
+
+                this.materialContainer.add([this.materialBody, this.materialClipLeft, this.materialClipRight, this.materialLabel]);
+
+                // --- المفتاح الكهربائي التفاعلي على اليسار ---
+                this.switchContainer = this.add.container(90, h / 2 + 10);
+                const hitZone = this.add.rectangle(0, 0, 55, 75, 0x000000, 0).setInteractive({ useHandCursor: true });
+                this.switchBaseBox = this.add.rectangle(0, 0, 24, 50, 0x333333).setStrokeStyle(2, 0x888888);
+                this.switchBlade = this.add.rectangle(0, -12, 6, 26, 0xff4444).setOrigin(0.5, 1);
+
+                this.switchContainer.add([hitZone, this.switchBaseBox, this.switchBlade]);
+                this.add.text(42, h / 2 - 55, 'مفتاح 🖲️', { fontSize: '12px', fill: '#00ffcc' });
+
+                // حدث النقر على المفتاح للتبديل
+                const toggleCircuit = () => {
+                    isClosed = !isClosed;
+                    this.updateCircuitVisual();
+                };
+
+                hitZone.on('pointerdown', toggleCircuit);
+                this.switchBlade.setInteractive({ useHandCursor: true });
+                this.switchBlade.on('pointerdown', toggleCircuit);
+
+                // --- إنشاء الإلكترونات المتحركة ---
+                this.electrons = [];
+                const totalElectrons = 14;
+                for (let i = 0; i < totalElectrons; i++) {
+                    let particleContainer = this.add.container(0, 0);
+                    let circle = this.add.circle(0, 0, 7, 0x00d2ff).setStrokeStyle(1, 0xffffff);
+                    let label = this.add.text(-3.5, -6.5, '-', { fill: '#ffffff', fontSize: '13px', fontWeight: 'bold' });
+                    particleContainer.add([circle, label]);
+                    particleContainer.visible = false;
+                    
+                    this.electrons.push({ 
+                        obj: particleContainer, 
+                        progress: i / totalElectrons
+                    });
+                }
+
+                this.updateCircuitVisual();
+            }
+
+            updateCircuitVisual() {
+                const statusBadge = document.getElementById('statusText');
+                const mat = materialConfigs[currentMaterial];
+
+                // تحديث شكل واسم المادة
+                this.materialBody.setFillStyle(mat.color);
+                this.materialLabel.setText(mat.name);
+
+                if (isClosed) {
+                    this.switchBlade.setRotation(0);
+                    this.switchBlade.setFillStyle(0x00ff66);
+                    this.materialBody.setStrokeStyle(2.5, mat.activeStroke);
+                    this.bulbBg.setFillStyle(mat.bulbColor);
+                    this.bulbGlow.setAlpha(mat.glowAlpha);
+
+                    statusBadge.className = mat.badgeClass;
+                    statusBadge.innerText = mat.statusMsg;
+                } else {
+                    this.switchBlade.setRotation(Math.PI / 3);
+                    this.switchBlade.setFillStyle(0xff4444);
+                    this.materialBody.setStrokeStyle(2, mat.stroke);
+                    this.bulbBg.setFillStyle(0x444444);
+                    this.bulbGlow.setAlpha(0);
+
+                    statusBadge.className = "badge bg-danger fs-6 px-3 py-2 text-wrap";
+                    statusBadge.innerText = "الحالة: الدائرة مفتوحة (لا يوجد تدفق)";
+                }
+            }
+
+            update(time, delta) {
+                const mat = materialConfigs[currentMaterial];
+
+                if (isClosed && mat.speed > 0) {
+                    this.electrons.forEach((item) => {
+                        item.obj.visible = true;
+                        item.progress += mat.speed;
+                        if (item.progress > 1) item.progress = 0;
+
+                        let pos = this.getPathPos(item.progress);
+                        item.obj.x = pos.x;
+                        item.obj.y = pos.y;
+                    });
+                } else {
+                    this.electrons.forEach(item => item.obj.visible = false);
+                }
+            }
+
+            // دالة حساب مسار تدفق الإلكترونات حول الدائرة
+            getPathPos(p) {
+                const w = this.w;
+                const h = this.h;
+                const minX = 90, maxX = w - 90, minY = 60, maxY = h - 50;
+
+                const topLen = maxX - minX;
+                const rightLen = maxY - minY;
+                const bottomLen = maxX - minX;
+                const leftLen = maxY - minY;
+                const totalLen = topLen + rightLen + bottomLen + leftLen;
+
+                let dist = p * totalLen;
+
+                if (dist <= topLen) {
+                    return { x: minX + dist, y: minY };
+                }
+                dist -= topLen;
+                if (dist <= rightLen) {
+                    return { x: maxX, y: minY + dist };
+                }
+                dist -= rightLen;
+                if (dist <= bottomLen) {
+                    return { x: maxX - dist, y: maxY };
+                }
+                dist -= bottomLen;
+                return { x: minX, y: maxY - dist };
+            }
+        }
+
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 400,
+            parent: 'game-container',
+            scale: {
+                mode: Phaser.Scale.FIT,
+                autoCenter: Phaser.Scale.CENTER_BOTH
+            },
+            scene: ConductorScene
+        };
+
+        const game = new Phaser.Game(config);
+
+        // الاستماع لأزرار تبديل المادة
+        document.getElementById('modeCopper').addEventListener('change', () => {
+            currentMaterial = 'copper';
+            if (activeScene) activeScene.updateCircuitVisual();
+        });
+        document.getElementById('modeSilicon').addEventListener('change', () => {
+            currentMaterial = 'silicon';
+            if (activeScene) activeScene.updateCircuitVisual();
+        });
+        document.getElementById('modePlastic').addEventListener('change', () => {
+            currentMaterial = 'plastic';
+            if (activeScene) activeScene.updateCircuitVisual();
+        });
+
+        // زر المشاركة
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'أساسيات الإلكترونيات - الموصلات والعوازل الكهربائية',
+                        text: 'تطبيق تفاعلي لمحاكاة الموصلات وأشباه الموصلات والعوازل الكهربائية!',
+                        url: window.location.href,
+                    });
+                } catch (err) {
+                    console.log('تم إلغاء المشاركة');
+                }
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('تم نسخ رابط التطبيق إلى الحافظة!');
+            }
+        });
+    </script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
