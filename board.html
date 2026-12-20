@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ================= SEO CODE ================= -->
+    <title>أساسيات الإلكترونيات | محاكاة لوحة التجارب</title>
+    <meta name="description" content="تطبيق تفاعلي مبني باستخدام Phaser و Bootstrap لمحاكاة لوحة التجارب (Breadboard). تعلم أساسيات الإلكترونيات وقم بتوصيل الدوائر الافتراضية.">
+    <meta name="keywords" content="لوحة تجارب, Breadboard, إلكترونيات, دوائر كهربائية, محاكاة, Phaser 3, Bootstrap, تطبيق تفاعلي, تعليم">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph (لمنصات التواصل الاجتماعي) -->
+    <meta property="og:title" content="أساسيات الإلكترونيات | محاكاة لوحة التجارب">
+    <meta property="og:description" content="تطبيق تفاعلي لمحاكاة لوحة التجارب وتوصيل الأسلاك الإلكترونية الافتراضية.">
+    <meta property="og:type" content="website">
+    <!-- ============================================== -->
+
+    <!-- Font Awesome Icons & Bootstrap 5.3 RTL CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- Phaser 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .main-content {
+            flex: 1;
+        }
+        #phaser-container {
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #020617;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        canvas { 
+            display: block; 
+            width: 100% !important; 
+            height: auto !important; 
+        }
+        .id-card {
+            background-color: #1e293b;
+            border: 1px solid #eab308;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .id-card-header {
+            background-color: #eab308;
+            color: #020617;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn-github {
+            background-color: #24292e;
+            color: #fff;
+            border: 1px solid #444c56;
+            transition: all 0.3s ease;
+        }
+        .btn-github:hover {
+            background-color: #2f363d;
+            color: #58a6ff;
+            border-color: #58a6ff;
+        }
+        footer {
+            background-color: #020617;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content container py-4">
+    <!-- الشريط العلوي -->
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary flex-wrap gap-2">
+        <h2 class="m-0 fs-3" style="color: #facc15;">
+            <i class="fas fa-microchip me-1"></i> أساسيات الإلكترونيات | لوحة التجارب Breadboard
+        </h2>
+        
+        <!-- زر المشاركة العلوي -->
+        <button id="shareButton" class="btn btn-outline-warning btn-sm d-flex align-items-center gap-2">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span class="d-none d-sm-inline">مشاركة</span>
+        </button>
+    </div>
+
+    <!-- شريط الإجراءات -->
+    <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <a href="index.html" class="btn btn-outline-light btn-sm d-inline-flex align-items-center gap-2">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+
+        <div class="d-flex gap-2">
+            <button id="undoWireBtn" class="btn btn-outline-warning btn-sm d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>تراجع</span>
+            </button>
+            <button id="clearWiresBtn" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>مسح الأسلاك</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- بطاقة تعريف اللوحة -->
+    <div class="id-card shadow mb-4">
+        <div class="id-card-header">
+            <i class="fas fa-info-circle me-2"></i> بطاقة تعريف: لوحة التجارب (Breadboard)
+        </div>
+        <div class="p-3 text-light">
+            <p class="mb-3">
+                <strong>لوحة التجارب</strong> هي أداة تُستخدم لبناء النماذج الأولية للدوائر الإلكترونية واختبارها دون الحاجة إلى اللحام.
+            </p>
+            <div class="row g-3 align-items-center">
+                <div class="col-md-8">
+                    <ul class="list-group list-group-flush mb-0 text-light" style="background: transparent;">
+                        <li class="list-group-item bg-transparent text-light border-secondary px-0">
+                            <strong class="text-danger">مسارات الطاقة (Power Rails):</strong> توجد على الأطراف، الخط الأحمر للموجب (+) والأزرق للسالب (-).
+                        </li>
+                        <li class="list-group-item bg-transparent text-light border-0 px-0">
+                            <strong class="text-info">مسارات التوصيل (Terminal Strips):</strong> النقاط بالمنتصف متصلة عمودياً في مجموعات لتركيب المكونات مثل المقاومات والترانزستورات.
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="badge bg-warning text-dark p-2 text-wrap lh-base w-100">
+                        <i class="fas fa-lightbulb me-1"></i> تلميح: انقر على أي ثقبين في اللوحة أدناه لتوصيل سلك إلكتروني بينهما.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية Phaser المتجاوبة لمحاكاة اللوحة -->
+    <div id="phaser-container" class="mb-3"></div>
+</div>
+
+<!-- الشريط السفلي (Footer) -->
+<footer class="mt-auto py-3 text-center text-secondary small">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <div>
+            حقوق التصميم والتطوير محفوظة &copy; 2026 | تطوير بواسطة 
+            <a href="https://me.haythamzeidan.workers.dev/" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
+        </div>
+        <div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="btn btn-github btn-sm d-inline-flex align-items-center gap-2 rounded-pill px-3">
+                <i class="fa-brands fa-github fs-6"></i>
+                <span>تابعني على GitHub</span>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- منطق التطبيق والمحاكاة -->
+<script>
+    // 1. تفعيل خاصية المشاركة
+    document.getElementById('shareButton').addEventListener('click', async () => {
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: document.title,
+                    text: 'اكتشف هذا التطبيق التفاعلي لتعلم أساسيات الإلكترونيات وتوصيل الدوائر!',
+                    url: window.location.href
+                });
+            } catch (err) {
+                console.log('تم إلغاء المشاركة');
+            }
+        } else {
+            navigator.clipboard.writeText(window.location.href);
+            alert('تم نسخ رابط المحاكاة إلى الحافظة بنجاح!');
+        }
+    });
+
+    // 2. إعدادات محرك Phaser 3 المتجاوبة مع جميع الشاشات
+    const config = {
+        type: Phaser.AUTO,
+        parent: 'phaser-container',
+        width: 850,
+        height: 500,
+        backgroundColor: '#020617',
+        scene: { create: create },
+        scale: { 
+            mode: Phaser.Scale.FIT, 
+            autoCenter: Phaser.Scale.CENTER_BOTH 
+        }
+    };
+
+    const game = new Phaser.Game(config);
+
+    // متغيرات عامة لرسم الأسلاك
+    let selectedHole = null;
+    let graphics;
+    let wires = [];
+
+    function create() {
+        // رسم مكونات اللوحة الأساسية
+        drawBreadboardBase(this);
+
+        // إنشاء كائن الرسم وجعله في طبقة علوية (Depth 10) ليظهر فوق اللوحة
+        graphics = this.add.graphics();
+        graphics.setDepth(10);
+
+        // نص توجيهي للمستخدم متناسق مع السمة الداكنة
+        this.add.text(425, 32, 'محاكي التوصيل: انقر على ثقبين مختلفين لمد سلك إلكتروني', {
+            fontFamily: 'Segoe UI, Tahoma, Arial',
+            fontSize: '18px',
+            color: '#facc15',
+            fontStyle: 'bold'
+        }).setOrigin(0.5);
+
+        // تفعيل زر التراجع عن آخر سلك
+        document.getElementById('undoWireBtn').addEventListener('click', () => {
+            if (wires.length > 0) {
+                wires.pop();
+                redrawWires();
+            }
+        });
+
+        // تفعيل زر مسح الأسلاك
+        document.getElementById('clearWiresBtn').addEventListener('click', () => {
+            wires = [];
+            graphics.clear();
+            if (selectedHole) {
+                selectedHole.hole.setFillStyle(0x343a40);
+                selectedHole = null;
+            }
+        });
+    }
+
+    function drawBreadboardBase(scene) {
+        // جسم اللوحة البلاستيكي الأبيض مع إطار واضح
+        scene.add.rectangle(425, 265, 780, 380, 0xf8fafc).setStrokeStyle(3, 0x475569);
+        
+        // الخندق الأوسط (Divider) لعزل الدوائر المتكاملة (ICs)
+        scene.add.rectangle(425, 265, 760, 20, 0xcbd5e1);
+
+        // رسم مسارات الطاقة (العلوية والسفلية)
+        drawPowerRails(scene, 115, true);
+        drawPowerRails(scene, 415, false);
+
+        // رسم مسارات التوصيل (العلوية والسفلية)
+        drawTerminalStrips(scene, 165); // فوق الخندق
+        drawTerminalStrips(scene, 295); // تحت الخندق
+    }
+
+    function drawPowerRails(scene, yPos, isTop) {
+        // خط الموجب (أحمر) والسالب (أزرق)
+        scene.add.line(0, 0, 50, yPos - 15, 800, yPos - 15, 0xd9534f).setOrigin(0).setLineWidth(2);
+        scene.add.line(0, 0, 50, yPos + 15, 800, yPos + 15, 0x0275d8).setOrigin(0).setLineWidth(2);
+
+        // رسم ثقوب الطاقة (مسافات أفقية)
+        for (let i = 0; i < 30; i++) {
+            let x = 65 + (i * 25);
+            createHole(scene, x, yPos - 5); // الموجب
+            createHole(scene, x, yPos + 5); // السالب
+        }
+    }
+
+    function drawTerminalStrips(scene, startY) {
+        // رسم مجموعات الثقوب (5 ثقوب عمودية لكل مسار)
+        for (let col = 0; col < 35; col++) {
+            let x = 65 + (col * 21.5);
+            for (let row = 0; row < 5; row++) {
+                let y = startY + (row * 16);
+                createHole(scene, x, y);
+            }
+        }
+    }
+
+    function createHole(scene, x, y) {
+        // رسم الثقب المعدني الدائري (المرئي فقط)
+        let hole = scene.add.circle(x, y, 4, 0x343a40);
+        
+        // إنشاء منطقة تفاعل (Zone) غير مرئية بحجم أكبر لتسهيل النقر بالماوس أو اللمس
+        let hitZone = scene.add.zone(x, y, 18, 18).setInteractive({ useHandCursor: true });
+        
+        hitZone.on('pointerover', () => {
+            if (selectedHole?.hole !== hole) hole.setFillStyle(0x6c757d);
+        });
+        hitZone.on('pointerout', () => {
+            if (selectedHole?.hole !== hole) hole.setFillStyle(0x343a40);
+        });
+
+        // تفاعل النقر لتوصيل الأسلاك
+        hitZone.on('pointerdown', () => handleHoleClick(scene, hole, x, y));
+    }
+
+    function handleHoleClick(scene, hole, x, y) {
+        if (!selectedHole) {
+            // تحديد الثقب الأول
+            selectedHole = { x, y, hole };
+            hole.setFillStyle(0xffc107);
+        } else {
+            // إلغاء التحديد عند النقر على نفس الثقب
+            if (selectedHole.hole === hole) {
+                selectedHole.hole.setFillStyle(0x343a40);
+                selectedHole = null;
+                return;
+            }
+
+            // حساب نقطة التحكم لانحناء السلك
+            const start = new Phaser.Math.Vector2(selectedHole.x, selectedHole.y);
+            const end = new Phaser.Math.Vector2(x, y);
+            const controlY = Math.min(selectedHole.y, y) - 60;
+            const control = new Phaser.Math.Vector2((selectedHole.x + x) / 2, controlY);
+
+            const curve = new Phaser.Curves.QuadraticBezier(start, control, end);
+            const wireColor = Phaser.Display.Color.RandomRGB(50, 220).color;
+
+            wires.push({ curve, color: wireColor });
+            redrawWires();
+
+            // إعادة الثقب الأول للونه الطبيعي وإلغاء التحديد
+            selectedHole.hole.setFillStyle(0x343a40);
+            selectedHole = null;
+        }
+    }
+
+    function redrawWires() {
+        graphics.clear();
+        wires.forEach(({ curve, color }) => {
+            graphics.lineStyle(4, color, 1);
+            curve.draw(graphics, 32);
+        });
+    }
+</script>
+</body>
+</html>
