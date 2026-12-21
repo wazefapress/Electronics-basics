@@ -20,8 +20,8 @@
     
     <style>
         body { 
-            background-color: #f8fafc; /* خلفية فاتحة جداً */
-            color: #1e293b; /* نص داكن */
+            background-color: #f8fafc;
+            color: #1e293b;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             display: flex;
@@ -36,8 +36,8 @@
             margin: 0 auto;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* ظل ناعم */
-            background-color: #ffffff; /* خلفية المحاكاة بيضاء */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            background-color: #ffffff;
             border: 1px solid #e2e8f0;
         }
         .control-panel { 
@@ -65,6 +65,33 @@
             border-radius: 8px;
             padding: 10px;
             text-align: center;
+        }
+
+        /* Info Tabs Styling */
+        .info-tabs .nav-link {
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 8px 8px 0 0;
+        }
+        .info-tabs .nav-link.active {
+            color: #0284c7;
+            background-color: #ffffff;
+            border-color: #e2e8f0 #e2e8f0 #ffffff;
+        }
+        .info-tab-content {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .fact-box {
+            background-color: #f0f9ff;
+            border-right: 4px solid #0284c7;
+            border-radius: 6px;
+            padding: 10px 12px;
         }
         
         /* Header Styling */
@@ -143,7 +170,7 @@
     <div class="container py-3">
         <!-- زر عودة إلى الصفحة الرئيسية -->
         <div class="mb-3">
-            <a href="index.html" class="back-nav-link">
+            <a href="https://electronics-basics.haythamzeidan.workers.dev/" class="back-nav-link">
                 <i class="bi bi-arrow-right-circle-fill fs-5"></i>
                 <span>عودة إلى الصفحة الرئيسية</span>
             </a>
@@ -156,16 +183,19 @@
         </div>
 
         <div class="row g-4">
-            <!-- منطقة المحاكاة وبطاقة تعريف الذرة -->
+            <!-- منطقة بطاقة تعريف الذرة والمعلومات التفصيلية -->
             <div class="col-lg-8">
                 <!-- بطاقة تعريف الذرة (Atom Profile Card) -->
-                <div class="atom-profile-card mt-3 p-3">
-                    <div class="d-flex align-items-center justify-content-between border-bottom border-light pb-2 mb-3">
+                <div class="atom-profile-card p-3 mb-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between border-bottom border-light pb-2 mb-3 gap-2">
                         <div class="d-flex align-items-center gap-2">
                             <span class="fs-3">🆔</span>
                             <h3 class="h5 mb-0 text-primary fw-bold">بطاقة تعريف الذرة (Atom Profile Card)</h3>
                         </div>
-                        <span class="badge bg-primary px-3 py-1 fs-6">عنصر الفلور (Fluorine - F)</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span id="atomChargeBadge" class="badge bg-success px-2 py-1">متعادلة كهربائياً (0)</span>
+                            <span class="badge bg-primary px-3 py-1 fs-6">عنصر الفلور (Fluorine - F)</span>
+                        </div>
                     </div>
 
                     <div class="row g-2 mb-3 text-center">
@@ -179,6 +209,12 @@
                             <div class="atom-spec-box">
                                 <span class="d-block text-secondary small">العدد الذري</span>
                                 <span class="fw-bold text-primary fs-5">9</span>
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-2">
+                            <div class="atom-spec-box">
+                                <span class="d-block text-secondary small">العدد الكتلي</span>
+                                <span class="fw-bold text-dark fs-5">19</span>
                             </div>
                         </div>
                         <div class="col-4 col-sm-2">
@@ -199,39 +235,173 @@
                                 <span id="idCardElectrons" class="fw-bold text-warning fs-5">9 🟡</span>
                             </div>
                         </div>
-                        <div class="col-4 col-sm-2">
-                            <div class="atom-spec-box">
-                                <span class="d-block text-secondary small">التكافؤ</span>
-                                <span class="fw-bold text-success fs-5">1-</span>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="row g-2 small text-dark">
                         <div class="col-md-6">
-                            <div class="p-2 border border-light rounded bg-white">
-                                <strong class="text-primary d-block mb-1">📍 التوزيع الإلكتروني للمدارات:</strong>
-                                <ul>
-                                    <li><b>المدار الأول (K):</b> 2 إلكترون</li>
-                                    <li><b>المدار الثاني (L):</b> 4 إلكترونات</li>
-                                    <li><b>المدار الثالث (M):</b> 3 إلكترونات (إلكترونات تكافؤ قابلة للتحرير)</li>
+                            <div class="p-2 border border-light rounded bg-white h-100">
+                                <strong class="text-primary d-block mb-1">📍 التوزيع الإلكتروني  للمدارات:</strong>
+                                <ul class="mb-0 ps-3">
+                                    <li><b>المدار الأول (K):</b> 2 إلكترون (ممتلئ)</li>
+                                    <li><b>المدار الثاني (L):</b> 7 إلكترونات (غلاف التكافؤ)</li>
                                 </ul>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="p-2 border border-light rounded bg-white">
+                            <div class="p-2 border border-light rounded bg-white h-100">
                                 <strong class="text-primary d-block mb-1">⚡ خصائص الشحنة والحالة:</strong>
-                                <ul>
-                                    <li><b>الحالة الطبيعية:</b> متعادلة كهربائياً (عدد البروتونات = عدد الإلكترونات).</li>
-                                    <li><b>عند فقدان إلكترون:</b> تتحول الذرة إلى <span class="text-warning fw-bold">أيون موجب</span> وتولد تياراً كهربائياً.</li>
+                                <ul class="mb-0 ps-3">
+                                    <li><b>الحالة الطبيعية:</b> متعادلة (9 بروتونات = 9 إلكترونات).</li>
+                                    <li><b>عند فقدان إلكترون:</b> تصبح <span class="text-warning fw-bold">أيوناً موجباً</span> وتولد تياراً كهربائياً.</li>
                                 </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التبويبات التعليمية الشاملة عن الذرة -->
+                <div class="mb-3">
+                    <ul class="nav nav-tabs info-tabs" id="atomInfoTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="particles-tab" data-bs-toggle="tab" data-bs-target="#particles" type="button" role="tab">
+                                🔬 الجسيمات دون الذرية
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="conductors-tab" data-bs-toggle="tab" data-bs-target="#conductors" type="button" role="tab">
+                                ⚡ الموصلات والعوازل
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="ions-tab" data-bs-toggle="tab" data-bs-target="#ions" type="button" role="tab">
+                                🔄 الأيونات والتأين
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="facts-tab" data-bs-toggle="tab" data-bs-target="#facts" type="button" role="tab">
+                                💡 حقائق مذهلة
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content info-tab-content" id="atomInfoTabsContent">
+                        <!-- 1. الجسيمات دون الذرية -->
+                        <div class="tab-pane fade show active" id="particles" role="tabpanel">
+                            <h4 class="h6 fw-bold text-primary mb-2">مقارنة بين مكونات الذرة الأساسية</h4>
+                            <p class="small text-secondary mb-3">
+                                تتكون كل ذرة في الكون من ثلاثة جسيمات رئيسية تحدد خصائصها الفيزيائية والكيميائية والكهربائية:
+                            </p>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover table-sm text-center align-middle small mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>الجسيم</th>
+                                            <th>الشحنة الكهربائية</th>
+                                            <th>الموقع في الذرة</th>
+                                            <th>الكتلة النسبية</th>
+                                            <th>الدور الرئيسي</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold text-danger">🔴 البروتون</td>
+                                            <td>موجبة (<span dir="ltr">+1</span>)</td>
+                                            <td>داخل النواة</td>
+                                            <td>1 وحدة كتلة ذرية</td>
+                                            <td>يحدد نوع العنصر (العدد الذري)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold" style="color: #9333ea;">🟣 النيوترون</td>
+                                            <td>متعادلة (<span dir="ltr">0</span>)</td>
+                                            <td>داخل النواة</td>
+                                            <td>1 وحدة كتلة ذرية</td>
+                                            <td>يمنع تنافر البروتونات ويثبّت النواة</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold text-warning">🟡 الإلكترون</td>
+                                            <td>سالبة (<span dir="ltr">-1</span>)</td>
+                                            <td>المدارات الخارجية</td>
+                                            <td>ضئيلة جداً (1/1836 من البروتون)</td>
+                                            <td>المسؤول عن الروابط الكيميائية والتيار الكهربائي</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 2. الموصلات والعوازل -->
+                        <div class="tab-pane fade" id="conductors" role="tabpanel">
+                            <h4 class="h6 fw-bold text-primary mb-2">كيف تحدد بنية الذرة توصيل الكهرباء؟</h4>
+                            <p class="small text-secondary mb-3">
+                                يعتمد سلوك المواد في الدوائر الإلكترونية على عدد <b>إلكترونات التكافؤ</b> (الموجودة في المدار الخارجي الأخير للذرة):
+                            </p>
+                            <div class="row g-2 small">
+                                <div class="col-md-4">
+                                    <div class="p-2 border rounded bg-light h-100">
+                                        <span class="badge bg-success mb-1">الموصلات (Conductors)</span>
+                                        <p class="mb-1 text-secondary">تحتوي على <b>1 إلى 3</b> إلكترونات في المدار الأخير، سهلة التحرير والحركة.</p>
+                                        <small class="fw-bold text-dark">أمثلة: النحاس، الفضة، الذهب، الألمنيوم.</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-2 border rounded bg-light h-100">
+                                        <span class="badge bg-warning text-dark mb-1">أشباه الموصلات (Semiconductors)</span>
+                                        <p class="mb-1 text-secondary">تحتوي على <b>4 إلكترونات</b> تكافؤ؛ وهي أساس صناعة الترانزستورات والرقائق الإلكترونية.</p>
+                                        <small class="fw-bold text-dark">أمثلة: السيليكون (Si)، الجرمانيوم (Ge).</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-2 border rounded bg-light h-100">
+                                        <span class="badge bg-danger mb-1">العوازل (Insulators)</span>
+                                        <p class="mb-1 text-secondary">تحتوي على <b>5 إلى 8</b> إلكترونات تكافؤ مرتبطة بقوة بالنواة، فلا تسمح بمرور التيار.</p>
+                                        <small class="fw-bold text-dark">أمثلة: الزجاج، المطاط، البلاستيك، الخشب الجاف.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. الأيونات والتأين -->
+                        <div class="tab-pane fade" id="ions" role="tabpanel">
+                            <h4 class="h6 fw-bold text-primary mb-2">ماذا يحدث عندما يتغير عدد الإلكترونات؟</h4>
+                            <p class="small text-secondary mb-3">
+                                عدد البروتونات ثابت دائماً داخل النواة، ولكن عند تعرض الذرة لطاقة خارجية قد تفقد أو تكتسب إلكترونات فتتحول إلى <b>أيون</b>:
+                            </p>
+                            <div class="row g-2 small">
+                                <div class="col-md-6">
+                                    <div class="p-2 border border-warning rounded bg-white h-100">
+                                        <strong class="text-warning d-block mb-1">➕ الأيون الموجب (Cation):</strong>
+                                        <p class="mb-0 text-secondary">يتكوّن عندما <b>تفقد الذرة إلكتروناً أو أكثر</b>. يصبح عدد البروتونات الموجبة أكبر من الإلكترونات السالبة، فتحمل الذرة شحنة موجبة صافية.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border border-info rounded bg-white h-100">
+                                        <strong class="text-info d-block mb-1">➖ الأيون السالب (Anion):</strong>
+                                        <p class="mb-0 text-secondary">يتكوّن عندما <b>تكتسب الذرة إلكتروناً أو أكثر</b>. يصبح عدد الإلكترونات السالبة أكبر من البروتونات الموجبة، فتحمل الذرة شحنة سالبة صافية.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. حقائق مذهلة -->
+                        <div class="tab-pane fade" id="facts" role="tabpanel">
+                            <h4 class="h6 fw-bold text-primary mb-3">حقائق علمية مذهلة عن عالم الذرة</h4>
+                            <div class="d-grid gap-2 small">
+                                <div class="fact-box">
+                                    <b>🌌 معظم الذرة فراغ:</b> أكثر من <b>99.99%</b> من حجم الذرة هو فراغ! لو كبّرنا النواة لتصبح بحجم كرة قدم في منتصف ملعب، فستدور الإلكترونات حول حواف الملعب الخارجية.
+                                </div>
+                                <div class="fact-box">
+                                    <b>⚖️ النواة تحمل الكتلة كلها تقريباً:</b> رغم صغر حجم النواة الشديد، إلا أنها تضم أكثر من <b>99.9%</b> من كتلة الذرة لأن البروتونات والنيوترونات أثقل بآلاف المرات من الإلكترونات.
+                                </div>
+                                <div class="fact-box">
+                                    <b>⚡ القوة الكهربائية:</b> تتجاذب البروتونات الموجبة والإلكترونات السالبة بقوة كهرومغناطيسية تمنع الإلكترونات من الإفلات خارج الذرة في الظروف العادية.
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- لوحة التحكم (Bootstrap) -->
+            <!-- لوحة التحكم والمحاكاة -->
             <div class="col-lg-4">
                 <div class="control-panel d-flex flex-column justify-content-between">
                     <div>
@@ -249,6 +419,7 @@
                                 💡 <b>السر في الكهرباء:</b> عندما نطبق طاقة خارجية، تتحرر هذه الإلكترونات وتندفع في السلك لتشكل <b>التيار الكهربائي</b>!
                             </p>
                         </div>
+
                         <div id="phaser-game-container"></div>
                         <h3 class="h6 mt-3 mb-2 text-primary border-bottom border-light pb-2">اختر مصدر الطاقة للتحرير</h3>
                         
@@ -359,15 +530,16 @@ class AtomCircuitScene extends Phaser.Scene {
         this.freeElectronsInWire = 0;
         this.updateUIStatus();
 
-        this.orbitRadii = [40, 80, 120];
-        const distribution = [2, 4, 3];
+        // التوزيع الإلكتروني  للفلور (9 إلكترونات): المدار الأول 2، المدار الثاني 7
+        this.orbitRadii = [50, 105];
+        const distribution = [2, 7];
         
         distribution.forEach((count, orbitIndex) => {
             for (let i = 0; i < count; i++) {
                 let e = this.add.circle(0, 0, 6, 0xfacc15);
                 e.orbitRadius = this.orbitRadii[orbitIndex];
                 e.angleRad = (Math.PI * 2 / count) * i;
-                e.speed = 0.03 - (orbitIndex * 0.005);
+                e.speed = 0.03 - (orbitIndex * 0.008);
                 e.state = 'bound'; 
                 this.electrons.push(e);
             }
@@ -519,7 +691,7 @@ const config = {
     parent: 'phaser-game-container',
     width: 800,
     height: 400,
-    backgroundColor: '#ffffff', // خلفية المحاكاة أصبحت بيضاء
+    backgroundColor: '#ffffff',
     scene: AtomCircuitScene,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }
 };
@@ -529,6 +701,7 @@ const game = new Phaser.Game(config);
 const lampStateBadge = document.getElementById('lampStateBadge');
 const explanationBox = document.querySelector('#explanationBox span');
 const idCardElectrons = document.getElementById('idCardElectrons');
+const atomChargeBadge = document.getElementById('atomChargeBadge');
 
 function triggerEnergySource(type) {
     let emoji = '';
@@ -566,6 +739,16 @@ window.addEventListener('updateLampState', (e) => {
     const remainingElectrons = 9 - count;
     if (idCardElectrons) {
         idCardElectrons.innerText = `${remainingElectrons} 🟡`;
+    }
+
+    if (atomChargeBadge) {
+        if (count === 0) {
+            atomChargeBadge.innerText = "متعادلة كهربائياً (0)";
+            atomChargeBadge.className = "badge bg-success px-2 py-1";
+        } else {
+            atomChargeBadge.innerText = `أيون موجب (+${count})`;
+            atomChargeBadge.className = "badge bg-warning text-dark px-2 py-1";
+        }
     }
 });
 
