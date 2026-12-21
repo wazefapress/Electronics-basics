@@ -4,22 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>أساسيات الإلكترونيات | محاكاة الديود (LED)</title>
-    <meta name="description" content="تطبيق ويب تفاعلي لمحاكاة عمل الديود الكهربائي والضوئي مع بطاقة تعريف.">
-    <meta name="keywords" content="الكترونيات, محاكاة, ديود, LED, فيزياء, تعليم تفاعلي, phaser, bootstrap">
+    <title>أساسيات الإلكترونيات | محاكاة الديود (LED، سيليكون، جرمانيوم)</title>
+    <meta name="description" content="تطبيق ويب تفاعلي لمحاكاة عمل الديود الكهربائي والضوئي مع مقارنة تفصيلية واستخدامات السيليكون والجرمانيوم.">
+    <meta name="keywords" content="الكترونيات, محاكاة, ديود, LED, سيليكون, جرمانيوم, فيزياء, تعليم تفاعلي, phaser, bootstrap">
     <meta name="author" content="هيثم زيدان">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Facebook / WhatsApp SEO -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="أساسيات الإلكترونيات | محاكاة الديود (LED)">
-    <meta property="og:description" content="تطبيق ويب تفاعلي لمحاكاة عمل الديود الكهربائي والضوئي وتجربة تغيير الجهد والحالات المختلفة.">
-
+    <meta property="og:title" content="أساسيات الإلكترونيات | محاكاة الديود">
+    <meta property="og:description" content="تطبيق ويب تفاعلي لمحاكاة عمل الديود وتجربة الجهد واستعراض استخدامات السيليكون والجرمانيوم.">
 
     <!-- Twitter Card SEO -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="أساسيات الإلكترونيات | محاكاة الديود (LED)">
-    <meta name="twitter:description" content="تطبيق ويب تفاعلي لمحاكاة عمل الديود الكهربائي والضوئي وتجربة تغيير الجهد والحالات المختلفة.">
+    <meta name="twitter:title" content="أساسيات الإلكترونيات | محاكاة الديود">
+    <meta name="twitter:description" content="تطبيق ويب تفاعلي لمحاكاة عمل الديود وتجربة الجهد واستعراض استخدامات السيليكون والجرمانيوم.">
 
     <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
@@ -51,7 +50,7 @@
             border: 1px solid #334155;
         }
         
-        .control-panel, .id-card { 
+        .control-panel, .id-card, .info-panel { 
             background-color: #1e293b; 
             border-radius: 12px; 
             padding: 20px; 
@@ -71,6 +70,32 @@
         
         .main-content { flex: 1; }
         .list-group-item { background-color: transparent !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+
+        .nav-pills .nav-link {
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #0ea5e9;
+            border-color: #0ea5e9;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .table-dark-custom {
+            --bs-table-bg: #0f172a;
+            --bs-table-color: #e2e8f0;
+            --bs-table-border-color: #334155;
+        }
+
+        .use-case-card {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 14px;
+            height: 100%;
+        }
 
         /* Custom Footer Styling */
         footer {
@@ -111,7 +136,7 @@
         <!-- زر مشاركة التطبيق -->
         <button id="shareButton" class="btn btn-outline-light btn-sm d-flex align-items-center gap-2 rounded-pill px-3" onclick="shareApp()">
             <i class="bi bi-share-fill"></i>
-   
+            <span>مشاركة</span>
         </button>
     </div>
 </nav>
@@ -130,37 +155,195 @@
     <div class="row mb-3">
         <div class="col-12 text-center">
             <h1 class="display-6 fw-bold text-white">الديود والديود الضوئي (LED)</h1>
-            <p class="lead text-slate-300 fs-6">تحكم في الجهد ولاحظ كيف يتفاعل العنصر، واقرأ بطاقة التعريف أدناه لتفاصيل أعمق.</p>
+            <p class="lead text-slate-300 fs-6">تحكم في الجهد ولاحظ كيف يتفاعل العنصر، واستعرض الفروق العملية بين السيليكون والجرمانيوم.</p>
         </div>
     </div>
 
     <div class="row g-4">
-        <!-- منطقة المحاكاة -->
+        <!-- منطقة المحاكاة والمعلومات -->
         <div class="col-lg-8">
             
             <!-- بطاقة التعريف الديناميكية -->
-            <div class="id-card mt-4 border-info">
-                <h5 class="text-info border-bottom border-secondary pb-2 mb-3">
-                    <i class="bi bi-person-vcard"></i> بطاقة تعريف العنصر
-                </h5>
+            <div class="id-card border-info">
+                <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom border-secondary pb-2 mb-3 gap-2">
+                    <h5 class="text-info mb-0">
+                        <i class="bi bi-person-vcard"></i> بطاقة تعريف العنصر
+                    </h5>
+                    <span id="idCardMaterialBadge" class="badge bg-secondary">شبه موصل مركب (GaAs / InGaN)</span>
+                </div>
                 <div class="row align-items-center">
-                    <div class="col-md-3 text-center border-end border-secondary">
+                    <div class="col-md-3 text-center border-end border-secondary mb-3 mb-md-0">
                         <i id="idCardIcon" class="bi bi-lightbulb-fill text-warning mb-2" style="font-size: 3.5rem;"></i>
-                        <h6 id="idCardTitle" class="text-white fw-bold">ديود ضوئي (LED)</h6>
+                        <h6 id="idCardTitle" class="text-white fw-bold mb-1">ديود ضوئي (LED)</h6>
+                        <small id="idCardBandgap" class="text-info d-block">فجوة الطاقة: ~1.8 - 3.3 eV</small>
                     </div>
                     <div class="col-md-9">
                         <ul class="list-group list-group-flush small">
                             <li class="list-group-item px-0">
-                                <strong class="text-primary">الوظيفة الأساسية:</strong> <span id="idCardDesc">يسمح بمرور التيار باتجاه واحد، ويقوم بتحويل الطاقة الكهربائية إلى فوتونات ضوئية.</span>
+                                <strong class="text-primary">الوظيفة الأساسية:</strong> <span id="idCardDesc">يسمح بمرور التيار في اتجاه واحد، ويقوم بتحويل الطاقة الكهربائية إلى فوتونات ضوئية.</span>
                             </li>
                             <li class="list-group-item px-0">
-     <strong class="text-primary">عتبة التشغيل الجهدية (V_F):</strong> <span id="idCardVf">حوالي 2.0 فولت (تختلف حسب اللون)</span>
+                                <strong class="text-primary">عتبة التشغيل الجهدية (V<sub>F</sub>):</strong> <span id="idCardVf">حوالي 2.0 فولت (تختلف حسب اللون)</span>
                             </li>
                             <li class="list-group-item px-0">
-          <strong class="text-primary">جهد الانهيار العكسي (V_BR):</strong> <span id="idCardVbr">أقل من -5 فولت (حساس جداً للجهد العكسي)</span>
+                                <strong class="text-primary">جهد الانهيار العكسي (V<sub>BR</sub>):</strong> <span id="idCardVbr">أقل من -5 فولت (حساس جداً للجهد العكسي)</span>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong class="text-primary">التأثر بالحرارة والسرعة:</strong> <span id="idCardThermal">متوسط، ويحتاج لمقاومة تحديد تيار.</span>
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong class="text-primary">الاستخدام الشائع:</strong> <span id="idCardUsage">شاشات العرض، مؤشرات الحالة، الإنارة الحديثة، وإشارات المرور.</span>
                             </li>
                             <li class="list-group-item px-0 border-bottom-0">
-                                <strong class="text-primary">الاستخدام الشائع:</strong> <span id="idCardUsage">شاشات العرض، مؤشرات الحالة، الإنارة الحديثة، وإشارات المرور.</span>
+                                <strong class="text-success">نقاط القوة والقيود:</strong> <span id="idCardProsCons">إضاءة عالية وكفاءة، لكنه لا يصلح لتقويم القدرات العالية.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- موسوعة المقارنة والاستخدامات: سيليكون vs جرمانيوم vs LED -->
+            <div class="info-panel mt-4 border-secondary">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <h5 class="text-white fw-bold mb-0">
+                        <i class="bi bi-book-half text-warning"></i> دليل المواد والاستخدامات (السيليكون والجرمانيوم)
+                    </h5>
+                    <ul class="nav nav-pills gap-2" id="diodeInfoTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active btn-sm" id="tab-compare" data-bs-toggle="pill" data-bs-target="#pane-compare" type="button" role="tab">مقارنة سريعة</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link btn-sm" id="tab-silicon" data-bs-toggle="pill" data-bs-target="#pane-silicon" type="button" role="tab">السيليكون (Si)</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link btn-sm" id="tab-germanium" data-bs-toggle="pill" data-bs-target="#pane-germanium" type="button" role="tab">الجرمانيوم (Ge)</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link btn-sm" id="tab-physics" data-bs-toggle="pill" data-bs-target="#pane-physics" type="button" role="tab">ملاحظات عملية</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-content" id="diodeInfoTabsContent">
+                    <!-- مقارنة سريعة -->
+                    <div class="tab-pane fade show active" id="pane-compare" role="tabpanel">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-dark-custom small mb-0 align-middle">
+                                <thead>
+                                    <tr class="text-info">
+                                        <th>الخاصية</th>
+                                        <th>السيليكون (Si)</th>
+                                        <th>الجرمانيوم (Ge)</th>
+                                        <th>الديود الضوئي (LED)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">هبوط الجهد الأمامي (V<sub>F</sub>)</td>
+                                        <td>~0.6V – 0.7V</td>
+                                        <td>~0.2V – 0.3V</td>
+                                        <td>~1.8V – 3.5V (حسب اللون)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">فجوة الطاقة (عند 300K)</td>
+                                        <td>~1.12 eV</td>
+                                        <td>~0.66 eV</td>
+                                        <td>متغيرة حسب التركيب</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">تيار التسرب العكسي</td>
+                                        <td>منخفض جداً (nA – µA)</td>
+                                        <td>مرتفع نسبياً (µA – mA)</td>
+                                        <td>منخفض جداً</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">التحمل الحراري الأقصى</td>
+                                        <td>مرتفع (حتى ~150°C–175°C)</td>
+                                        <td>محدود (غالباً ~75°C–100°C)</td>
+                                        <td>متوسط (يؤثر على العمر واللون)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">الدور الغالب اليوم</td>
+                                        <td>العمود الفقري للقدرة والتقويم</td>
+                                        <td>تطبيقات تراثية، كواشف، وRF خاص</td>
+                                        <td>الإنارة، الإشارات، والعرض</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- استخدامات السيليكون -->
+                    <div class="tab-pane fade" id="pane-silicon" role="tabpanel">
+                        <div class="row g-3 small">
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-success fw-bold"><i class="bi bi-arrow-repeat"></i> تقويم التيار (AC إلى DC)</h6>
+                                    <p class="text-slate-300 mb-0">يُستخدم في قنوات التقويم نصف الموجي والكامل (Bridge Rectifiers) داخل شواحن الهواتف ومزودات الطاقة بفضل تحمله للتيارات والجهود العكسية العالية.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-success fw-bold"><i class="bi bi-shield-check"></i> حماية الدوائر والملفات</h6>
+                                    <p class="text-slate-300 mb-0">يعمل كديود حر (Flyback Diode) لتفريغ الجهد العكسي الناتج عن الريليهات والمحركات، ويمنع تلف الدوائر عند عكس الأقطاب.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-success fw-bold"><i class="bi bi-sliders"></i> تثبيت الجهد والقص (Zener / Clipping)</h6>
+                                    <p class="text-slate-300 mb-0">تُبنى عليه ديودات زينر لتنظيم الجهد المرجعي، ودوائر قصّ الموجات لحماية مداخل المعالجات والمكبرات.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-success fw-bold"><i class="bi bi-thermometer-half"></i> استقرار حراري وموثوقية</h6>
+                                    <p class="text-slate-300 mb-0">انخفاض تيار التسرب العكسي يجعله الخيار الافتراضي في الأنظمة الصناعية والسيارات والبيئات ذات الحرارة المرتفعة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- استخدامات الجرمانيوم -->
+                    <div class="tab-pane fade" id="pane-germanium" role="tabpanel">
+                        <div class="row g-3 small">
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-warning fw-bold"><i class="bi bi-broadcast"></i> كواشف إشارات الراديو (AM Detectors)</h6>
+                                    <p class="text-slate-300 mb-0">لأن عتبة تشغيله منخفضة (~0.3V)، يستطيع فك تشفير الإشارات الضعيفة في أجهزة الراديو القديمة (مثل 1N34A) بكفاءة أعلى من السيليكون.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-warning fw-bold"><i class="bi bi-lightning-charge"></i> تقليل الفقد في الجهود المنخفضة جداً</h6>
+                                    <p class="text-slate-300 mb-0">في الدوائر ذات الجهد المنخفض جداً حيث يستهلك هبوط 0.7V نسبة كبيرة من الجهد، كان الجرمانيوم مفيداً (واليوم تُنافسه ديودات شوتكي في كثير من الحالات).</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-warning fw-bold"><i class="bi bi-music-note-beamed"></i> دوائر الصوت والغيتار (Tone Shaping)</h6>
+                                    <p class="text-slate-300 mb-0">يُفضّله بعض مهندسي الصوت ودواسات الغيتار (مثل Fuzz) لإنتاج تشويه ناعم وغير متماثل نتيجة انخفاض عتبته.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-case-card">
+                                    <h6 class="text-warning fw-bold"><i class="bi bi-exclamation-triangle"></i> قيود عملية مهمة</h6>
+                                    <p class="text-slate-300 mb-0">ارتفاع تيار التسرب مع الحرارة يقلل من دقته في القياسات، كما أن انخفاض جهد الانهيار العكسي يجعله أقل ملاءمة لقدرات الشبكة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ملاحظات عملية -->
+                    <div class="tab-pane fade" id="pane-physics" role="tabpanel">
+                        <ul class="list-group list-group-flush small">
+                            <li class="list-group-item px-0">
+                                <strong class="text-info">1. أرقام المحاكاة مقابل الواقع:</strong> في شريط التحكم تم تقريب قيم الانهيار العكسي (مثل -15V للسيليكون و-10V للجرمانيوم) لتسهيل التجربة البصرية، بينما تتحمل ديودات التقويم العملية عشرات إلى مئات الفولتات العكسية.
+                            </li>
+                            <li class="list-group-item px-0">
+                                <strong class="text-info">2. تأثير الحرارة على V<sub>F</sub>:</strong> مع ارتفاع درجة الحرارة ينخفض جهد العتبة الأمامي بنحو 2mV لكل درجة مئوية تقريباً، بينما يرتفع تيار التسرب العكسي بشكل ملحوظ خصوصاً في الجرمانيوم.
+                            </li>
+                            <li class="list-group-item px-0 border-bottom-0">
+                                <strong class="text-info">3. لماذا حلت ديودات شوتكي محل الجرمانيوم غالباً؟</strong> تجمع ديودات شوتكي (معدن-شبه موصل) بين انخفاض جهد العتبة وسرعة التبديل العالية مع موثوقية أفضل في التصنيع الحديث.
                             </li>
                         </ul>
                     </div>
@@ -202,6 +385,7 @@
                     <div class="card-body py-3">
                         <h6 class="text-white fw-bold mb-1">حالة التيار (I)</h6>
                         <h3 id="currentValue" class="fw-bold text-success mb-0">يتدفق بحرية <i class="bi bi-arrow-right"></i></h3>
+                        <small id="currentApprox" class="text-info d-block mt-1">مؤشر تقريبي: مرتفع</small>
                     </div>
                 </div>
                 
@@ -264,8 +448,8 @@
 // ==========================================
 function shareApp() {
     const shareData = {
-        title: 'أساسيات الإلكترونيات | محاكاة الديود (LED)',
-        text: 'تطبيق ويب تفاعلي لمحاكاة عمل الديود الكهربائي والضوئي.',
+        title: 'أساسيات الإلكترونيات | محاكاة الديود',
+        text: 'تطبيق ويب تفاعلي لمحاكاة عمل الديود والسيليكون والجرمانيوم.',
         url: window.location.href
     };
 
@@ -297,27 +481,39 @@ function copyShareUrl() {
 const diodeData = {
     'led': {
         title: 'ديود ضوئي (LED)',
+        materialBadge: 'أشباه موصلات مركبة (GaAs / GaP / InGaN)',
+        bandgap: 'فجوة الطاقة: ~1.8 - 3.3 eV',
         icon: 'bi-lightbulb-fill text-warning',
         desc: 'يسمح بمرور التيار في اتجاه واحد فقط، ويحول الطاقة الكهربائية مباشرة إلى ضوء (فوتونات) عند الانحياز الأمامي.',
         vf: 'حوالي 2.0 فولت (للأحمر/الأصفر) وقد تصل لـ 3.3V (للأزرق/الأبيض).',
         vbr: 'حساس جداً للجهد العكسي (عادة ينهار عند -5V).',
-        usage: 'الإنارة الحديثة، شاشات التلفزة، ومؤشرات الأجهزة الإلكترونية.'
+        thermal: 'متوسط؛ يحتاج إلى مقاومة تحديد تيار وتبديد حراري مناسب.',
+        usage: 'الإنارة الحديثة، شاشات العرض، ومؤشرات الأجهزة الإلكترونية.',
+        prosCons: 'كفاءة ضوئية عالية وعمر طويل، لكنه غير مخصص لتقويم القدرات.'
     },
     'silicon': {
         title: 'ديود سيليكون',
-        icon: 'bi-caret-left-square-fill text-secondary',
+        materialBadge: 'سيليكون نقي مطعّم (Si)',
+        bandgap: 'فجوة الطاقة: ~1.12 eV',
+        icon: 'bi-cpu text-success',
         desc: 'صمام كهربائي ذو اتجاه واحد مصنوع من السيليكون. الأكثر شيوعاً في الدوائر الإلكترونية بفضل تحمله للحرارة والجهد العالي.',
-        vf: '0.7 فولت تقريباً.',
-        vbr: 'يتحمل جهوداً عكسية عالية جداً (من -50V حتى أكثر من -1000V).',
-        usage: 'دوائر تقويم التيار (تحويل AC إلى DC)، وحماية الدوائر من عكس الأقطاب.'
+        vf: '0.6 إلى 0.7 فولت تقريباً.',
+        vbr: 'يتحمل جهوداً عكسية عالية جداً في الواقع (من -50V حتى أكثر من -1000V).',
+        thermal: 'ممتاز؛ تيار تسرب عكسي منخفض جداً واستقرار حراري عالٍ.',
+        usage: 'دوائر تقويم التيار (تحويل AC إلى DC)، وحماية الدوائر من عكس الأقطاب وملفات الحث.',
+        prosCons: 'موثوقية وقدرة عالية، لكن هبوط الجهد الأمامي أعلى من الجرمانيوم.'
     },
     'germanium': {
         title: 'ديود جرمانيوم',
-        icon: 'bi-caret-left-square text-secondary',
-        desc: 'صمام قديم نسبياً مصنوع من مادة الجرمانيوم. يتميز بسرعة استجابته وانخفاض عتبة التشغيل، لكنه يتأثر كثيراً بالحرارة.',
-        vf: '0.3 فولت تقريباً (ممتاز للإشارات الضعيفة).',
-        vbr: 'لا يتحمل جهداً عكسياً كبيراً (ينهار عادة عند -30V تقريباً).',
-        usage: 'دوائر الراديو القديمة (AM)، ومعالجة إشارات التردد الراديوي الضعيفة.'
+        materialBadge: 'جرمانيوم مطعّم (Ge)',
+        bandgap: 'فجوة الطاقة: ~0.66 eV',
+        icon: 'bi-radio text-warning',
+        desc: 'صمام مصنوع من مادة الجرمانيوم. يتميز بانخفاض عتبة التشغيل وسرعة الاستجابة للإشارات الضعيفة، لكنه أكثر حساسية للحرارة.',
+        vf: '0.2 إلى 0.3 فولت تقريباً (ممتاز للإشارات الضعيفة).',
+        vbr: 'جهد الانهيار العكسي محدود نسبياً مقارنة بسيليكون القدرة.',
+        thermal: 'حساس للحرارة؛ يرتفع تيار التسرب العكسي بسرعة مع ارتفاع درجة الحرارة.',
+        usage: 'دوائر الراديو القديمة (AM)، كواشف الإشارات الضعيفة، وبعض دوائر تشكيل الصوت.',
+        prosCons: 'عتبة تشغيل منخفضة جداً، لكنه أقل تحملاً للحرارة والجهود العكسية العالية.'
     }
 };
 
@@ -365,6 +561,8 @@ class DiodeScene extends Phaser.Scene {
         this.add.text(400, 20, 'الدائرة الكهربائية والديود', { fontFamily: 'Tahoma', fontSize: '16px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
         this.add.text(400, 350, 'التشبيه المائي للبوابة (الصمام)', { fontFamily: 'Tahoma', fontSize: '16px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
         this.batteryLabel = this.add.text(150, 160, 'البطارية', { fontFamily: 'Tahoma', fontSize: '14px', color: '#60a5fa', align: 'center', rtl: true }).setOrigin(0.5);
+        this.add.text(375, 68, 'A', { fontFamily: 'Tahoma', fontSize: '12px', color: '#94a3b8' }).setOrigin(0.5);
+        this.add.text(432, 68, 'K', { fontFamily: 'Tahoma', fontSize: '12px', color: '#94a3b8' }).setOrigin(0.5);
 
         window.addEventListener('updateDiode', (e) => {
             this.voltage = e.detail.v;
@@ -392,8 +590,15 @@ class DiodeScene extends Phaser.Scene {
         }
     }
 
+    getSymbolColor() {
+        if (this.diodeType === 'silicon') return 0x10b981;
+        if (this.diodeType === 'germanium') return 0xf59e0b;
+        return 0x38bdf8;
+    }
+
     drawDiodeSymbol(x, y) {
-        this.graphics.fillStyle(0x10b981, 1);
+        const symbolColor = this.getSymbolColor();
+        this.graphics.fillStyle(symbolColor, 1);
         this.graphics.beginPath();
         this.graphics.moveTo(x - 20, y - 20);
         this.graphics.lineTo(x + 20, y);
@@ -401,7 +606,7 @@ class DiodeScene extends Phaser.Scene {
         this.graphics.closePath();
         this.graphics.fillPath();
         
-        this.graphics.lineStyle(4, 0x10b981, 1);
+        this.graphics.lineStyle(4, symbolColor, 1);
         this.graphics.beginPath();
         this.graphics.moveTo(x + 20, y - 20);
         this.graphics.lineTo(x + 20, y + 20);
@@ -529,16 +734,21 @@ const voltSlider = document.getElementById('voltageSlider');
 const voltValue = document.getElementById('voltValue');
 const diodeTypeSelect = document.getElementById('diodeTypeSelect');
 const currentValue = document.getElementById('currentValue');
+const currentApprox = document.getElementById('currentApprox');
 const statusBadge = document.getElementById('statusBadge');
 const diodeDesc = document.getElementById('diodeDesc');
 
 // عناصر بطاقة التعريف
 const idCardTitle = document.getElementById('idCardTitle');
+const idCardMaterialBadge = document.getElementById('idCardMaterialBadge');
+const idCardBandgap = document.getElementById('idCardBandgap');
 const idCardIcon = document.getElementById('idCardIcon');
 const idCardDesc = document.getElementById('idCardDesc');
 const idCardVf = document.getElementById('idCardVf');
 const idCardVbr = document.getElementById('idCardVbr');
+const idCardThermal = document.getElementById('idCardThermal');
 const idCardUsage = document.getElementById('idCardUsage');
+const idCardProsCons = document.getElementById('idCardProsCons');
 
 const diodeSpecs = {
     'led': { vf: 2.0, vbr: -5 },
@@ -555,11 +765,15 @@ function updateSimulation() {
     // تحديث بيانات بطاقة التعريف
     let info = diodeData[type];
     idCardTitle.innerText = info.title;
+    idCardMaterialBadge.innerText = info.materialBadge;
+    idCardBandgap.innerText = info.bandgap;
     idCardIcon.className = `bi ${info.icon} mb-2`;
     idCardDesc.innerText = info.desc;
     idCardVf.innerText = info.vf;
     idCardVbr.innerText = info.vbr;
+    idCardThermal.innerText = info.thermal;
     idCardUsage.innerText = info.usage;
+    idCardProsCons.innerText = info.prosCons;
 
     // تحديث شريط الجهد والألوان
     if (v >= 0) {
@@ -572,29 +786,36 @@ function updateSimulation() {
 
     // تحديث النصوص والحالة
     if (v >= vf) {
+        const excess = v - vf;
         statusBadge.className = "badge bg-success fs-6 w-100 py-2 mb-2";
         statusBadge.innerText = type === 'led' ? "انحياز أمامي (LED يضيء) 🌟" : "انحياز أمامي (مفتوح) ✅";
         diodeDesc.innerText = `الجهد تخطى عتبة التشغيل (${vf}V). التيار يمر بنجاح.`;
         currentValue.innerHTML = 'يتدفق <i class="bi bi-arrow-right text-success"></i>';
         currentValue.className = "fw-bold text-success mb-0";
+        currentApprox.innerText = excess > 4 ? "مؤشر تقريبي: مرتفع جداً" : "مؤشر تقريبي: معتدل/مرتفع";
     } else if (v >= 0 && v < vf) {
         statusBadge.className = "badge bg-warning text-dark fs-6 w-100 py-2 mb-2";
         statusBadge.innerText = "حاجز الجهد (مغلق) 🚧";
         diodeDesc.innerText = `الجهد ضعيف (يحتاج لـ ${vf}V ليعمل).`;
         currentValue.innerHTML = 'صفر <i class="bi bi-x-circle"></i>';
         currentValue.className = "fw-bold text-warning mb-0";
+        currentApprox.innerText = "مؤشر تقريبي: شبه معدوم";
     } else if (v > vbr && v < 0) {
         statusBadge.className = "badge bg-info text-dark fs-6 w-100 py-2 mb-2";
         statusBadge.innerText = "انحياز عكسي (مغلق) 🛑";
-        diodeDesc.innerText = "الجهد المعكوس يغلق الديود تماماً.";
+        diodeDesc.innerText = type === 'germanium'
+            ? "الديود مغلق، لكن الجرمانيوم عملياً يملك تسرباً عكسياً أعلى من السيليكون."
+            : "الجهد المعكوس يغلق الديود تماماً.";
         currentValue.innerHTML = 'محظور <i class="bi bi-shield-lock"></i>';
         currentValue.className = "fw-bold text-info mb-0";
+        currentApprox.innerText = type === 'germanium' ? "تسرب عكسي: ملحوظ نسبياً" : "تسرب عكسي: ضئيل جداً";
     } else {
         statusBadge.className = "badge bg-danger fs-6 w-100 py-2 mb-2";
         statusBadge.innerText = "انهيار عكسي 💥";
         diodeDesc.innerText = `تحذير! تجاوزت حد التحمل (${vbr}V) الديود يحترق!`;
         currentValue.innerHTML = '<i class="bi bi-arrow-left text-danger"></i> تيار عكسي';
         currentValue.className = "fw-bold text-danger mb-0";
+        currentApprox.innerText = "مؤشر تقريبي: انهيار/خطر";
     }
 
     window.dispatchEvent(new CustomEvent('updateDiode', { 

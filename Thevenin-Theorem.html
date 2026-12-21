@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ================= SEO Tags ================= -->
+    <title>أساسيات الإلكترونيات | محاكاة مبرهنة ثفينن (Thevenin's Theorem)</title>
+    <meta name="description" content="تطبيق ويب تفاعلي لمحاكاة مبرهنة ثفينن وتحويل الدائرة المعقدة إلى مصدر جهد مكافئ Vth ومقاومة مكافئة Rth مع حساب تيار الحمل.">
+    <meta name="keywords" content="مبرهنة ثفينن, قوانين ثفينن, Thevenin Theorem, Vth, Rth, أساسيات الإلكترونيات, فيزياء, محاكاة تفاعلية, Phaser 3, Bootstrap 5">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="أساسيات الإلكترونيات | محاكاة مبرهنة ثفينن">
+    <meta property="og:description" content="تعلم مبرهنة ثفينن بطريقة تفاعلية عبر مقارنة الدائرة الأصلية بدائرة ثفينن المكافئة.">
+    <meta property="og:type" content="website">
+    <!-- ============================================== -->
+
+    <!-- استدعاء Bootstrap 5 و Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- استدعاء Phaser 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    
+    <style>
+        body { 
+            background-color: #0f172a; 
+            color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .custom-navbar, .custom-footer {
+            background-color: #1e293b;
+            border-color: #334155 !important;
+        }
+
+        .info-card {
+            background-color: #1e293b;
+            border: 1px solid #0dcaf0;
+            border-radius: 12px;
+        }
+
+        #phaser-game-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            background-color: #1e293b;
+            border: 1px solid #334155;
+        }
+        
+        .control-panel { 
+            background-color: #1e293b; 
+            border-radius: 12px; 
+            padding: 20px; 
+            border: 1px solid #334155;
+            height: 100%;
+        }
+        
+        .formula-card { 
+            background-color: #020617; 
+            border: 1px solid #3b82f6; 
+            border-radius: 8px;
+        }
+        
+        canvas { display: block; width: 100% !important; height: auto !important; }
+        
+        /* أشرطة التمرير */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #475569;
+            border-radius: 3px;
+        }
+        #r1Slider::-webkit-slider-thumb { background: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+        #r2Slider::-webkit-slider-thumb { background: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+        #rlSlider::-webkit-slider-thumb { background: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        
+        .main-content { flex: 1; }
+    </style>
+</head>
+<body>
+
+<!-- الشريط العلوي (Navbar) -->
+<nav class="navbar custom-navbar border-bottom py-3 shadow-sm">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1 text-info fw-bold d-flex align-items-center gap-2">
+            <i class="bi bi-cpu-fill fs-4"></i>
+            أساسيات الإلكترونيات | مبرهنة ثفينن
+        </span>
+        <button class="btn btn-outline-info btn-sm rounded-pill px-3 fw-bold" onclick="sharePage()">
+            <i class="bi bi-share-fill ms-1"></i> مشاركة
+        </button>
+    </div>
+</nav>
+
+<!-- زر العودة إلى الصفحة الرئيسية -->
+<div class="container pt-3">
+    <a href="index.html" class="btn btn-outline-secondary text-slate-300 btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-2">
+        <i class="bi bi-arrow-right"></i>
+        <span>العودة إلى الصفحة الرئيسية</span>
+    </a>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div class="main-content container py-4">
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <h1 class="display-6 fw-bold text-white">المحاكاة التفاعلية لمبرهنة ثفينن (Thevenin's Theorem)</h1>
+            <p class="lead text-slate-300 fs-6">حوّل الدائرة المعقدة إلى دائرة مكافئة بسيطة من مصدر جهد (V<sub>th</sub>) ومقاومة (R<sub>th</sub>) ولاحظ تطابق تيار الحمل.</p>
+        </div>
+    </div>
+
+    <!-- بطاقة التعريف -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="info-card p-4 shadow-sm">
+                <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-3">
+                    <div class="text-warning display-4">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-info fw-bold mb-2">بطاقة تعريف: مبرهنة ثفينن (Thevenin's Theorem)</h4>
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-6">
+                                <p class="mb-0" style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
+                                    <strong class="text-info">1. جهد ثفينن (V<sub>th</sub>):</strong> هو الجهد المقاس بين الطرفين (A و B) عند فصل مقاومة الحمل (R<sub>L</sub>)، ويُحسب هنا بقانون مجزئ الجهد: V<sub>th</sub> = V<sub>s</sub> × [R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)].
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-0" style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7;">
+                                    <strong class="text-warning">2. مقاومة ثفينن (R<sub>th</sub>):</strong> هي المقاومة المكافئة المنظور إليها من الطرفين (A و B) بعد تصفير مصدر الجهد (استبداله بسلك)، أي توازي R<sub>1</sub> و R<sub>2</sub>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- منطقة المحاكاة (Phaser) -->
+        <div class="col-lg-8">
+            <div id="phaser-game-container"></div>
+        </div>
+
+        <!-- لوحة التحكم (Bootstrap) -->
+        <div class="col-lg-4">
+            <div class="control-panel d-flex flex-column">
+                
+                <!-- القاعدة العلمية التفاعلية -->
+                <div class="formula-card p-3 mb-3 text-center shadow-sm">
+                    <h6 class="text-info mb-1">معادلات ثفينن المكافئة</h6>
+                    <div class="small text-light mb-1" dir="ltr" id="vthEq">
+                        V<sub>th</sub> = 12 × (6 / (6 + 6)) = 6.00 V
+                    </div>
+                    <div class="small text-warning mb-2" dir="ltr" id="rthEq">
+                        R<sub>th</sub> = (6 × 6) / (6 + 6) = 3.00 Ω
+                    </div>
+                    <hr class="border-secondary my-2">
+                    <h6 class="text-success mb-1">تيار الحمل (I<sub>L</sub>)</h6>
+                    <div class="fs-5 fw-bold text-white" dir="ltr" id="ilEq">
+                        I<sub>L</sub> = V<sub>th</sub> / (R<sub>th</sub> + R<sub>L</sub>) = 0.67 A
+                    </div>
+                </div>
+
+                <!-- التحكم في الجهد -->
+                <div class="mb-3">
+                    <h6 class="text-primary fw-bold d-flex justify-content-between">
+                        <span>🔋 جهد المصدر (V<sub>s</sub>)</span>
+                        <span id="voltValue" class="badge bg-primary fs-6">12V</span>
+                    </h6>
+                    <input type="range" id="voltageSlider" min="1" max="24" value="12" step="1" class="form-range w-100">
+                </div>
+
+                <!-- التحكم في المقاومة الأولى -->
+                <div class="mb-3">
+                    <h6 class="text-danger fw-bold d-flex justify-content-between">
+                        <span>🚧 المقاومة الأولى (R<sub>1</sub>)</span>
+                        <span id="r1Value" class="badge bg-danger fs-6">6Ω</span>
+                    </h6>
+                    <input type="range" id="r1Slider" min="1" max="12" value="6" step="1" class="form-range w-100">
+                </div>
+
+                <!-- التحكم في المقاومة الثانية -->
+                <div class="mb-3">
+                    <h6 class="text-warning fw-bold d-flex justify-content-between">
+                        <span>🚧 المقاومة الثانية (R<sub>2</sub>)</span>
+                        <span id="r2Value" class="badge bg-warning text-dark fs-6">6Ω</span>
+                    </h6>
+                    <input type="range" id="r2Slider" min="1" max="12" value="6" step="1" class="form-range w-100">
+                </div>
+
+                <!-- التحكم في مقاومة الحمل -->
+                <div class="mb-3">
+                    <h6 class="text-success fw-bold d-flex justify-content-between">
+                        <span>💡 مقاومة الحمل (R<sub>L</sub>)</span>
+                        <span id="rlValue" class="badge bg-success fs-6">6Ω</span>
+                    </h6>
+                    <input type="range" id="rlSlider" min="1" max="20" value="6" step="1" class="form-range w-100">
+                </div>
+
+                <hr class="border-secondary mb-3">
+
+                <!-- نتائج ثفينن -->
+                <div class="row g-2 text-center">
+                    <div class="col-6">
+                        <div class="card bg-dark border-info py-2">
+                            <div class="small text-info fw-bold">V<sub>th</sub> المكافئ</div>
+                            <div id="vthValue" class="fs-5 fw-bold text-white">6.00 V</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card bg-dark border-warning py-2">
+                            <div class="small text-warning fw-bold">R<sub>th</sub> المكافئة</div>
+                            <div id="rthValue" class="fs-5 fw-bold text-white">3.00 Ω</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card bg-dark border-success py-2">
+                            <div class="small text-success fw-bold">تيار الحمل (I<sub>L</sub>)</div>
+                            <div id="ilValue" class="fs-5 fw-bold text-white">0.67 A</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card bg-dark border-primary py-2">
+                            <div class="small text-primary fw-bold">جهد الحمل (V<sub>L</sub>)</div>
+                            <div id="vlValue" class="fs-5 fw-bold text-white">4.00 V</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الشريط السفلي (Footer) -->
+<footer class="custom-footer border-top py-4 mt-auto">
+    <div class="container text-center text-md-start">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-3 mb-md-0 text-slate-300">
+                &copy; 2026 جميع الحقوق محفوظة | تطوير وتصميم: 
+                <a href="https://me.haythamzeidan.workers.dev/" class="text-info text-decoration-none fw-bold mx-1 hover-effect">
+                    هيثم زيدان
+                </a>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="https://github.com/wazefapress" target="_blank" class="btn btn-outline-light rounded-circle p-2 mx-1" aria-label="GitHub Profile">
+                    <i class="bi bi-github fs-5 d-flex"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ==========================================
+// ميزة المشاركة (Share API)
+// ==========================================
+function sharePage() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'أساسيات الإلكترونيات | محاكاة مبرهنة ثفينن',
+            text: 'جرب هذه المحاكاة التفاعلية لفهم مبرهنة ثفينن وتبسيط الدوائر الكهربائية!',
+            url: window.location.href
+        }).catch((error) => console.error('حدث خطأ:', error));
+    } else {
+        prompt("انسخ الرابط التالي لمشاركته:", window.location.href);
+    }
+}
+
+// ==========================================
+// 1. منطق Phaser 3 (مقارنة الدائرة الأصلية بدائرة ثفينن)
+// ==========================================
+class TheveninScene extends Phaser.Scene {
+    constructor() {
+        super('TheveninScene');
+    }
+
+    create() {
+        this.vs = 12;
+        this.r1 = 6;
+        this.r2 = 6;
+        this.rl = 6;
+        this.vth = 6;
+        this.rth = 3;
+        this.iLoad = 0.67;
+        this.iR2 = 0.67;
+        this.iSource = 1.33;
+
+        this.graphics = this.add.graphics();
+
+        // === مسارات الدائرة الأصلية (الأعلى) ===
+        this.origMain = new Phaser.Curves.Path(120, 150).lineTo(120, 80).lineTo(420, 80);
+        this.origR2 = new Phaser.Curves.Path(420, 80).lineTo(420, 230);
+        this.origLoad = new Phaser.Curves.Path(420, 80).lineTo(620, 80).lineTo(620, 230).lineTo(420, 230);
+        this.origReturn = new Phaser.Curves.Path(420, 230).lineTo(120, 230).lineTo(120, 150);
+
+        // === مسارات دائرة ثفينن المكافئة (الأسفل) ===
+        this.thLoopTop = new Phaser.Curves.Path(160, 440).lineTo(160, 370).lineTo(620, 370).lineTo(620, 520).lineTo(160, 520).lineTo(160, 440);
+
+        // جزيئات الإلكترونات في الدائرة الأصلية
+        this.eOrigMain = this.createParticles(8, 4.5, 0x38bdf8);
+        this.eOrigR2 = this.createParticles(5, 4, 0xf59e0b);
+        this.eOrigLoad = this.createParticles(10, 4.5, 0x10b981);
+        this.eOrigReturn = this.createParticles(7, 4.5, 0x38bdf8);
+
+        // جزيئات الإلكترونات في دائرة ثفينن
+        this.eThLoop = this.createParticles(18, 4.5, 0x10b981);
+
+        // العناوين الرئيسية
+        this.add.text(400, 26, '1. الدائرة الأصلية (قبل تطبيق مبرهنة ثفينن)', { fontFamily: 'Tahoma', fontSize: '15px', color: '#cbd5e1', rtl: true }).setOrigin(0.5);
+        this.add.text(400, 315, '2. دائرة ثفينن المكافئة (نفس تيار الحمل IL)', { fontFamily: 'Tahoma', fontSize: '15px', color: '#38bdf8', rtl: true }).setOrigin(0.5);
+
+        // تسميات الدائرة الأصلية
+        this.vsLabel = this.add.text(65, 155, 'Vs\n12V', { fontFamily: 'Tahoma', fontSize: '13px', color: '#60a5fa', align: 'center' }).setOrigin(0.5);
+        this.r1Label = this.add.text(270, 52, 'R1 = 6Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#f87171', align: 'center' }).setOrigin(0.5);
+        this.r2Label = this.add.text(365, 155, 'R2\n6Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#fbbf24', align: 'center' }).setOrigin(0.5);
+        this.rlOrigLabel = this.add.text(680, 155, 'الحمل RL\n6Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#34d399', align: 'center', rtl: true }).setOrigin(0.5);
+
+        // نقطتا A و B في الدائرة الأصلية
+        this.add.text(515, 62, 'A', { fontFamily: 'Tahoma', fontSize: '14px', fontStyle: 'bold', color: '#38bdf8' }).setOrigin(0.5);
+        this.add.text(515, 248, 'B', { fontFamily: 'Tahoma', fontSize: '14px', fontStyle: 'bold', color: '#38bdf8' }).setOrigin(0.5);
+
+        // تسميات دائرة ثفينن المكافئة
+        this.vthLabel = this.add.text(98, 445, 'Vth\n6.00V', { fontFamily: 'Tahoma', fontSize: '13px', color: '#38bdf8', align: 'center' }).setOrigin(0.5);
+        this.rthLabel = this.add.text(350, 342, 'Rth = 3.00Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#fbbf24', align: 'center' }).setOrigin(0.5);
+        this.rlThLabel = this.add.text(680, 445, 'الحمل RL\n6Ω', { fontFamily: 'Tahoma', fontSize: '13px', color: '#34d399', align: 'center', rtl: true }).setOrigin(0.5);
+
+        // نقطتا A و B في دائرة ثفينن
+        this.add.text(515, 352, 'A', { fontFamily: 'Tahoma', fontSize: '14px', fontStyle: 'bold', color: '#38bdf8' }).setOrigin(0.5);
+        this.add.text(515, 538, 'B', { fontFamily: 'Tahoma', fontSize: '14px', fontStyle: 'bold', color: '#38bdf8' }).setOrigin(0.5);
+
+        // مؤشر تيار الحمل داخل كلتا الدائرتين
+        this.ilOrigBadge = this.add.text(520, 155, 'IL = 0.67A', { fontFamily: 'Tahoma', fontSize: '12px', color: '#10b981', backgroundColor: '#0f172a', padding: { x: 6, y: 4 } }).setOrigin(0.5);
+        this.ilThBadge = this.add.text(390, 445, 'نفس التيار: IL = 0.67A', { fontFamily: 'Tahoma', fontSize: '13px', color: '#10b981', backgroundColor: '#020617', padding: { x: 10, y: 6 }, rtl: true }).setOrigin(0.5);
+
+        this.drawVisuals();
+
+        window.addEventListener('updateThevenin', (e) => {
+            this.vs = e.detail.vs;
+            this.r1 = e.detail.r1;
+            this.r2 = e.detail.r2;
+            this.rl = e.detail.rl;
+            this.vth = e.detail.vth;
+            this.rth = e.detail.rth;
+            this.iLoad = e.detail.iLoad;
+            this.iR2 = e.detail.iR2;
+            this.iSource = e.detail.iSource;
+            this.updateText();
+            this.drawVisuals();
+        });
+    }
+
+    createParticles(count, radius, color) {
+        let arr = [];
+        for (let i = 0; i < count; i++) {
+            let p = this.add.circle(0, 0, radius, color);
+            p.t = i / count;
+            arr.push(p);
+        }
+        return arr;
+    }
+
+    drawVisuals() {
+        this.graphics.clear();
+
+        // === أسلاك الدائرة الأصلية ===
+        this.graphics.lineStyle(8, 0x334155, 1);
+        this.origMain.draw(this.graphics);
+        this.origR2.draw(this.graphics);
+        this.origLoad.draw(this.graphics);
+        this.origReturn.draw(this.graphics);
+
+        // بطارية المصدر Vs
+        let batH = 38 + (this.vs * 1.4);
+        this.graphics.fillStyle(0x1e3a8a, 1);
+        this.graphics.fillRect(102, 155 - batH/2, 36, batH);
+        this.graphics.fillStyle(0x3b82f6, 1);
+        this.graphics.fillRect(102, 155 - batH/2 - 7, 36, 7);
+
+        // مقاومة R1
+        this.graphics.fillStyle(0x7f1d1d, 1);
+        this.graphics.fillRect(235, 65, 70, 30);
+        this.graphics.lineStyle(2, 0xf87171, 1);
+        this.graphics.strokeRect(235, 65, 70, 30);
+
+        // مقاومة R2
+        this.graphics.fillStyle(0x78350f, 1);
+        this.graphics.fillRect(405, 120, 30, 70);
+        this.graphics.lineStyle(2, 0xfbbf24, 1);
+        this.graphics.strokeRect(405, 120, 30, 70);
+
+        // مقاومة الحمل RL (الأصلية)
+        this.graphics.fillStyle(0x064e3b, 1);
+        this.graphics.fillRect(605, 120, 30, 70);
+        this.graphics.lineStyle(2, 0x34d399, 1);
+        this.graphics.strokeRect(605, 120, 30, 70);
+
+        // نقطتا A و B (الأصلية)
+        this.graphics.fillStyle(0x0dcaf0, 1);
+        this.graphics.fillCircle(515, 80, 6);
+        this.graphics.fillCircle(515, 230, 6);
+
+        // === خط فاصل ===
+        this.graphics.lineStyle(2, 0x334155, 1);
+        this.graphics.lineBetween(40, 285, 760, 285);
+
+        // === أسلاك دائرة ثفينن المكافئة ===
+        this.graphics.lineStyle(8, 0x334155, 1);
+        this.thLoopTop.draw(this.graphics);
+
+        // مصدر جهد ثفينن Vth
+        let thBatH = 38 + (this.vth * 1.4);
+        this.graphics.fillStyle(0x0e7490, 1);
+        this.graphics.fillRect(142, 445 - thBatH/2, 36, thBatH);
+        this.graphics.fillStyle(0x22d3ee, 1);
+        this.graphics.fillRect(142, 445 - thBatH/2 - 7, 36, 7);
+
+        // مقاومة ثفينن Rth
+        this.graphics.fillStyle(0x78350f, 1);
+        this.graphics.fillRect(310, 355, 80, 30);
+        this.graphics.lineStyle(2, 0xfbbf24, 1);
+        this.graphics.strokeRect(310, 355, 80, 30);
+
+        // مقاومة الحمل RL (ثفينن)
+        this.graphics.fillStyle(0x064e3b, 1);
+        this.graphics.fillRect(605, 410, 30, 70);
+        this.graphics.lineStyle(2, 0x34d399, 1);
+        this.graphics.strokeRect(605, 410, 30, 70);
+
+        // نقطتا A و B (ثفينن)
+        this.graphics.fillStyle(0x0dcaf0, 1);
+        this.graphics.fillCircle(515, 370, 6);
+        this.graphics.fillCircle(515, 520, 6);
+    }
+
+    updateText() {
+        this.vsLabel.setText(`Vs\n${this.vs}V`);
+        this.r1Label.setText(`R1 = ${this.r1}Ω`);
+        this.r2Label.setText(`R2\n${this.r2}Ω`);
+        this.rlOrigLabel.setText(`الحمل RL\n${this.rl}Ω`);
+
+        this.vthLabel.setText(`Vth\n${this.vth.toFixed(2)}V`);
+        this.rthLabel.setText(`Rth = ${this.rth.toFixed(2)}Ω`);
+        this.rlThLabel.setText(`الحمل RL\n${this.rl}Ω`);
+
+        this.ilOrigBadge.setText(`IL = ${this.iLoad.toFixed(2)}A`);
+        this.ilThBadge.setText(`نفس التيار: IL = ${this.iLoad.toFixed(2)}A`);
+    }
+
+    moveParticles(arr, path, speed) {
+        arr.forEach(p => {
+            p.t += speed;
+            if (p.t >= 1) p.t = 0;
+            let pos = path.getPoint(p.t);
+            if (pos) { p.x = pos.x; p.y = pos.y; }
+        });
+    }
+
+    update(time, delta) {
+        const s = 0.00018 * delta;
+        // حركة الإلكترونات في الدائرة الأصلية
+        this.moveParticles(this.eOrigMain, this.origMain, this.iSource * s);
+        this.moveParticles(this.eOrigR2, this.origR2, this.iR2 * s * 1.4);
+        this.moveParticles(this.eOrigLoad, this.origLoad, this.iLoad * s);
+        this.moveParticles(this.eOrigReturn, this.origReturn, this.iSource * s);
+
+        // حركة الإلكترونات في دائرة ثفينن المكافئة (بنفس سرعة تيار الحمل IL)
+        this.moveParticles(this.eThLoop, this.thLoopTop, this.iLoad * s * 0.65);
+    }
+}
+
+const config = {
+    type: Phaser.AUTO,
+    parent: 'phaser-game-container',
+    width: 800,
+    height: 580, 
+    backgroundColor: '#0f172a',
+    scene: TheveninScene,
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }
+};
+
+const game = new Phaser.Game(config);
+
+// ==========================================
+// 2. تحديث الواجهة وحسابات مبرهنة ثفينن
+// ==========================================
+const voltageSlider = document.getElementById('voltageSlider');
+const r1Slider = document.getElementById('r1Slider');
+const r2Slider = document.getElementById('r2Slider');
+const rlSlider = document.getElementById('rlSlider');
+
+function calculateThevenin() {
+    let vs = parseFloat(voltageSlider.value);
+    let r1 = parseFloat(r1Slider.value);
+    let r2 = parseFloat(r2Slider.value);
+    let rl = parseFloat(rlSlider.value);
+
+    // 1. جهد ثفينن (مجزئ الجهد عند فتح الحمل)
+    let vth = vs * (r2 / (r1 + r2));
+
+    // 2. مقاومة ثفينن (R1 توازي R2)
+    let rth = (r1 * r2) / (r1 + r2);
+
+    // 3. تيار الحمل وجهد الحمل
+    let iLoad = vth / (rth + rl);
+    let vLoad = iLoad * rl;
+
+    // حساب التيارات في الدائرة الأصلية للتحقق وتحريك الجزيئات
+    let iR2 = vLoad / r2;
+    let iSource = iR2 + iLoad;
+
+    // تحديث القيم في الواجهة
+    document.getElementById('voltValue').innerText = vs + 'V';
+    document.getElementById('r1Value').innerText = r1 + 'Ω';
+    document.getElementById('r2Value').innerText = r2 + 'Ω';
+    document.getElementById('rlValue').innerText = rl + 'Ω';
+
+    document.getElementById('vthValue').innerText = vth.toFixed(2) + ' V';
+    document.getElementById('rthValue').innerText = rth.toFixed(2) + ' Ω';
+    document.getElementById('ilValue').innerText = iLoad.toFixed(2) + ' A';
+    document.getElementById('vlValue').innerText = vLoad.toFixed(2) + ' V';
+
+    document.getElementById('vthEq').innerHTML = 
+        `V<sub>th</sub> = ${vs} × (${r2} / (${r1} + ${r2})) = ${vth.toFixed(2)} V`;
+    document.getElementById('rthEq').innerHTML = 
+        `R<sub>th</sub> = (${r1} × ${r2}) / (${r1} + ${r2}) = ${rth.toFixed(2)} Ω`;
+    document.getElementById('ilEq').innerHTML = 
+        `I<sub>L</sub> = ${vth.toFixed(2)} / (${rth.toFixed(2)} + ${rl}) = ${iLoad.toFixed(2)} A`;
+
+    window.dispatchEvent(new CustomEvent('updateThevenin', { 
+        detail: { vs, r1, r2, rl, vth, rth, iLoad, iR2, iSource } 
+    }));
+}
+
+voltageSlider.addEventListener('input', calculateThevenin);
+r1Slider.addEventListener('input', calculateThevenin);
+r2Slider.addEventListener('input', calculateThevenin);
+rlSlider.addEventListener('input', calculateThevenin);
+calculateThevenin();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
