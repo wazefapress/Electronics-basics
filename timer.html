@@ -16,7 +16,6 @@
     <meta property="og:title" content="محاكاة المؤقت 555 - أداة تفاعلية">
     <meta property="og:description" content="قم بتجربة حسابات وتأثير المقاومات والمكثف على تردد ودورة عمل المؤقت 555 تفاعلياً.">
 
-
     <!-- Twitter SEO -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="محاكاة المؤقت 555 (Astable Mode)">
@@ -68,6 +67,45 @@
             font-weight: bold;
             font-size: 1.1rem;
         }
+        .info-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .formula-box {
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-right: 4px solid #22d3ee;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-family: Consolas, monospace;
+            direction: ltr;
+            text-align: left;
+        }
+        .use-card {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 14px;
+            height: 100%;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .use-card:hover {
+            border-color: #22d3ee;
+            transform: translateY(-2px);
+        }
+        .nav-pills .nav-link {
+            color: #cbd5e1;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #06b6d4;
+            color: #020617;
+            border-color: #06b6d4;
+            font-weight: bold;
+        }
         .math-badge {
             background-color: #0f172a;
             border: 1px solid #475569;
@@ -104,10 +142,10 @@
     <!-- الشريط العلوي مع زر المشاركة -->
     <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary pb-2">
         <h2 class="m-0" style="color: #22d3ee;">
-⏱️ أساسيات الإلكترونيات | المؤقت 555
+            ⏱️ أساسيات الإلكترونيات | المؤقت 555
         </h2>
         <button id="shareButton" class="btn btn-outline-info btn-sm rounded-pill px-3">
-      <i class="bi bi-share-fill me-1"> </i> 
+            <i class="bi bi-share-fill me-1"></i> مشاركة
         </button>
     </div>
 
@@ -122,9 +160,7 @@
     <div class="row g-4">
         <!-- القسم الأيسر -->
         <div class="col-lg-8">
-         
-
-            <div class="id-card shadow">
+            <div class="id-card shadow mb-4">
                 <div class="id-card-header">
                     📑 بطاقة تعريف: المؤقت 555 (Astable Mode)
                 </div>
@@ -140,9 +176,147 @@
                             <strong class="text-secondary">زمن التفريغ (النبضة المنخفضة - Low):</strong> يتم تفريغ المكثف عبر المقاومة <span class="text-info">(R2)</span> فقط. الخرج يكون (OFF).
                         </li>
                         <li class="list-group-item bg-transparent text-light border-0">
-                            <strong style="color: #22d3ee;">تحديث مباشر:</strong> الآن أي تغيير في قيم المقاومات أو سعة المكثف سيؤثر فوراً على سرعة الوميض والتردد والرسومات البيانية.
+                            <strong style="color: #22d3ee;">تحديث مباشر:</strong> أي تغيير في قيم المقاومات أو سعة المكثف يؤثر فوراً على سرعة الوميض والتردد والرسومات البيانية والمعادلات.
                         </li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- قسم المعلومات المضافة (المعادلات، الأنواع، الاستخدامات) -->
+            <div class="info-card shadow">
+                <div class="p-3 border-bottom border-secondary">
+                    <ul class="nav nav-pills gap-2" id="infoTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="math-tab" data-bs-toggle="pill" data-bs-target="#math-pane" type="button" role="tab">
+                                <i class="bi bi-calculator me-1"></i> المعادلات الحسابية
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="types-tab" data-bs-toggle="pill" data-bs-target="#types-pane" type="button" role="tab">
+                                <i class="bi bi-diagram-3 me-1"></i> أنواع دوائر المؤقت
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="uses-tab" data-bs-toggle="pill" data-bs-target="#uses-pane" type="button" role="tab">
+                                <i class="bi bi-cpu me-1"></i> استخدامات المؤقت
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-content p-3">
+                    <!-- 1. المعادلات الحسابية -->
+                    <div class="tab-pane fade show active" id="math-pane" role="tabpanel">
+                        <h5 class="text-info mb-3">معادلات الوضع غير المستقر (Astable Mode)</h5>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="formula-box">
+                                    <div class="text-warning small">زمن الشحن (High Time)</div>
+                                    <div class="fs-6 text-light">T_high = 0.693 × (R1 + R2) × C</div>
+                                    <div class="text-info small mt-1" id="tHighCalc">0.00 ms</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="formula-box">
+                                    <div class="text-secondary small">زمن التفريغ (Low Time)</div>
+                                    <div class="fs-6 text-light">T_low = 0.693 × R2 × C</div>
+                                    <div class="text-info small mt-1" id="tLowCalc">0.00 ms</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="formula-box">
+                                    <div class="text-success small">الزمن الدوري الكلي (Period)</div>
+                                    <div class="fs-6 text-light">T = T_high + T_low</div>
+                                    <div class="text-success small mt-1" id="periodCalc">0.00 ms</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="formula-box">
+                                    <div class="text-info small">التردد ودورة العمل</div>
+                                    <div class="fs-6 text-light">f = 1.44 / ((R1 + 2R2) × C)</div>
+                                    <div class="text-light small mt-1">Duty = (T_high / T) × 100%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded bg-dark border border-secondary">
+                            <div class="text-warning fw-bold mb-1">معادلة الوضع أحادي الاستقرار (Monostable Mode):</div>
+                            <div class="formula-box mb-2">
+                                <div class="text-light">T = 1.1 × R × C</div>
+                            </div>
+                            <p class="small text-secondary mb-0">
+                                ملاحظة: في وضع Astable القياسي تكون دورة العمل دائماً أكبر من 50%؛ وللحصول على دورة عمل ≤ 50% يُضاف دايود بالتوازي مع المقاومة R2.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. أنواع دوائر المؤقت -->
+                    <div class="tab-pane fade" id="types-pane" role="tabpanel">
+                        <h5 class="text-info mb-3">أوضاع عمل المؤقت 555 الأساسية</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-bordered table-hover align-middle mb-0">
+                                <thead class="table-info text-dark">
+                                    <tr>
+                                        <th>النوع</th>
+                                        <th>الاستقرار</th>
+                                        <th>آلية العمل</th>
+                                        <th>مثال تطبيقي</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold text-warning">غير مستقر<br><span class="small text-secondary">Astable</span></td>
+                                        <td>لا توجد حالة مستقرة</td>
+                                        <td>يتبدل تلقائياً بين HIGH و LOW ويولد موجة مربعة مستمرة.</td>
+                                        <td>وميض LED، مولد نغمات، ساعة رقمية.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-info">أحادي الاستقرار<br><span class="small text-secondary">Monostable</span></td>
+                                        <td>حالة مستقرة واحدة (LOW)</td>
+                                        <td>عند استقبال نبضة قدح (Trigger) يرتفع الخرج لفترة محددة ثم يعود.</td>
+                                        <td>مؤقت إضاءة، زر تأخير، كشف نبضة.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-success">ثنائي الاستقرار<br><span class="small text-secondary">Bistable</span></td>
+                                        <td>حالتان مستقرتان</td>
+                                        <td>يُضبط للـ HIGH عبر Trigger ويُصفّر للـ LOW عبر Reset دون مكثف توقيت.</td>
+                                        <td>مفتاح تشغيل/إيقاف إلكتروني، قلاب بسيط.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 3. استخدامات المؤقت -->
+                    <div class="tab-pane fade" id="uses-pane" role="tabpanel">
+                        <h5 class="text-info mb-3">أشهر التطبيقات العملية للمؤقت 555</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="use-card">
+                                    <div class="fw-bold text-warning mb-1"><i class="bi bi-lightbulb me-1"></i> وميض LED والإشارات</div>
+<p class="small text-secondary mb-0">توليد نبضات مرئية بترددات منخفضة لمؤشرات التنبيه والمركبات والنماذج التعليمية.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-card">
+                                    <div class="fw-bold text-info mb-1"><i class="bi bi-sliders me-1"></i> التحكم بعرض النبضة (PWM)</div>
+                                    <p class="small text-secondary mb-0">تعديل سرعة محركات DC أو شدة إضاءة المصابيح عبر تغيير نسبة زمن التشغيل.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-card">
+                                    <div class="fw-bold text-success mb-1"><i class="bi bi-volume-up me-1"></i> توليد الصوت والصفارات</div>
+                                    <p class="small text-secondary mb-0">إنتاج نغمات بسيطة وأجهزة إنذار صوتية عبر ضبط التردد في النطاق المسموع.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="use-card">
+                                    <div class="fw-bold text-light mb-1"><i class="bi bi-toggle-on me-1"></i> إزالة ارتداد الأزرار (Debouncing)</div>
+                                    <p class="small text-secondary mb-0">تنعيم إشارة المفاتيح الميكانيكية لتفادي قراءات متعددة خاطئة في الدوائر الرقمية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -150,7 +324,7 @@
         <!-- القسم الأيمن -->
         <div class="col-lg-4">
             <div class="control-panel h-100 d-flex flex-column">
-               <div id="phaser-game-container" class="mb-4"></div>
+                <div id="phaser-game-container" class="mb-4"></div>
                 <h5 class="text-white mb-3 border-bottom border-secondary pb-2">🎛️ لوحة التحكم بالعناصر</h5>
                 
                 <div class="mb-4">
@@ -202,7 +376,7 @@
 <footer class="py-3 text-center text-secondary">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
         <div>
-                      جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم: <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
+            جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم: <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
         </div>
         <div>
             <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link d-inline-flex align-items-center gap-1 fw-bold">
@@ -213,6 +387,7 @@
     </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 // إعداد كود زر المشاركة
 document.getElementById('shareButton').addEventListener('click', async () => {
@@ -264,6 +439,11 @@ function updateUI() {
 
     document.getElementById('freqCalc').innerText = freq.toFixed(2) + " Hz";
     document.getElementById('dutyCalc').innerText = dutyCycle.toFixed(1) + " %";
+
+    // تحديث القيم داخل تبويب المعادلات
+    document.getElementById('tHighCalc').innerText = (tHigh * 1000).toFixed(2) + " ms";
+    document.getElementById('tLowCalc').innerText = (tLow * 1000).toFixed(2) + " ms";
+    document.getElementById('periodCalc').innerText = (period * 1000).toFixed(2) + " ms";
 }
 
 document.getElementById('r1Slider').addEventListener('input', updateUI);
@@ -293,6 +473,12 @@ class TimerScene extends Phaser.Scene {
         this.add.text(75, 200, '6V (2/3)', { font: '11px Tahoma', fill: '#cbd5e1' });
         this.add.text(75, 280, '3V (1/3)', { font: '11px Tahoma', fill: '#cbd5e1' });
         this.add.text(75, 360, '0V', { font: '12px Tahoma', fill: '#64748b' });
+
+        this.ledText = this.add.text(620, 320, 'الخرج HIGH (الـ LED يضيء)', {
+            font: '16px Tahoma',
+            fill: '#4ade80',
+            fontStyle: 'bold'
+        }).setOrigin(0.5);
     }
 
     update(time, delta) {
@@ -302,14 +488,12 @@ class TimerScene extends Phaser.Scene {
         let r2 = window.SimData.r2; // kOhm
         let c = window.SimData.c;   // uF
 
-        // الثابت الزمني الحقيقي بالمللي ثانية (kOhm * uF = ms)
         let tau_charge = (r1 + r2) * c;
         let tau_discharge = r2 * c;
 
         if (tau_charge < 1) tau_charge = 1;
         if (tau_discharge < 1) tau_discharge = 1;
 
-        // ضبط معامل مقياس الحركة المرئي ليتناسب مع النطاق الزمني
         let speedMultiplier = 1.2;
 
         if (this.isCharging) {
@@ -336,7 +520,6 @@ class TimerScene extends Phaser.Scene {
 
         let Vout = this.isCharging ? this.Vcc : 0;
 
-        // تحديث النصوص والحالة
         let statusEl = document.getElementById('timerStatus');
         if (this.isCharging) {
             statusEl.className = "badge bg-warning text-dark fs-6 w-100 py-3 text-wrap lh-base mt-2";
@@ -346,7 +529,6 @@ class TimerScene extends Phaser.Scene {
             statusEl.innerText = "المكثف يفرغ 📉\nالخرج (OFF) - يمر عبر R2 فقط";
         }
 
-        // المصفوفات
         this.historyCap.push(this.Vc);
         this.historyCap.shift();
         this.historyOut.push(Vout);
@@ -358,7 +540,6 @@ class TimerScene extends Phaser.Scene {
         this.graphics.fillStyle(0x0f172a, 1);
         this.graphics.fillRect(130, 100, 300, 260);
         
-        // الشبكة
         this.graphics.lineStyle(1, 0x1e293b, 1);
         this.graphics.beginPath();
         for(let i=10; i<300; i+=20) {
@@ -369,15 +550,13 @@ class TimerScene extends Phaser.Scene {
         }
         this.graphics.strokePath();
 
-        // خطوط العتبة (Threshold 2/3) و (Trigger 1/3)
         this.graphics.lineStyle(1, 0x475569, 0.8);
-        this.graphics.strokeLineShape(new Phaser.Geom.Line(130, 200, 430, 200)); // 6V
-        this.graphics.strokeLineShape(new Phaser.Geom.Line(130, 280, 430, 280)); // 3V
+        this.graphics.strokeLineShape(new Phaser.Geom.Line(130, 200, 430, 200));
+        this.graphics.strokeLineShape(new Phaser.Geom.Line(130, 280, 430, 280));
 
         let scaleY = 260 / 9; 
         let baseY = 360; 
         
-        // رسم موجة المكثف (برتقالي)
         this.graphics.lineStyle(2, 0xf59e0b, 1);
         this.graphics.beginPath();
         for(let i=0; i<300; i++) {
@@ -387,7 +566,6 @@ class TimerScene extends Phaser.Scene {
         }
         this.graphics.strokePath();
 
-        // رسم موجة الخرج (أخضر)
         this.graphics.lineStyle(2, 0x22c55e, 0.8);
         this.graphics.beginPath();
         for(let i=0; i<300; i++) {
@@ -421,9 +599,10 @@ class TimerScene extends Phaser.Scene {
         this.graphics.strokeLineShape(new Phaser.Geom.Line(610, 250, 610, 300));
         this.graphics.strokeLineShape(new Phaser.Geom.Line(630, 250, 630, 300));
 
-        let textState = isON ? "الخرج HIGH (الـ LED يضيء)" : "الخرج LOW (الـ LED ينطفئ)";
-        let colorState = isON ? '#4ade80' : '#64748b';
-        this.add.text(620, 320, textState, { font: '16px Tahoma', fill: colorState, fontStyle: 'bold' }).setOrigin(0.5);
+        if (this.ledText) {
+            this.ledText.setText(isON ? "الخرج HIGH (الـ LED يضيء)" : "الخرج LOW (الـ LED ينطفئ)");
+            this.ledText.setColor(isON ? '#4ade80' : '#64748b');
+        }
     }
 }
 
