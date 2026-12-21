@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO محركات البحث الأساسية -->
+    <title>أساسيات الإلكترونيات - دوائر الرنين (RLC)</title>
+    <meta name="description" content="تطبيق تفاعلي تعليمي لمحاكاة دوائر الرنين الكهربائية (RLC) على التوالي والتوازي، وحساب تردد الرنين وتبادل الطاقة بين الملف والمكثف باستخدام Bootstrap و Phaser.">
+    <meta name="keywords" content="دوائر الرنين, RLC, تردد الرنين, المفاعلة الحثية, المفاعلة السعوية, توصيل التوالي, توصيل التوازي, أساسيات الإلكترونيات, Phaser, Bootstrap">
+    <meta name="author" content="هيثم زيدان">
+
+    <!-- SEO لوسائل التواصل الاجتماعي -->
+    <meta property="og:title" content="أساسيات الإلكترونيات - دوائر الرنين (RLC)">
+    <meta property="og:description" content="اكتشف كيف يحدث الرنين الكهربائي عندما تتساوى المفاعلة الحثية مع السعوية (XL = XC) وتبادل الطاقة بين الملف والمكثف.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=RLC+Resonance+Circuit+Simulation">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Bootstrap 5 CSS (RTL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        #game-container {
+            width: 100%;
+            height: 360px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: #1a1a1a;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card-custom:hover {
+            transform: translateY(-3px);
+        }
+        .formula-box {
+            background-color: #f1f5f9;
+            border-right: 4px solid #0d6efd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            direction: ltr;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fs-5 fs-md-4 text-truncate">
+                <i class="fa-solid fa-wave-square text-warning ms-2"></i> أساسيات الإلكترونيات - دوائر الرنين (RLC)
+            </span>
+            <button id="shareBtn" class="btn btn-outline-light btn-sm flex-shrink-0" title="مشاركة التطبيق">
+                <i class="fa-solid fa-share-nodes ms-1"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الفرعي -->
+    <div class="bg-white border-bottom py-2 shadow-sm">
+        <div class="container d-flex justify-content-start align-items-center">
+            <a href="index.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center fw-bold">
+                <i class="fa-solid fa-arrow-right ms-2"></i> العودة إلى الصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container my-4">
+        <div class="row g-4">
+            
+            <!-- بطاقة تعريف دوائر الرنين وطرق التوصيل -->
+            <div class="col-lg-5">
+                <div class="card card-custom h-100 p-3 bg-white">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary mb-3 h4">
+                            <i class="fa-solid fa-tower-broadcast text-warning ms-2"></i> بطاقة تعريف دوائر الرنين
+                        </h3>
+                        <p class="card-text lh-lg small">
+                            تحدث حالة <strong>الرنين الكهربائي</strong> في دوائر التيار المتردد التي تحتوي على ملف (L) ومكثف (C) ومقاومة (R) عندما تتساوى المفاعلة الحثية مع المفاعلة السعوية (<strong>X<sub>L</sub> = X<sub>C</sub></strong>)، فيحدث تبادل دوري مستمر للطاقة بين المجال المغناطيسي للملف والمجال الكهربائي للمكثف.
+                        </p>
+                        <hr>
+                        
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-link text-primary ms-1"></i> 1. رنين التوالي (Series RLC):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            عند تردد الرنين تنخفض المعاوقة الكلية (Z) إلى أقل قيمة لها (تساوي المقاومة R فقط)، فيمر <strong>أقصى تيار ممكن</strong> عبر الدائرة والمصباح.
+                        </p>
+                        <div class="formula-box small mb-3">Z = R  |  I = max (عند XL = XC)</div>
+
+                        <h5 class="fw-bold text-dark fs-6 mb-2">
+                            <i class="fa-solid fa-code-branch text-success ms-1"></i> 2. رنين التوازي (Parallel RLC):
+                        </h5>
+                        <p class="small text-muted mb-2">
+                            عند تردد الرنين ترتفع المعاوقة الكلية (Z) إلى أقصى قيمة لها، فيقل التيار الكلي المسحوب من المصدر بينما يتذبذب تيار عالٍ داخلياً بين الملف والمكثف.
+                        </p>
+                        <div class="formula-box small mb-3">Z = max  |  I_total = min</div>
+
+                        <div class="formula-box small">f₀ = 1 / (2π√LC) &nbsp;|&nbsp; XL = 2πfL &nbsp;|&nbsp; XC = 1/(2πfC)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محاكاة الرنين والأزرار التفاعلية (Phaser) -->
+            <div class="col-lg-7">
+                <div class="card card-custom h-100 p-3 bg-white text-center">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="card-title text-secondary mb-3 h5">لوحة المحاكاة التفاعلية (اضبط التردد للوصول إلى الرنين)</h4>
+                            
+                            <!-- أزرار اختيار وضع الدائرة -->
+                            <div class="btn-group mb-3 w-100" role="group" aria-label="أنواع دوائر الرنين">
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeSeries" autocomplete="off" checked>
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeSeries">
+                                    <i class="fa-solid fa-ellipsis ms-1"></i> رنين التوالي (Series RLC)
+                                </label>
+
+                                <input type="radio" class="btn-check" name="circuitMode" id="modeParallel" autocomplete="off">
+                                <label class="btn btn-outline-primary fw-bold btn-sm py-2" for="modeParallel">
+                                    <i class="fa-solid fa-bars ms-1"></i> رنين التوازي (Parallel RLC)
+                                </label>
+                            </div>
+
+                            <!-- التحكم في تردد المصدر المتردد -->
+                            <div class="bg-light border rounded p-2 mb-3 text-start">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="freqSlider" class="form-label mb-0 small fw-bold text-dark">
+                                        <i class="fa-solid fa-sliders text-primary ms-1"></i>تردد المصدر (f): <span id="freqValue" class="text-primary">50 Hz</span>
+                                    </label>
+                                    <button id="tuneBtn" class="btn btn-warning btn-sm fw-bold py-0 px-2" style="font-size: 0.78rem;">
+                                        <i class="fa-solid fa-crosshairs ms-1"></i>ضبط على الرنين (100 Hz)
+                                    </button>
+                                </div>
+                                <input type="range" class="form-range" min="20" max="200" step="1" value="50" id="freqSlider">
+                                <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;" dir="ltr">
+                                    <span>X<sub>L</sub> = <strong id="xlVal" class="text-info">0</strong> Ω</span>
+                                    <span>f₀ = <strong class="text-success">100 Hz</strong></span>
+                                    <span>X<sub>C</sub> = <strong id="xcVal" class="text-warning">0</strong> Ω</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- حاوية عرض المحاكاة المتجاوبة -->
+                        <div id="game-container" class="mb-3"></div>
+
+                        <!-- شريط نسبة الاستجابة / الاقتراب من الرنين -->
+                        <div class="mb-2 text-start px-1">
+                            <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                <span><i class="fa-solid fa-bolt text-warning ms-1"></i>شدة الاستجابة / الاقتراب من الرنين</span>
+                                <span id="resonancePercent">0%</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div id="resonanceBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- حالة الدائرة والنظام النصية -->
+                        <div>
+                            <span id="statusText" class="badge bg-danger fs-6 px-3 py-2 text-wrap">الحالة: الدائرة مفتوحة (اضغط على المفتاح لبدء التذبذب)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- الشريط السفلي (Footer) -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto shadow-inner">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="mb-0 small">
+                جميع الحقوق محفوظة &copy; 2026 | تطوير وتصميم: <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-bold">هيثم زيدان</a>
+            </p>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+                <i class="fa-brands fa-github ms-1"></i> تابعني على GitHub
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript الخاص بالتطبيق والمحاكاة -->
+    <script>
+        let isClosed = false; // الحالة الافتراضية للدائرة (مفتوحة)
+        let currentMode = 'series'; // الوضع الافتراضي: 'series' | 'parallel'
+        let currentFreq = 50; // التردد الحالي (Hz)
+        const resonantFreq = 100; // تردد الرنين المستهدف (Hz)
+        let activeScene = null;
+        let phaseAngle = 0; // زاوية طور التيار المتردد
+
+        // حساب المفاعلات ودرجة الرنين
+        function calculateMetrics(f) {
+            // قيم معايرة بحيث يتساوى XL و XC تماماً عند f = 100 Hz (كل منهما = 100 أوم)
+            const xl = f;
+            const xc = (resonantFreq * resonantFreq) / f;
+            const diff = Math.abs(xl - xc);
+            const r = 20; // المقاومة الأومية (أوم)
+            const zSeries = Math.sqrt(r * r + diff * diff);
+            // نسبة الرنين من 0 إلى 1
+            const resonanceFactor = r / zSeries;
+            return { xl, xc, diff, resonanceFactor };
+        }
+
+        class ResonanceScene extends Phaser.Scene {
+            constructor() {
+                super('ResonanceScene');
+            }
+
+            create() {
+                activeScene = this;
+                const w = this.scale.width;
+                const h = this.scale.height;
+                this.w = w;
+                this.h = h;
+
+                // خلفية اللوحة
+                this.add.rectangle(w / 2, h / 2, w, h, 0x111111);
+
+                // حاويات الرسوميات
+                this.wireGraphics = this.add.graphics();
+                this.fieldGraphics = this.add.graphics();
+                this.componentsGroup = this.add.group();
+
+                // مصباح دلالة في أعلى اليسار
+                this.bulbGlow = this.add.circle(210, 60, 28, 0xffd700, 0);
+                this.bulbBg = this.add.circle(210, 60, 18, 0x444444);
+                this.add.text(202, 48, '💡', { fontSize: '18px' });
+                this.add.text(185, 85, 'المصباح', { fill: '#aaa', fontSize: '11px' });
+
+                // مصدر تيار متردد (AC Source) في الأسفل
+                this.add.rectangle(w / 2, h - 50, 160, 38, 0x333333).setStrokeStyle(2, 0x777777);
+                this.add.text(w / 2 - 58, h - 59, 'مصدر AC ~ 10V', { fill: '#00ffcc', fontSize: '13px', fontFamily: 'Segoe UI', fontWeight: 'bold' });
+
+                // --- المفتاح الكهربائي التفاعلي على اليسار ---
+                this.switchContainer = this.add.container(90, h / 2 + 10);
+                const hitZone = this.add.rectangle(0, 0, 55, 75, 0x000000, 0).setInteractive({ useHandCursor: true });
+                this.switchBaseBox = this.add.rectangle(0, 0, 24, 50, 0x333333).setStrokeStyle(2, 0x888888);
+                this.switchBlade = this.add.rectangle(0, -12, 6, 26, 0xff4444).setOrigin(0.5, 1);
+
+                this.switchContainer.add([hitZone, this.switchBaseBox, this.switchBlade]);
+                this.add.text(42, h / 2 - 55, 'مفتاح 🖲️', { fontSize: '12px', fill: '#00ffcc' });
+
+                const toggleCircuit = () => {
+                    isClosed = !isClosed;
+                    this.updateStatusUI();
+                };
+
+                hitZone.on('pointerdown', toggleCircuit);
+                this.switchBlade.setInteractive({ useHandCursor: true });
+                this.switchBlade.on('pointerdown', toggleCircuit);
+
+                // --- إنشاء الإلكترونات المتذبذبة (AC) ---
+                this.electrons = [];
+                const totalElectrons = 16;
+                for (let i = 0; i < totalElectrons; i++) {
+                    let particleContainer = this.add.container(0, 0);
+                    let circle = this.add.circle(0, 0, 6.5, 0x00d2ff).setStrokeStyle(1, 0xffffff);
+                    particleContainer.add([circle]);
+                    particleContainer.visible = false;
+
+                    this.electrons.push({
+                        obj: particleContainer,
+                        baseProgress: i / totalElectrons,
+                        branch: i % 2
+                    });
+                }
+
+                this.inductorCenter = null;
+                this.capacitorCenter = null;
+                this.buildCircuitLayout();
+                this.updateStatusUI();
+            }
+
+            // رسم ملف (L)
+            drawInductor(x, y, labelText) {
+                const bg = this.add.rectangle(x, y, 86, 26, 0x111111);
+                const g = this.add.graphics();
+                g.lineStyle(4, 0xd97706);
+
+                const coils = 4;
+                const coilW = 18;
+                const startX = x - (coils * coilW) / 2;
+
+                for (let i = 0; i < coils; i++) {
+                    g.beginPath();
+                    g.arc(startX + i * coilW + coilW / 2, y, coilW / 2, Math.PI, 0, false);
+                    g.strokePath();
+                }
+
+                const txt = this.add.text(x - 28, y + 14, labelText, { fill: '#38bdf8', fontSize: '11px', fontFamily: 'Segoe UI', fontWeight: 'bold' });
+                this.componentsGroup.addMultiple([bg, g, txt]);
+                this.inductorCenter = { x, y };
+            }
+
+            // رسم مكثف (C)
+            drawCapacitor(x, y, labelText) {
+                const bg = this.add.rectangle(x, y, 36, 42, 0x111111);
+                const g = this.add.graphics();
+                g.lineStyle(4, 0xf59e0b);
+                // اللوح الأيسر
+                g.beginPath();
+                g.moveTo(x - 8, y - 18);
+                g.lineTo(x - 8, y + 18);
+                g.strokePath();
+                // اللوح الأيمن
+                g.beginPath();
+                g.moveTo(x + 8, y - 18);
+                g.lineTo(x + 8, y + 18);
+                g.strokePath();
+
+                const txt = this.add.text(x - 28, y + 22, labelText, { fill: '#fbbf24', fontSize: '11px', fontFamily: 'Segoe UI', fontWeight: 'bold' });
+                this.componentsGroup.addMultiple([bg, g, txt]);
+                this.capacitorCenter = { x, y };
+            }
+
+            // بناء الدائرة حسب الوضع (توالي أو توازي)
+            buildCircuitLayout() {
+                this.wireGraphics.clear();
+                this.fieldGraphics.clear();
+                this.componentsGroup.clear(true, true);
+
+                const w = this.w;
+                const h = this.h;
+                this.wireGraphics.lineStyle(5, 0x555555);
+
+                if (currentMode === 'series') {
+                    this.wireGraphics.strokeRect(90, 60, w - 180, h - 110);
+                    this.drawInductor(420, 60, 'L (ملف)');
+                    this.drawCapacitor(580, 60, 'C (مكثف)');
+                } else {
+                    // حلقة خارجية مع تفرع متوازٍ لـ L و C
+                    this.wireGraphics.beginPath();
+                    this.wireGraphics.moveTo(90, 60);
+                    this.wireGraphics.lineTo(360, 60);
+                    this.wireGraphics.moveTo(640, 60);
+                    this.wireGraphics.lineTo(w - 90, 60);
+                    this.wireGraphics.lineTo(w - 90, h - 50);
+                    this.wireGraphics.lineTo(90, h - 50);
+                    this.wireGraphics.lineTo(90, 60);
+                    this.wireGraphics.strokePath();
+
+                    this.wireGraphics.strokeRect(360, 28, 280, 64);
+
+                    const n1 = this.add.circle(360, 60, 6, 0x00ffcc);
+                    const n2 = this.add.circle(640, 60, 6, 0x00ffcc);
+                    this.componentsGroup.addMultiple([n1, n2]);
+
+                    this.drawInductor(500, 28, 'L (ملف)');
+                    this.drawCapacitor(500, 92, 'C (مكثف)');
+                }
+
+                this.updateStatusUI();
+            }
+
+            updateStatusUI() {
+                const { xl, xc, resonanceFactor } = calculateMetrics(currentFreq);
+                document.getElementById('xlVal').innerText = xl.toFixed(0);
+                document.getElementById('xcVal').innerText = xc.toFixed(0);
+
+                const pct = Math.round(resonanceFactor * 100);
+                document.getElementById('resonancePercent').innerText = pct + '%';
+                const bar = document.getElementById('resonanceBar');
+                bar.style.width = (isClosed ? pct : 0) + '%';
+
+                const statusBadge = document.getElementById('statusText');
+
+                if (!isClosed) {
+                    this.switchBlade.setRotation(Math.PI / 3);
+                    this.switchBlade.setFillStyle(0xff4444);
+                    statusBadge.className = "badge bg-danger fs-6 px-3 py-2 text-wrap";
+                    statusBadge.innerText = "الحالة: الدائرة مفتوحة (اضغط على المفتاح لبدء التذبذب)";
+                    bar.className = "progress-bar progress-bar-striped bg-secondary";
+                    return;
+                }
+
+                this.switchBlade.setRotation(0);
+                this.switchBlade.setFillStyle(0x00ff66);
+
+                if (resonanceFactor > 0.92) {
+                    statusBadge.className = "badge bg-success fs-6 px-3 py-2 text-wrap";
+                    bar.className = "progress-bar progress-bar-striped progress-bar-animated bg-success";
+                    if (currentMode === 'series') {
+                        statusBadge.innerText = "🎯 حالة رنين مثالي (توالي): XL = XC | أقل معاوقة وأقصى تيار!";
+                    } else {
+                        statusBadge.innerText = "🎯 حالة رنين مثالي (توازي): XL = XC | أعلى معاوقة وتذبذب داخلي قوي!";
+                    }
+                } else if (xl > xc) {
+                    statusBadge.className = "badge bg-info text-dark fs-6 px-3 py-2 text-wrap";
+                    bar.className = "progress-bar progress-bar-striped progress-bar-animated bg-info";
+                    statusBadge.innerText = "الدائرة ذات طابع حثي (XL > XC) — خفّض التردد للوصول إلى الرنين ⬇️";
+                } else {
+                    statusBadge.className = "badge bg-warning text-dark fs-6 px-3 py-2 text-wrap";
+                    bar.className = "progress-bar progress-bar-striped progress-bar-animated bg-warning";
+                    statusBadge.innerText = "الدائرة ذات طابع سعوي (XC > XL) — ارفع التردد للوصول إلى الرنين ⬆️";
+                }
+            }
+
+            update(time, delta) {
+                const { resonanceFactor } = calculateMetrics(currentFreq);
+                this.fieldGraphics.clear();
+
+                if (!isClosed) {
+                    this.bulbGlow.setAlpha(0);
+                    this.bulbBg.setFillStyle(0x444444);
+                    this.electrons.forEach(item => item.obj.visible = false);
+                    return;
+                }
+
+                // تحديث زاوية الطور بناءً على التردد
+                const speedFactor = 0.002 + (currentFreq / 200) * 0.006;
+                phaseAngle += speedFactor * delta;
+
+                // شدة التيار في التوالي ترتفع عند الرنين، وفي التوازي تنخفض في المسار الخارجي
+                const bulbIntensity = (currentMode === 'series')
+                    ? resonanceFactor
+                    : Math.max(0.12, 1 - resonanceFactor * 0.85);
+
+                this.bulbGlow.setAlpha(0.5 * bulbIntensity);
+                this.bulbBg.setFillStyle(bulbIntensity > 0.8 ? 0xffff00 : (bulbIntensity > 0.4 ? 0xd4af37 : 0x666666));
+
+                // طاقة الملف (مغناطيسية) والمكثف (كهربائية) متعاكستان في الطور (تبادل طاقة)
+                const magEnergy = Math.abs(Math.sin(phaseAngle)) * (0.3 + 0.7 * resonanceFactor);
+                const elecEnergy = Math.abs(Math.cos(phaseAngle)) * (0.3 + 0.7 * resonanceFactor);
+
+                // رسم هالات المجال المغناطيسي حول الملف (أزرق)
+                if (this.inductorCenter && magEnergy > 0.05) {
+                    for (let r = 1; r <= 3; r++) {
+                        this.fieldGraphics.lineStyle(2, 0x00d2ff, magEnergy * (0.5 / r));
+                        this.fieldGraphics.strokeEllipse(
+                            this.inductorCenter.x,
+                            this.inductorCenter.y,
+                            (45 + r * 16 * magEnergy) * 2,
+                            (18 + r * 11 * magEnergy) * 2
+                        );
+                    }
+                }
+
+                // رسم المجال الكهربائي داخل المكثف (برتقالي)
+                if (this.capacitorCenter && elecEnergy > 0.05) {
+                    this.fieldGraphics.fillStyle(0xf59e0b, elecEnergy * 0.7);
+                    this.fieldGraphics.fillRect(
+                        this.capacitorCenter.x - 6,
+                        this.capacitorCenter.y - 16,
+                        12,
+                        32
+                    );
+                }
+
+                // حركة الإلكترونات المتذبذبة ذهاباً وإياباً
+                const oscAmplitude = 0.03 * (currentMode === 'series' ? resonanceFactor : 0.65);
+                const offset = Math.sin(phaseAngle) * oscAmplitude;
+
+                this.electrons.forEach((item) => {
+                    item.obj.visible = true;
+                    let p = (item.baseProgress + offset + 1) % 1;
+                    let pos = this.getPathPos(p, item.branch);
+                    item.obj.x = pos.x;
+                    item.obj.y = pos.y;
+                });
+            }
+
+            getPathPos(p, branch) {
+                const w = this.w;
+                const h = this.h;
+                const minX = 90, maxX = w - 90, minY = 60, maxY = h - 50;
+
+                const topLen = maxX - minX;
+                const rightLen = maxY - minY;
+                const bottomLen = maxX - minX;
+                const leftLen = maxY - minY;
+                const totalLen = topLen + rightLen + bottomLen + leftLen;
+
+                let dist = p * totalLen;
+
+                if (dist <= topLen) {
+                    let currentX = minX + dist;
+                    let currentY = minY;
+                    if (currentMode === 'parallel' && currentX >= 360 && currentX <= 640) {
+                        currentY = (branch === 0) ? 28 : 92;
+                    }
+                    return { x: currentX, y: currentY };
+                }
+                dist -= topLen;
+                if (dist <= rightLen) return { x: maxX, y: minY + dist };
+                dist -= rightLen;
+                if (dist <= bottomLen) return { x: maxX - dist, y: maxY };
+                dist -= bottomLen;
+                return { x: minX, y: maxY - dist };
+            }
+        }
+
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 400,
+            parent: 'game-container',
+            scale: {
+                mode: Phaser.Scale.FIT,
+                autoCenter: Phaser.Scale.CENTER_BOTH
+            },
+            scene: ResonanceScene
+        };
+
+        const game = new Phaser.Game(config);
+
+        // أزرار التبديل بين التوالي والتوازي
+        document.getElementById('modeSeries').addEventListener('change', () => {
+            currentMode = 'series';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+        document.getElementById('modeParallel').addEventListener('change', () => {
+            currentMode = 'parallel';
+            if (activeScene) activeScene.buildCircuitLayout();
+        });
+
+        // شريط التحكم في التردد
+        const freqSlider = document.getElementById('freqSlider');
+        const freqValue = document.getElementById('freqValue');
+        freqSlider.addEventListener('input', (e) => {
+            currentFreq = parseInt(e.target.value, 10);
+            freqValue.innerText = currentFreq + ' Hz';
+            if (activeScene) activeScene.updateStatusUI();
+        });
+
+        // زر الضبط التلقائي على تردد الرنين
+        document.getElementById('tuneBtn').addEventListener('click', () => {
+            currentFreq = resonantFreq;
+            freqSlider.value = resonantFreq;
+            freqValue.innerText = resonantFreq + ' Hz';
+            isClosed = true;
+            if (activeScene) activeScene.updateStatusUI();
+        });
+
+        // زر المشاركة
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'أساسيات الإلكترونيات - دوائر الرنين (RLC)',
+                        text: 'تطبيق تفاعلي لمحاكاة دوائر الرنين على التوالي والتوازي وتبادل الطاقة بين الملف والمكثف!',
+                        url: window.location.href,
+                    });
+                } catch (err) {
+                    console.log('تم إلغاء المشاركة');
+                }
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('تم نسخ رابط التطبيق إلى الحافظة!');
+            }
+        });
+    </script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
